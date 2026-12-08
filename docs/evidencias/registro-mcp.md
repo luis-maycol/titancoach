@@ -44,6 +44,12 @@ Cada fila es una llamada real hecha desde Claude Code. La columna "Captura" indi
 | 25 | Spec Kit | `speckit-constitution` | Principios del proyecto: todo en Cloudflare, especificación primero, pruebas antes de desplegar, datos personales protegidos, móvil primero con vida, costo cero | `.specify/memory/constitution.md` v1.0.0 |
 | 26 | Spec Kit (git) | `speckit-git-feature` | Rama de la funcionalidad | `001-titancoach-mvp` |
 | 27 | Spec Kit | `speckit-specify` | Especificación funcional: 6 historias priorizadas (P1 aforo y asistencia … P6 configuración), 31 requisitos, 9 entidades, 8 criterios de éxito | `specs/001-titancoach-mvp/spec.md` y lista de calidad `checklists/requirements.md` (todo en verde tras 1 iteración) |
+| 28 | Spec Kit | `speckit-clarify` | 4 preguntas al dueño del proyecto, una por una, con opción recomendada | Socio entra con DNI + PIN de 6 dígitos; el peso lo registran socio y entrenador con origen; rutina compartida (se duplica para variar); baja = anonimizar (Ley 29733). Sección `Clarifications` en la spec |
+| 29 | Spec Kit | `speckit-plan` | Plan técnico con revisión de la constitución (6/6 en verde) | `plan.md`, `research.md` (13 decisiones), `data-model.md` (12 tablas + diagrama ER), `contracts/api.md`, `quickstart.md` (10 escenarios V1–V10) |
+| 30 | Spec Kit | `speckit-tasks` | Tareas por historia de usuario, pruebas primero | `tasks.md`: 58 tareas en 9 fases, MVP = US1 |
+| 31 | Spec Kit | `speckit-analyze` | Cruce de spec, plan, tareas y constitución | `analysis.md`: 0 críticos, 2 altos, 3 medios, 3 bajos; cobertura 91 % → 100 % tras remediar |
+| 32 | git | commits por fase | Historial del ciclo de vida | `a9735f6` init · `b004c66` spec · `3ab4883` plan · `a8c7792` tasks |
+| 33 | — | mover carpeta | Separar TitanCoach de la carpeta de TitanGym | Proyecto en `C:\TITANCOACH` con su propio `CLAUDE.md` |
 
 Imágenes: `docs/prototipo/` (paleta del logo) y `docs/prototipo/v1-paleta-inicial/` (primera versión, para mostrar la iteración).
 Paleta extraída del logo con Python (análisis de color por tono/saturación): ver `docs/marca/`.
