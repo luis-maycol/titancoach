@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- Hero de TitanCoach. Base generada con el MCP de Stitch (pantalla "TitanCoach - Landing Hero");
+     se reemplazó la imagen de relleno por la foto real del gimnasio y se curvó el arco luminoso. -->
+<html class="dark" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TitanCoach · TITÁN GYM FITNESS</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=block" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = { theme: { extend: { colors: { primary: "#F5C10F" } } } };</script>
+<style>
+  body { background:#0A0908; color:#FAF7F0; font-family:"Montserrat",sans-serif; margin:0; }
+  .font-barlow { font-family:"Montserrat",sans-serif; letter-spacing:-0.02em; }
+  .gold-text { background:linear-gradient(135deg,#FFD86B 0%,#F5C10F 45%,#D69B2E 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .gold-bg { background:linear-gradient(135deg,#F5C10F 0%,#D69B2E 100%); }
+  .hero-photo { background-image:url('https://api.titangymfit.online/media/galeria/portada.jpg'); }
+  .hero-veil {
+    background:
+      radial-gradient(ellipse at 50% 45%, rgba(10,9,8,.42) 0%, rgba(10,9,8,.78) 62%, rgba(10,9,8,.94) 100%),
+      linear-gradient(to bottom, rgba(10,9,8,.55) 0%, rgba(10,9,8,.15) 30%, rgba(10,9,8,.35) 65%, #0A0908 100%);
+  }
+  /* Arco luminoso: borde superior de una elipse muy ancha (como un horizonte curvo). */
+  .arc { position:absolute; left:-10%; right:-10%; height:240px; border-radius:50% 50% 0 0 / 100% 100% 0 0;
+    border-top:3px solid transparent;
+    background:
+      linear-gradient(#0A0908,#0A0908) padding-box,
+      linear-gradient(90deg, rgba(191,29,28,0) 0%, #BF1D1C 22%, #F5C10F 50%, #BF1D1C 78%, rgba(191,29,28,0) 100%) border-box;
+    box-shadow: 0 -18px 50px -10px rgba(245,193,15,.35), 0 -8px 30px -6px rgba(191,29,28,.45);
+  }
+</style>
+</head>
+<body class="min-h-screen p-3 md:p-5">
+<main class="relative w-full min-h-[calc(100vh-1.5rem)] md:min-h-[calc(100vh-2.5rem)] rounded-[24px] overflow-hidden flex flex-col bg-[#0A0908] shadow-2xl">
+  <div class="hero-photo absolute inset-0 bg-cover bg-center scale-[1.03]"></div>
+  <div class="hero-veil absolute inset-0"></div>
+
+  <header class="relative z-20 flex justify-between items-center w-full max-w-7xl mx-auto px-5 md:px-10 py-5">
+    <a href="#">
+      <span class="font-barlow text-2xl md:text-3xl font-black uppercase tracking-wide gold-text">TITANCOACH</span>
+    </a>
+    <div class="flex items-center gap-3">
+      <button class="hidden sm:flex h-10 px-3.5 rounded-lg border border-[#C0C2C6]/40 bg-[#0A0908]/60 backdrop-blur text-sm font-medium flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[16px] text-[#C0C2C6]">language</span>Español
+      </button>
+      <a class="h-10 px-5 rounded-lg gold-bg text-[#0A0908] text-sm font-bold flex items-center shadow-lg shadow-[#F5C10F]/20" href="#">Ingresar</a>
+    </div>
+  </header>
+
+  <section class="relative z-20 flex-1 flex flex-col items-center justify-center text-center px-5 pb-40 max-w-4xl mx-auto">
+    <span class="mb-5 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#F5C10F]/40 bg-[#F5C10F]/10 text-[#F5C10F] text-xs font-semibold tracking-[0.18em] uppercase">TITÁN GYM FITNESS · Satipo</span>
+    <h1 class="font-barlow text-4xl sm:text-6xl md:text-[72px] font-black leading-[1.02] tracking-tight drop-shadow-[0_6px_30px_rgba(0,0,0,.85)]">
+      Tu rutina, tu progreso<br class="hidden sm:block"/> y el aforo del gym
+    </h1>
+    <p class="mt-5 text-lg md:text-xl text-[#FAF7F0]/90 max-w-2xl">Entrena con un plan hecho por tu entrenador y mira cuánta gente hay antes de ir.</p>
+    <p class="mt-7 text-sm text-[#C0C2C6]">¿Ya eres socio del Titán? Ingresa tu DNI para ver tu rutina de hoy.</p>
+    <form class="mt-3 w-full max-w-xl flex flex-col sm:flex-row gap-3">
+      <input class="w-full sm:flex-1 h-14 px-4 rounded-xl bg-[#0A0908]/75 backdrop-blur border border-[#C0C2C6]/50 text-[#FAF7F0] placeholder-[#C0C2C6]/75 text-base outline-none" inputmode="numeric" maxlength="8" placeholder="DNI (8 dígitos)"/>
+      <button class="h-14 px-8 rounded-xl gold-bg text-[#0A0908] font-bold text-lg flex items-center justify-center gap-1 shadow-xl shadow-[#F5C10F]/25" type="button">
+        Empezar <span class="material-symbols-outlined text-2xl">chevron_right</span>
+      </button>
+    </form>
+  </section>
+
+  <div class="absolute bottom-0 left-0 right-0 h-[190px] z-10 overflow-hidden">
+    <div class="arc top-6"></div>
+  </div>
+
+  <footer class="absolute bottom-6 left-0 right-0 z-20 px-5">
+    <div class="max-w-4xl mx-auto rounded-2xl bg-gradient-to-r from-[#1c1410]/95 via-[#161310]/95 to-[#1c1410]/95 border border-[#F5C10F]/25 px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-2xl">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-[#F5C10F]/10 border border-[#F5C10F]/30 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[#F5C10F]">groups</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-2 text-base">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#22C55E] shadow-[0_0_10px_#22C55E]"></span>
+          <span class="font-semibold">Aforo ahora: 18 de 40</span><span class="text-[#C0C2C6]">·</span>
+          <span class="text-[#22C55E] font-semibold">Bajo</span>
+          <span class="text-[#C0C2C6]">— buen momento para entrenar</span>
+        </div>
+      </div>
+      <button class="h-10 px-5 rounded-lg border border-[#F5C10F]/50 bg-[#0A0908]/70 text-[#F5C10F] text-sm font-semibold">Ver en vivo</button>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

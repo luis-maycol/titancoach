@@ -1,0 +1,39 @@
+# Registro de evidencias — uso de extensiones (MCP)
+
+Cada fila es una llamada real hecha desde Claude Code. La columna "Captura" indica qué imagen va en el informe.
+
+## Fase 0 — Conexión de extensiones
+
+| N.° | Fecha | Extensión (MCP) | Herramienta | Qué se pidió | Resultado | Captura |
+|---|---|---|---|---|---|---|
+| 1 | 07/12/2026 | cloudflare | `whoami` | Comprobar con qué cuenta está conectado el MCP | Usuario `luis.balbin.27@unsch.edu.pe` | Ventana de Claude con la llamada `whoami` |
+| 2 | 07/12/2026 | cloudflare | `execute` → `GET /accounts/{cuenta}/d1/database` | Listar las bases D1 de la cuenta (equivalente al paso 3 del laboratorio 7) | Primer intento: rechazado por falta de permisos (`account:read d1.read`). Tras re-autorizar en `/mcp`: 2 bases (`titangym-edge-db`, `gastosbalbin-db`) | Ventana de Claude con el error y luego con la lista |
+| 3 | 07/12/2026 | stitch | `create_project` | Crear el proyecto de diseño | `projects/15175159833374646879` "TitanCoach - TITAN GYM FITNESS" | Stitch: lista de proyectos |
+
+## Fase 3 — Prototipo
+
+| N.° | Extensión | Herramienta | Qué se pidió | Resultado |
+|---|---|---|---|---|
+| 4 | stitch | `create_design_system` | Sistema de diseño v1 (rojo #D8170D, dorado #F3B124) | `assets/4418775868538808285` |
+| 5 | stitch | `generate_screen_from_text` ×6 | Pantallas: inicio socio, login, progreso, recepción, crear rutina, reportes | 6 pantallas (2 se repitieron por tiempo de espera agotado) |
+| 6 | stitch | `edit_screens` | Corregir campos blancos sobre blanco en "Crear rutina" | Campos con fondo oscuro y texto claro |
+| 7 | stitch | `edit_screens` | Quitar "Con membresía vigente" (sugería cobros) | "Asistieron este mes" |
+| 8 | stitch | `create_design_system` | Sistema de diseño v2 con la paleta del **logo oficial** (oro #F5C10F, rojo #BF1D1C, ámbar #E88A0E, plata #C0C2C6, negro #0A0908) | `assets/15661936665297602358` |
+| 9 | stitch | `apply_design_system` ×2 | Aplicar la paleta del logo a las 6 pantallas finales | 6 pantallas recoloreadas |
+| 10 | stitch | `edit_screens` ×2 | Botones dorados con texto negro (contraste) | Aplicado en el lienzo de Stitch |
+
+| 11 | stitch | `generate_screen_from_text` | Hero de la página pública con estructura tipo plataforma de streaming (sin copiar marca), foto del gimnasio de fondo, paleta del logo | Pantalla "TitanCoach - Landing Hero"; Stitch dejó una imagen de relleno en vez de la foto |
+| 12 | — (Claude Code) | edición + render con Edge sin interfaz | Se reemplazó la imagen de relleno por la foto real (`portada.jpg`), se curvó el arco luminoso y se corrigió la vista móvil | `prototipo/00-landing-hero.png` (escritorio) y `00-landing-hero-movil.png` (390 px) |
+| 13 | stitch | `edit_screens` | Hero: quitar el rayo junto al nombre y usar la foto real como fondo | Rayo eliminado; fondo apuntando a `portada.jpg` |
+| 14 | stitch | `edit_screens` ×2 | Quitar el ícono de pesa junto a "TITANCOACH" en las 6 pantallas (la marca va solo como texto) | Íconos eliminados |
+| 15 | stitch | `create_design_system` | Sistema de diseño final: paleta del logo + tipografía **Montserrat** (pedido del usuario) | `assets/3029601055616357460` |
+| 16 | stitch | `apply_design_system` ×2 | Aplicar Montserrat a las 7 pantallas | Aplicado; Stitch volvió a dibujar desde la descripción original y reaparecieron íconos y texto blanco en botones |
+| 17 | stitch | `generate_screen_from_text` ×6 | Versiones "(Final)" de cada pantalla con todas las reglas juntas (Montserrat, sin íconos junto a la marca, botones dorados con texto negro, campos oscuros) | Inicio, Login, Progreso, Recepción (v2, corrigiendo un campo blanco), Crear rutina, Reportes. Varias generaciones de escritorio agotaron el tiempo de espera y se repitieron |
+| 18 | — (navegador integrado) | `javascript_tool` sobre la referencia que dio el usuario (rishidemos.com/barber-shop-dark) | Extraer estilo: tipografías y colores | Arapey (titular), Lora (títulos), Open Sans (texto); fondo `#24282A`; acento cobre `#C48F46` |
+| 19 | stitch | `create_design_system` | Sistema de diseño de la landing con el estilo de la referencia (carbón y cobre, serif + Open Sans), manteniendo el logo | `assets/9744808419772925387` |
+| 20 | stitch | `generate_screen_from_text` | Maqueta estática "TitanCoach - Landing clásica" | La llamada agotó el tiempo de espera, pero Stitch terminó la pantalla (vista con `list_screens`, bajada con `download_file`). Usa fotos genéricas en vez de las reales → `prototipo/00-landing-stitch.png` |
+| 21 | — (Claude Code) | código HTML/CSS/JS + render con Edge sin interfaz | Prototipo **dinámico** de la landing con fotos y datos reales: carrusel de fotos con efecto Ken Burns, palabra rotativa, cinta en movimiento, contadores animados, medidor de aforo que cambia solo, gráfico de barras por hora con pestañas por día, gráfico de progreso que se dibuja, galería y entrenadores en carrusel, horario que marca "hoy" y "abierto ahora" | `prototipo/landing/index.html`; capturas `00-landing-completa.png`, `00-landing-movil.png`, `00-landing-hero.png`, `00-landing-hero-movil.png` |
+| 22 | claude-artifacts (Claude Design) | `create_from_type` (tipo Design) + `upload_asset` + `publish_files` ×5 | Rediseñar las 6 pantallas de la app con el estilo de la landing, sin aspecto "hecho por IA" (sin degradados, sin íconos en cada tarjeta, títulos en Lora con mayúsculas normales) y con interacción real | Lienzo "TitanCoach — Pantallas de la app" con 6 pantallas que funcionan: Reportes (periodo 7/30/90 días, cifras que suben, mapa de calor que se toca, aforo en vivo), Recepción (entrada por DNI que valida y suma al aforo, salida, cronómetro de permanencia), Crear rutina (añadir/quitar ejercicios, series ±, duración estimada, asignar socios), Ingresar (verificación Turnstile animada), Inicio del socio (aforo en vivo, marcar ejercicios hechos), Mi progreso (gráfico que se dibuja, 4/12 semanas, registrar peso y el IMC se mueve) |
+
+Imágenes: `docs/prototipo/` (paleta del logo) y `docs/prototipo/v1-paleta-inicial/` (primera versión, para mostrar la iteración).
+Paleta extraída del logo con Python (análisis de color por tono/saturación): ver `docs/marca/`.
