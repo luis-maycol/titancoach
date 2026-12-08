@@ -1,2 +1,3 @@
-# Copia como .dev.vars para desarrollo local. Clave secreta de PRUEBA oficial de Turnstile (siempre pasa).
+# Copia como .dev.vars para desarrollo local. Claves de PRUEBA oficiales de Turnstile (siempre pasan).
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
 TURNSTILE_SECRET=1x0000000000000000000000000000000AA

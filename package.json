@@ -6,7 +6,7 @@
 	"scripts": {
 		"dev": "cf dev --port 8788",
 		"build": "cf build",
-		"deploy": "npm run verify && cf deploy --no-provision",
+		"deploy": "npm run verify && cf deploy --no-provision --secrets-file secretos-turnstile.json",
 		"typecheck": "cf workers types && tsc",
 		"test": "vitest run",
 		"test:e2e": "playwright test",

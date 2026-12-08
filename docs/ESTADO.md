@@ -1,4 +1,4 @@
-# Estado del proyecto TitanCoach (actualizado 2026-12-08)
+# Estado del proyecto TitanCoach (actualizado 2026-12-08, fin de Fase 1)
 
 Documento de traspaso: lo que cualquier sesión nueva debe leer primero.
 
@@ -20,11 +20,22 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
 | Repositorio propio | https://github.com/luis-maycol/titancoach (privado), rama `001-titancoach-mvp` |
 
 ## Siguiente
-1. `/speckit-implement` empezando por Fase 1 (T001–T007): crear D1 `titancoach-db` y R2
-   `titancoach-media` con el MCP de Cloudflare (gratis), Turnstile, `cloudflare.config.ts`.
-2. Fase 2 y US1 (MVP: entradas por DNI y aforo en vivo), luego US2–US6.
-3. Pruebas (unit, integración, e2e) → despliegue en `coach.titangymfit.online` → verificación
+1. Fase 1 terminada (T001–T007): proyecto, pruebas y recursos creados. D1    (c3b9a745-a93b-43df-b10a-07c9553c4d2b), R2 , Turnstile "TitanCoach - ingreso".
+   La clave secreta de Turnstile está en  (ignorado por git; no borrar).
+2.  Fase 2 (T008–T020): esquema, reglas compartidas, seguridad, ingreso.
+3. US1 (MVP: entradas por DNI y aforo en vivo), luego US2–US6.
+4. Pruebas (unit, integración, e2e) → despliegue en  → verificación
    con el MCP → informe Word y guía de capturas.
+
+## Cómo trabajar
+-  (puerto 8788), Unknown command: "test"
+
+
+Did you mean this?
+  npm test # Test a package
+To see a list of supported npm commands, run:
+  npm help, , .
+-  corre verify y despliega con  (no crea recursos solo).
 
 ## Reglas del usuario
 - Preguntar antes de cualquier cosa que cueste dinero o borre algo.

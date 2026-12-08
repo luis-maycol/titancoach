@@ -58,6 +58,10 @@ Cada fila es una llamada real hecha desde Claude Code. La columna "Captura" indi
 |---|---|---|---|---|
 | 35 | CLI `cf` 1.0.0-beta.28 | `cf auth whoami`, `cf init workers` (proyecto de referencia aparte) | Confirmar sesión en Cloudflare y tomar las plantillas oficiales de `cloudflare.config.ts` y `vite.config.ts` | Sesión válida; plantillas copiadas al proyecto |
 | 36 | Spec Kit | `speckit-implement` Fase 1 (T001, T002, T006, T007) | `package.json`, `tsconfig.json`, `vite.config.ts`, `cloudflare.config.ts` (D1, R2, assets, Turnstile, cron cada 30 min, dominio), `vitest.config.ts` (runtime de Workers + migraciones), `playwright.config.ts` (escritorio y Pixel 7). Zod 4 en vez de 3 por el aviso de seguridad GHSA-mrhx-c7xc-m3w5 | `npm audit`: 0 vulnerabilidades; `tsc` sin errores; Vitest 3/3; Playwright 2/2; `cf build` correcto |
+| 37 | cloudflare (MCP) | `execute`: GET `/d1/database`, `/r2/buckets`, `/challenges/widgets` | Revisar que no existan recursos con esos nombres antes de crear | Ninguno de TitanCoach; los de TitanGym quedan aparte |
+| 38 | cloudflare (MCP) | `execute`: POST `/accounts/{id}/d1/database` y POST `/accounts/{id}/r2/buckets` (T003) | Crear la base de datos y el almacenamiento de fotos (plan gratuito) | D1 `titancoach-db` id `c3b9a745-a93b-43df-b10a-07c9553c4d2b`; R2 `titancoach-media` (región ENAM) |
+| 39 | CLI `cf` | `cf turnstile widgets create` (T004) | Widget de Turnstile para el ingreso, en modo administrado, para `coach.titangymfit.online` y `localhost`. La clave secreta pasó directo a `secretos-turnstile.json` (ignorado por git), sin mostrarse | Widget "TitanCoach - ingreso", clave pública `0x4AAAAAAGlkhy5e3zpv7ldi` |
+| 40 | CLI `cf` | `cf deploy --dry-run` (T005) | Validar `cloudflare.config.ts` con los recursos reales sin subir nada | Bindings DB, MEDIA, ASSETS y TURNSTILE_SITE_KEY resueltos; 60,55 KiB |
 
 Imágenes: `docs/prototipo/` (paleta del logo) y `docs/prototipo/v1-paleta-inicial/` (primera versión, para mostrar la iteración).
 Paleta extraída del logo con Python (análisis de color por tono/saturación): ver `docs/marca/`.

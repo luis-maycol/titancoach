@@ -13,6 +13,7 @@ export default defineConfig(async () => {
 				miniflare: {
 					bindings: {
 						TEST_MIGRATIONS: migraciones,
+						TURNSTILE_SITE_KEY: "1x00000000000000000000AA",
 						TURNSTILE_SECRET: "1x0000000000000000000000000000000AA",
 					},
 				},

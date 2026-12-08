@@ -27,9 +27,9 @@ description: "Lista de tareas de TitanCoach (001-titancoach-mvp)"
 
 - [X] T001 Crear `package.json` con scripts `dev`, `build`, `deploy`, `typecheck`, `test`, `test:e2e`, `verify` e instalar hono, zod, react, react-dom, react-router, vite, tailwindcss, @cloudflare/vite-plugin, cf, vitest, @cloudflare/vitest-plugin, @playwright/test
 - [X] T002 Crear `tsconfig.json` (strict, rutas `@shared/*`) y `vite.config.ts` con el plugin de Cloudflare y la SPA en `/app/`
-- [ ] T003 Crear la D1 `titancoach-db` y el bucket R2 `titancoach-media` con el MCP de Cloudflare y anotar los ids en `docs/evidencias/registro-mcp.md`
-- [ ] T004 Crear el widget de Turnstile para `coach.titangymfit.online` y `localhost`; guardar la clave secreta con `cf secrets` (nunca en el repositorio)
-- [ ] T005 Crear `cloudflare.config.ts` con bindings `DB`, `MEDIA`, assets de `public/` y SPA, variables `TURNSTILE_SITE_KEY`, secreto `TURNSTILE_SECRET`, cron `*/30 * * * *` y dominio personalizado
+- [X] T003 Crear la D1 `titancoach-db` y el bucket R2 `titancoach-media` con el MCP de Cloudflare y anotar los ids en `docs/evidencias/registro-mcp.md`
+- [X] T004 Crear el widget de Turnstile para `coach.titangymfit.online` y `localhost`; guardar la clave secreta con `cf secrets` (nunca en el repositorio)
+- [X] T005 Crear `cloudflare.config.ts` con bindings `DB`, `MEDIA`, assets de `public/` y SPA, variables `TURNSTILE_SITE_KEY`, secreto `TURNSTILE_SECRET`, cron `*/30 * * * *` y dominio personalizado
 - [X] T006 [P] Crear `vitest.config.ts` con `cloudflareTest({ config: true })` y migraciones aplicadas a la D1 de prueba
 - [X] T007 [P] Crear `playwright.config.ts` con proyectos `escritorio` (1280 px) y `celular` (Pixel 7) contra `npm run dev`
 
