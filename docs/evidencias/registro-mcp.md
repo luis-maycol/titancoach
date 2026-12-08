@@ -35,5 +35,15 @@ Cada fila es una llamada real hecha desde Claude Code. La columna "Captura" indi
 | 21 | — (Claude Code) | código HTML/CSS/JS + render con Edge sin interfaz | Prototipo **dinámico** de la landing con fotos y datos reales: carrusel de fotos con efecto Ken Burns, palabra rotativa, cinta en movimiento, contadores animados, medidor de aforo que cambia solo, gráfico de barras por hora con pestañas por día, gráfico de progreso que se dibuja, galería y entrenadores en carrusel, horario que marca "hoy" y "abierto ahora" | `prototipo/landing/index.html`; capturas `00-landing-completa.png`, `00-landing-movil.png`, `00-landing-hero.png`, `00-landing-hero-movil.png` |
 | 22 | claude-artifacts (Claude Design) | `create_from_type` (tipo Design) + `upload_asset` + `publish_files` ×5 | Rediseñar las 6 pantallas de la app con el estilo de la landing, sin aspecto "hecho por IA" (sin degradados, sin íconos en cada tarjeta, títulos en Lora con mayúsculas normales) y con interacción real | Lienzo "TitanCoach — Pantallas de la app" con 6 pantallas que funcionan: Reportes (periodo 7/30/90 días, cifras que suben, mapa de calor que se toca, aforo en vivo), Recepción (entrada por DNI que valida y suma al aforo, salida, cronómetro de permanencia), Crear rutina (añadir/quitar ejercicios, series ±, duración estimada, asignar socios), Ingresar (verificación Turnstile animada), Inicio del socio (aforo en vivo, marcar ejercicios hechos), Mi progreso (gráfico que se dibuja, 4/12 semanas, registrar peso y el IMC se mueve) |
 
+## Desarrollo guiado por especificación (Spec Kit)
+
+| N.° | Herramienta | Comando | Qué se hizo | Resultado |
+|---|---|---|---|---|
+| 23 | Spec Kit 1.2.1 (`specify`) | `specify init --here --integration claude --script ps --extension git` | Inicializar Spec Kit en el proyecto con Claude Code y la extensión git | Carpeta `.specify/` (plantillas, scripts, constitución) y 15 skills `speckit-*` en `.claude/skills/` |
+| 24 | Spec Kit (git) | `speckit-git-initialize` | Repositorio git y commit inicial | `a9735f6 Initial commit from Specify template` |
+| 25 | Spec Kit | `speckit-constitution` | Principios del proyecto: todo en Cloudflare, especificación primero, pruebas antes de desplegar, datos personales protegidos, móvil primero con vida, costo cero | `.specify/memory/constitution.md` v1.0.0 |
+| 26 | Spec Kit (git) | `speckit-git-feature` | Rama de la funcionalidad | `001-titancoach-mvp` |
+| 27 | Spec Kit | `speckit-specify` | Especificación funcional: 6 historias priorizadas (P1 aforo y asistencia … P6 configuración), 31 requisitos, 9 entidades, 8 criterios de éxito | `specs/001-titancoach-mvp/spec.md` y lista de calidad `checklists/requirements.md` (todo en verde tras 1 iteración) |
+
 Imágenes: `docs/prototipo/` (paleta del logo) y `docs/prototipo/v1-paleta-inicial/` (primera versión, para mostrar la iteración).
 Paleta extraída del logo con Python (análisis de color por tono/saturación): ver `docs/marca/`.
