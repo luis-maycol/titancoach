@@ -23,14 +23,20 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
 1. Fase 1 terminada (T001–T007): proyecto, pruebas y recursos creados. D1 `titancoach-db`
    (c3b9a745-a93b-43df-b10a-07c9553c4d2b), R2 `titancoach-media`, Turnstile "TitanCoach - ingreso".
    La clave secreta de Turnstile está en `secretos-turnstile.json` (ignorado por git; no borrar).
-2. `/speckit-implement` Fase 2 (T008–T020): esquema, reglas compartidas, seguridad, ingreso.
-3. US1 (MVP: entradas por DNI y aforo en vivo), luego US2–US6.
+2. Fase 2 terminada (T008–T020): esquema y semilla, reglas compartidas (aforo, horario, IMC),
+   PBKDF2 y PIN, sesión con cookie, roles, Turnstile, bloqueo por intentos, `/api/auth/*`, base de
+   la SPA (menú por rol, Salir) e Ingresar según el prototipo. 67 pruebas Vitest + 12 e2e en verde.
+3. Siguiente: `/speckit-implement` US1 (T021–T029, MVP: entradas por DNI y aforo en vivo), luego US2–US6.
 4. Pruebas (unit, integración, e2e) → despliegue en `coach.titangymfit.online` → verificación
    con el MCP → informe Word y guía de capturas.
 
 ## Cómo trabajar
 - `npm run dev` (puerto 8788), `npm test`, `npm run test:e2e`, `npm run verify`.
 - `npm run deploy` corre verify y despliega con `--no-provision` (no crea recursos solo).
+- Base local: `npm run db:migrar:local` y luego `npm run db:semilla:local` (usuarios de prueba, solo
+  local; credenciales en `scripts/generar-semilla-local.mjs`). Los e2e de ingreso dependen de esa semilla.
+- Decisiones de la Fase 2: PBKDF2 con 100 000 iteraciones (límite de CPU del plan gratuito; medir en
+  T055); Zod 4; `medicion.fecha` es la fecha local de Lima; en desarrollo Turnstile usa la clave de prueba.
 
 ## Reglas del usuario
 - Preguntar antes de cualquier cosa que cueste dinero o borre algo.

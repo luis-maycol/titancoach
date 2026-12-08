@@ -1,9 +1,130 @@
-import { StrictMode } from "react";
+import { StrictMode, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router";
+import type { Rol } from "@shared/esquemas";
+import { Marco } from "./componentes/Marco";
+import { Pendiente } from "./componentes/Pendiente";
+import { INICIO_POR_ROL, ProveedorSesion, useSesion } from "./lib/sesion";
+import { CambiarClave } from "./paginas/CambiarClave";
+import { Ingresar } from "./paginas/Ingresar";
+import "./estilos.css";
 
-// Base mínima de la Fase 1. T019 agrega rutas, roles y el sistema de diseño.
+// T019: base de la SPA en /app/ con rutas protegidas por rol (FR-003).
+
+function Cargando() {
+	return (
+		<p role="status" className="p-8 text-center">
+			Cargando…
+		</p>
+	);
+}
+
+/** Exige sesión, clave ya cambiada y uno de los roles indicados. */
+function Protegida({ roles, children }: { roles?: Rol[]; children: ReactNode }) {
+	const { usuario, cargando } = useSesion();
+	const lugar = useLocation();
+	if (cargando) return <Cargando />;
+	if (!usuario) return <Navigate to="/ingresar" replace state={{ desde: lugar.pathname }} />;
+	if (usuario.debeCambiarClave && lugar.pathname !== "/cambiar-clave") return <Navigate to="/cambiar-clave" replace />;
+	if (roles && !roles.includes(usuario.rol)) return <Navigate to={INICIO_POR_ROL[usuario.rol]} replace />;
+	return children;
+}
+
+function Raiz() {
+	const { usuario, cargando } = useSesion();
+	if (cargando) return <Cargando />;
+	return <Navigate to={usuario ? INICIO_POR_ROL[usuario.rol] : "/ingresar"} replace />;
+}
+
+function App() {
+	const { cargando } = useSesion();
+	return (
+		<Routes>
+			<Route path="/" element={<Raiz />} />
+			<Route path="/ingresar" element={cargando ? <Cargando /> : <Ingresar />} />
+			<Route
+				path="/cambiar-clave"
+				element={
+					<Protegida>
+						<CambiarClave />
+					</Protegida>
+				}
+			/>
+			<Route
+				element={
+					<Protegida>
+						<Marco />
+					</Protegida>
+				}
+			>
+				<Route
+					path="/inicio"
+					element={
+						<Protegida roles={["socio"]}>
+							<Pendiente titulo="Inicio" historia="US2" />
+						</Protegida>
+					}
+				/>
+				<Route
+					path="/progreso"
+					element={
+						<Protegida roles={["socio"]}>
+							<Pendiente titulo="Mi progreso" historia="US3" />
+						</Protegida>
+					}
+				/>
+				<Route
+					path="/recepcion"
+					element={
+						<Protegida roles={["recepcion", "admin"]}>
+							<Pendiente titulo="Recepción" historia="US1" />
+						</Protegida>
+					}
+				/>
+				<Route
+					path="/socios"
+					element={
+						<Protegida roles={["recepcion", "admin", "entrenador"]}>
+							<Pendiente titulo="Socios" historia="US6" />
+						</Protegida>
+					}
+				/>
+				<Route
+					path="/rutinas"
+					element={
+						<Protegida roles={["entrenador", "admin"]}>
+							<Pendiente titulo="Rutinas" historia="US2" />
+						</Protegida>
+					}
+				/>
+				<Route
+					path="/reportes"
+					element={
+						<Protegida roles={["admin"]}>
+							<Pendiente titulo="Reportes" historia="US4" />
+						</Protegida>
+					}
+				/>
+				<Route
+					path="/configuracion"
+					element={
+						<Protegida roles={["admin"]}>
+							<Pendiente titulo="Configuración" historia="US6" />
+						</Protegida>
+					}
+				/>
+			</Route>
+			<Route path="*" element={<Raiz />} />
+		</Routes>
+	);
+}
+
 createRoot(document.getElementById("raiz")!).render(
 	<StrictMode>
-		<main>TitanCoach</main>
+		<BrowserRouter basename="/app">
+			<ProveedorSesion>
+				<App />
+			</ProveedorSesion>
+		</BrowserRouter>
 	</StrictMode>,
 );

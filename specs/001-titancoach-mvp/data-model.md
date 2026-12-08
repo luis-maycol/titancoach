@@ -127,7 +127,7 @@ Regla: una rutina guardada tiene al menos una fila (FR-018), validado en el serv
 |---|---|---|
 | id | INTEGER PK | |
 | socio_id | INTEGER NOT NULL FK | |
-| fecha | TEXT NOT NULL | |
+| fecha | TEXT NOT NULL | fecha local de Lima (YYYY-MM-DD); único por socio y día si origen = socio |
 | peso_kg | REAL NOT NULL | 30–250 |
 | talla_m | REAL | 1,00–2,30; obligatoria si origen = entrenador |
 | cintura_cm, pecho_cm, brazo_cm | REAL | 20–250 |

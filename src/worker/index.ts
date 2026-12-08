@@ -1,11 +1,27 @@
 import { Hono } from "hono";
+import { tareasProgramadas } from "./cron";
+import { manejarError, responderError } from "./middleware/errores";
+import { cargarSesion } from "./middleware/sesion";
+import auth from "./rutas/auth";
+import type { Entorno } from "./tipos";
 
-// Punto de entrada mínimo de la Fase 1. T015 lo completa con middleware, rutas y cron.
-const app = new Hono<{ Bindings: Cloudflare.Env }>();
+// Un Worker, tres partes (plan.md): "/" página pública (Static Assets), "/app/*" SPA de React
+// y "/api/*" esta API en Hono.
 
-app.get("/api/salud", (c) => c.json({ ok: true }));
+const api = new Hono<Entorno>();
+api.use(cargarSesion);
+api.get("/salud", (c) => c.json({ ok: true }));
+// Datos públicos que la SPA necesita antes de iniciar sesión (solo la clave PÚBLICA de Turnstile).
+api.get("/publico", (c) => c.json({ turnstileSiteKey: c.env.TURNSTILE_SITE_KEY }));
+api.route("/auth", auth);
+api.onError(manejarError);
 
-// Rutas de la SPA: si no es un archivo, se entrega app/index.html.
+const app = new Hono<Entorno>();
+app.route("/api", api);
+// notFound de Hono solo vale en la app principal: las rutas /api que no existen caen aquí.
+app.all("/api/*", (c) => responderError(c, 404, "no_existe", "Ese recurso no existe"));
+
+// Rutas de la SPA: si no es un archivo, se entrega app/index.html y React Router decide.
 app.get("/app/*", async (c) => {
 	const res = await c.env.ASSETS.fetch(c.req.raw);
 	if (res.status !== 404) return res;
@@ -14,7 +30,7 @@ app.get("/app/*", async (c) => {
 
 export default {
 	fetch: app.fetch,
-	async scheduled() {
-		// T027: cierre automático de visitas abiertas.
+	async scheduled(controlador, env, ctx) {
+		ctx.waitUntil(tareasProgramadas(env, new Date(controlador.scheduledTime)));
 	},
 } satisfies ExportedHandler<Cloudflare.Env>;

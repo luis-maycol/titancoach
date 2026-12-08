@@ -42,7 +42,7 @@ el ingreso se protege con Turnstile y un Cron Trigger cierra las visitas al fina
 | I. Todo en Cloudflare | Worker único (API + Static Assets), D1, R2, Turnstile, Cron Trigger; infraestructura creada con MCP de Cloudflare / `cf` | ✅ |
 | II. Especificación primero y trazabilidad | Cada endpoint de `contracts/api.md` cita su FR; las reglas de aforo viven solo en `src/shared/aforo.ts` y las usa la API y la SPA | ✅ |
 | III. Pruebas antes de desplegar | Unit (reglas), integración (cada endpoint contra D1 local) y e2e (4 flujos principales); `npm run verify` bloquea el deploy | ✅ |
-| IV. Datos personales protegidos | PBKDF2-SHA256 210 000 iteraciones; cookie `__Host-tc_sesion` HttpOnly/Secure/Lax; Zod en todas las entradas; RBAC por middleware; anonimización (FR-008a); secretos con `cf secrets` | ✅ |
+| IV. Datos personales protegidos | PBKDF2-SHA256 100 000 iteraciones (mínimo de la constitución; el límite de CPU del plan gratuito no admite 210 000 con holgura); cookie `__Host-tc_sesion` HttpOnly/Secure/Lax; Zod en todas las entradas; RBAC por middleware; anonimización (FR-008a); secretos con `cf secrets` | ✅ |
 | V. Móvil primero, en español y con vida | Diseño aprobado (carbón/cobre, Arapey/Lora/Open Sans); animaciones con `prefers-reduced-motion`; objetivos táctiles ≥ 44 px; pruebas e2e en 412 px | ✅ |
 | VI. Simple y de costo cero | Sin ORM (SQL con `prepare().bind()`); un solo Worker; sin Durable Objects ni KV (no hacen falta para ~60 visitas/día) | ✅ |
 

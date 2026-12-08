@@ -41,19 +41,20 @@ description: "Lista de tareas de TitanCoach (001-titancoach-mvp)"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T008 Escribir `migrations/0001_esquema.sql` con todas las tablas, CHECK e índices de data-model.md (incluidos los únicos parciales de visita abierta y asignación activa)
-- [ ] T009 Escribir `migrations/0002_semilla.sql` con configuración (aforo 40, horario RN06), un administrador, un entrenador, una recepción, dos socios y 20 ejercicios por zona
-- [ ] T010 [P] Prueba unitaria `tests/unit/aforo.test.ts` (19/20/31/32/40/45 de 40, máximo 0) → implementar `src/shared/aforo.ts`
-- [ ] T011 [P] Prueba unitaria `tests/unit/horario.test.ts` (lunes 21:59/22:00, sábado 06:00, domingo, cambio de día en UTC) → implementar `src/shared/horario.ts`
-- [ ] T012 [P] Prueba unitaria `tests/unit/imc.test.ts` (77,2/1,72 = 26,1 sobrepeso; límites 18,5/25/30) → implementar `src/shared/imc.ts`
-- [ ] T013 [P] Prueba unitaria `tests/unit/seguridad.test.ts` (hash y verificación PBKDF2, `pinValido`, comparación en tiempo constante) → implementar `src/worker/seguridad/pbkdf2.ts` y `src/worker/seguridad/pin.ts`
-- [ ] T014 [P] Implementar esquemas Zod compartidos en `src/shared/esquemas.ts` (DNI, PIN, contraseña, peso, talla, rutina)
-- [ ] T015 Implementar `src/worker/index.ts` (Hono, `/api/*`, handler `scheduled`) y `src/worker/middleware/errores.ts` con el formato de error del contrato
-- [ ] T016 Implementar `src/worker/middleware/sesion.ts` (cookie `__Host-tc_sesion`, `sesion_web` con hash) y `src/worker/middleware/roles.ts` (`requiereRol(...)`)
-- [ ] T017 Implementar `src/worker/seguridad/turnstile.ts` (siteverify con IP) y `src/worker/seguridad/limite.ts` (5 fallos/15 min)
-- [ ] T018 Prueba de integración `tests/integration/auth.test.ts` (ingreso correcto, clave errada, Turnstile falla, bloqueo 429, salir, cambiar clave, PIN trivial) → implementar `src/worker/rutas/auth.ts`
-- [ ] T019 Crear la base de la SPA: `src/web/main.tsx`, rutas protegidas por rol, `src/web/lib/api.ts`, estilos del sistema de diseño (carbón/cobre, Arapey/Lora/Open Sans) menú lateral que se apila en celular y botón Salir visible en todas las pantallas
-- [ ] T020 Implementar la pantalla Ingresar en `src/web/paginas/Ingresar.tsx` (DNI + PIN/contraseña, widget Turnstile, cambio obligatorio de clave)
+- [X] T008 Escribir `migrations/0001_esquema.sql` con todas las tablas, CHECK e índices de data-model.md (incluidos los únicos parciales de visita abierta y asignación activa)
+- [X] T009 Escribir `migrations/0002_semilla.sql` con configuración (aforo 40, horario RN06), un administrador, un entrenador, una recepción, dos socios y 20 ejercicios por zona
+  - Nota de implementación: los usuarios de prueba se movieron a `scripts/generar-semilla-local.mjs` (`npm run db:semilla:local`, solo D1 local) porque las migraciones también se aplican en producción y no deben crear cuentas con claves conocidas. El primer administrador de producción se crea en T054.
+- [X] T010 [P] Prueba unitaria `tests/unit/aforo.test.ts` (19/20/31/32/40/45 de 40, máximo 0) → implementar `src/shared/aforo.ts`
+- [X] T011 [P] Prueba unitaria `tests/unit/horario.test.ts` (lunes 21:59/22:00, sábado 06:00, domingo, cambio de día en UTC) → implementar `src/shared/horario.ts`
+- [X] T012 [P] Prueba unitaria `tests/unit/imc.test.ts` (77,2/1,72 = 26,1 sobrepeso; límites 18,5/25/30) → implementar `src/shared/imc.ts`
+- [X] T013 [P] Prueba unitaria `tests/unit/seguridad.test.ts` (hash y verificación PBKDF2, `pinValido`, comparación en tiempo constante) → implementar `src/worker/seguridad/pbkdf2.ts` y `src/worker/seguridad/pin.ts`
+- [X] T014 [P] Implementar esquemas Zod compartidos en `src/shared/esquemas.ts` (DNI, PIN, contraseña, peso, talla, rutina)
+- [X] T015 Implementar `src/worker/index.ts` (Hono, `/api/*`, handler `scheduled`) y `src/worker/middleware/errores.ts` con el formato de error del contrato
+- [X] T016 Implementar `src/worker/middleware/sesion.ts` (cookie `__Host-tc_sesion`, `sesion_web` con hash) y `src/worker/middleware/roles.ts` (`requiereRol(...)`)
+- [X] T017 Implementar `src/worker/seguridad/turnstile.ts` (siteverify con IP) y `src/worker/seguridad/limite.ts` (5 fallos/15 min)
+- [X] T018 Prueba de integración `tests/integration/auth.test.ts` (ingreso correcto, clave errada, Turnstile falla, bloqueo 429, salir, cambiar clave, PIN trivial) → implementar `src/worker/rutas/auth.ts`
+- [X] T019 Crear la base de la SPA: `src/web/main.tsx`, rutas protegidas por rol, `src/web/lib/api.ts`, estilos del sistema de diseño (carbón/cobre, Arapey/Lora/Open Sans) menú lateral que se apila en celular y botón Salir visible en todas las pantallas
+- [X] T020 Implementar la pantalla Ingresar en `src/web/paginas/Ingresar.tsx` (DNI + PIN/contraseña, widget Turnstile, cambio obligatorio de clave)
 
 **Checkpoint**: Base lista: se puede iniciar sesión con cada rol
 
