@@ -1,0 +1,15 @@
+# T052: cabeceras de la página pública y de los archivos estáticos (no pasan por el Worker).
+# El script en línea de index.html se permite por su hash: node scripts/hash-portada.mjs
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/
+  Content-Security-Policy: default-src 'self'; script-src 'sha256-auQs8zO6RJiRKa0ZHok9/MrHQbkAWI7OtAljwaOMUiY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+/index.html
+  Content-Security-Policy: default-src 'self'; script-src 'sha256-auQs8zO6RJiRKa0ZHok9/MrHQbkAWI7OtAljwaOMUiY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'

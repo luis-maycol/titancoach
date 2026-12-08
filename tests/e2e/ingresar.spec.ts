@@ -37,7 +37,13 @@ test("una pantalla protegida sin sesión lleva a Ingresar", async ({ page }) => 
 	await expect(page).toHaveURL(/\/app\/ingresar$/);
 });
 
-test("el DNI de la portada llega prellenado", async ({ page }) => {
-	await page.goto("/app/ingresar?dni=45678912");
+test("el DNI de la portada llega prellenado sin pasar por la URL", async ({ page }) => {
+	await page.goto("/");
+	await page.getByLabel("Tu DNI").fill("45678912");
+	await page.getByRole("button", { name: "Ver mi rutina" }).click();
+	await expect(page).toHaveURL(/\/app\/ingresar$/);
 	await expect(page.getByLabel("DNI")).toHaveValue("45678912");
+	// Al recargar ya no está: se usa una sola vez.
+	await page.reload();
+	await expect(page.getByLabel("DNI")).toHaveValue("");
 });

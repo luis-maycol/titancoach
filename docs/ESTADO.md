@@ -1,4 +1,4 @@
-# Estado del proyecto TitanCoach (actualizado 2026-12-08, fin de US6)
+# Estado del proyecto TitanCoach (actualizado 2026-12-08, fase final: T051–T053a)
 
 Documento de traspaso: lo que cualquier sesión nueva debe leer primero.
 
@@ -50,10 +50,15 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
    `/api/aforo`), socios (alta con PIN inicial visible una vez, edición, desactivar, reiniciar PIN, eliminar
    datos con la palabra ELIMINAR: visitas intactas y DNI libre) y personal (crear, editar, rol, contraseña,
    desactivar). Desactivar, cambiar rol o clave cierra las sesiones abiertas. 173 Vitest + 46 e2e.
-9. Siguiente: fase final (T051–T056): accesibilidad, cabeceras de seguridad, `npm run verify`,
-   rendimiento con 4G simulada y luego el despliegue (pedir confirmación antes de migrar y desplegar).
-10. Pruebas (unit, integración, e2e) → despliegue en `coach.titangymfit.online` → verificación
-   con el MCP → informe Word y guía de capturas.
+9. Fase final, parte local (T051–T053a): cabeceras de seguridad (Worker + `public/_headers` con el hash
+   del script de la portada: si se cambia el script, `node scripts/hash-portada.mjs` y pegar el hash),
+   DNI de la portada por `sessionStorage` (no en la URL), auditoría de accesibilidad en e2e, prueba de
+   rendimiento sobre la compilación (`npm run test:rendimiento`, usa el puerto 8790) y `npm run verify`
+   completo en `docs/evidencias/pruebas.txt`: 179 Vitest + 50 e2e + 2 de rendimiento.
+10. Siguiente: T054 desplegar (migraciones remotas + `npm run deploy`) — PEDIR CONFIRMACIÓN antes;
+   luego T055 verificar con el MCP y T056 recorrer quickstart.md en producción (revisar ahí la CSP de la
+   SPA con Turnstile real y volver a medir el rendimiento).
+11. Después: informe Word y guía de capturas.
 
 ## Cómo trabajar
 - `npm run dev` (puerto 8788), `npm test`, `npm run test:e2e`, `npm run verify`.

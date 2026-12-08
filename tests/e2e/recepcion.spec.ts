@@ -68,11 +68,3 @@ test("un DNI que no existe muestra el mensaje", async ({ page }) => {
 	await page.keyboard.press("Enter");
 	await expect(page.getByRole("status").filter({ hasText: "No encontramos ese DNI" })).toBeVisible();
 });
-
-test("la portada lleva el DNI a Ingresar", async ({ page }) => {
-	await page.goto("/");
-	await page.getByLabel("Tu DNI").fill("45678912");
-	await page.getByRole("button", { name: "Ver mi rutina" }).click();
-	await expect(page).toHaveURL(/\/app\/ingresar\?dni=45678912$/);
-	await expect(page.getByLabel("DNI")).toHaveValue("45678912");
-});

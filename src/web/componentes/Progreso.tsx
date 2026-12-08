@@ -172,7 +172,7 @@ export function SelectorSemanas({ valor, cambiar }: { valor: 4 | 12; cambiar: (s
 					type="button"
 					aria-pressed={valor === s}
 					onClick={() => cambiar(s)}
-					className={`h-9 px-3 text-xs font-semibold ${valor === s ? "bg-cobre text-carbon-2" : "text-white/70"}`}
+					className={`h-11 px-3.5 text-xs font-semibold ${valor === s ? "bg-cobre text-carbon-2" : "text-white/70"}`}
 				>
 					{s} sem
 				</button>

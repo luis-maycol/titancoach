@@ -10,7 +10,8 @@
 		"typecheck": "cf workers types && tsc",
 		"test": "vitest run",
 		"test:e2e": "playwright test",
-		"verify": "npm run typecheck && npm run test && npm run test:e2e",
+		"test:rendimiento": "playwright test --config playwright.rendimiento.config.ts",
+		"verify": "npm run typecheck && npm run test && npm run test:e2e && npm run test:rendimiento",
 		"db:migrar:local": "cf d1 migrations apply c3b9a745-a93b-43df-b10a-07c9553c4d2b --local",
 		"db:semilla:local": "node scripts/generar-semilla-local.mjs && cf d1 raw c3b9a745-a93b-43df-b10a-07c9553c4d2b --local --batch @scripts/semilla-local.json"
 	},

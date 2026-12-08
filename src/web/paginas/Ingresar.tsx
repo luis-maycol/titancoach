@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Navigate, useNavigate, useSearchParams } from "react-router";
+import { Navigate, useNavigate } from "react-router";
 import { ErrorDeApi, pedir } from "../lib/api";
 import { INICIO_POR_ROL, useSesion, type Usuario } from "../lib/sesion";
 import { cargarTurnstile } from "../lib/turnstile";
@@ -8,11 +8,22 @@ import { cargarTurnstile } from "../lib/turnstile";
 
 type EstadoVerificacion = "cargando" | "listo" | "error";
 
+function dniDeLaPortada(): string {
+	try {
+		const dni = sessionStorage.getItem("tc_dni") ?? "";
+		sessionStorage.removeItem("tc_dni");
+		return dni.replace(/\D/g, "").slice(0, 8);
+	} catch {
+		return "";
+	}
+}
+
 export function Ingresar() {
 	const { usuario, ponerUsuario } = useSesion();
 	const navegar = useNavigate();
-	const [params] = useSearchParams();
-	const [dni, ponerDni] = useState(() => (params.get("dni") ?? "").replace(/\D/g, "").slice(0, 8));
+	// El DNI que se escribió en la portada llega por sessionStorage, no en la URL: así no queda en
+	// el historial ni en los registros de Cloudflare (T052).
+	const [dni, ponerDni] = useState(dniDeLaPortada);
 	const [clave, ponerClave] = useState("");
 	const [token, ponerToken] = useState<string | null>(null);
 	const [verificacion, ponerVerificacion] = useState<EstadoVerificacion>("cargando");

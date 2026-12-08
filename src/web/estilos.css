@@ -96,7 +96,8 @@
 	}
 	/* Botones de filtro (zona, día, rutina) y botones chicos de ± */
 	.chip {
-		min-height: 40px;
+		/* T051: objetivo táctil de al menos 44 px */
+		min-height: 44px;
 		padding: 0 14px;
 		border: 1px solid rgb(255 255 255 / 0.18);
 		background: transparent;

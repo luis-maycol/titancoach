@@ -13,7 +13,9 @@
 <link rel="preload" as="image" href="img/portada.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Arapey:ital@0;1&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- T053a: las fuentes no bloquean el script (media="print" y el script las activa) y el aforo se pide desde ya -->
+<link id="fuentes" href="https://fonts.googleapis.com/css2?family=Arapey:ital@0;1&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print">
+<link rel="preload" href="/api/aforo" as="fetch" crossorigin="anonymous">
 <style>
 :root{
   --bg:#24282A; --bg2:#1C1F21; --bg3:#2C3133; --line:rgba(255,255,255,.09);
@@ -283,6 +285,14 @@ footer .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:26px;c
 .captura .rv{opacity:1;transform:none;transition:none}
 .captura .hero{height:820px}
 .captura *{transition:none!important}
+/* T051: contraste AA (4,5:1) y objetivos táctiles de al menos 44 px */
+.btn{color:#1c1f21}
+.btn.line{color:#fff}
+.chart .lim{color:#e8836f}
+.nav ul a,footer nav a{display:inline-flex;align-items:center;min-height:44px}
+.nav ul a{padding:0}
+.aforo-pill,.tabs button,.coach-nav button{min-height:44px}
+.burger{min-width:44px;min-height:44px}
 /* T046 (FR-030): si el dispositivo pide menos movimiento, nada se mueve solo. Todo se ve completo
    desde el inicio y los carruseles solo cambian con las flechas o los puntos. */
 @media (prefers-reduced-motion: reduce){
@@ -334,7 +344,7 @@ footer .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:26px;c
     <h1 class="rv d1">Entrena con <em>plan</em>,<br>no a ciegas</h1>
     <p class="lead rv d2">TitanCoach te muestra tu rutina del día, tu <span class="rotador" id="rot">progreso</span> y cuánta gente hay en el gym antes de salir de casa.</p>
     <form class="dni rv d3" id="ingresar" action="/app/ingresar" method="get">
-      <input name="dni" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" required aria-label="Tu DNI" placeholder="Ingresa tu DNI (8 dígitos)">
+      <input id="dniPortada" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" required aria-label="Tu DNI" placeholder="Ingresa tu DNI (8 dígitos)">
       <button class="btn">Ver mi rutina</button>
     </form>
   </div>
@@ -551,6 +561,7 @@ footer .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:26px;c
 </footer>
 
 <script>
+document.getElementById('fuentes').media = 'all';
 const CAP = location.search.includes('captura');
 if (CAP) document.documentElement.classList.add('captura');
 /* En modo captura, o si el dispositivo pide menos movimiento (T046, FR-030), nada se mueve solo.
@@ -558,6 +569,15 @@ if (CAP) document.documentElement.classList.add('captura');
 const MENOS = matchMedia('(prefers-reduced-motion: reduce)');
 const quieto = () => CAP || MENOS.matches;
 const cada = (f, ms) => quieto() ? 0 : setInterval(() => { if (!document.hidden && !quieto()) f(); }, ms);
+
+/* El DNI viaja a /app/ingresar por sessionStorage, no en la URL (no queda en historial ni registros) */
+document.getElementById('ingresar').addEventListener('submit', e => {
+  e.preventDefault();
+  const dni = document.getElementById('dniPortada').value.replace(/\D/g, '');
+  if (dni.length !== 8) return;
+  try { sessionStorage.setItem('tc_dni', dni); } catch { /* sin almacenamiento: se escribe de nuevo */ }
+  location.href = '/app/ingresar';
+});
 
 /* Navegación sólida al bajar */
 const nav = document.getElementById('nav');

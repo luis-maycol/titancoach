@@ -171,10 +171,10 @@ description: "Lista de tareas de TitanCoach (001-titancoach-mvp)"
 
 **Purpose**: Calidad transversal, despliegue y evidencias
 
-- [ ] T051 [P] Revisión de accesibilidad (contraste AA, objetivos ≥ 44 px, `aria-live` en mensajes) en todas las páginas de `src/web/paginas/`
-- [ ] T052 [P] Revisión de seguridad: cabeceras (`Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy`) en `src/worker/middleware/cabeceras.ts`; sin DNI en logs
-- [ ] T053 Ejecutar `npm run verify` (tipos, unit, integración, e2e) y guardar la salida en `docs/evidencias/pruebas.txt`
-- [ ] T053a [P] Prueba de rendimiento `tests/e2e/rendimiento.spec.ts` con red 4G simulada: Inicio del socio y página pública interactivas en < 2 s (SC-005)
+- [X] T051 [P] Revisión de accesibilidad (contraste AA, objetivos ≥ 44 px, `aria-live` en mensajes) en todas las páginas de `src/web/paginas/`
+- [X] T052 [P] Revisión de seguridad: cabeceras (`Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy`) en `src/worker/middleware/cabeceras.ts`; sin DNI en logs
+- [X] T053 Ejecutar `npm run verify` (tipos, unit, integración, e2e) y guardar la salida en `docs/evidencias/pruebas.txt`
+- [X] T053a [P] Prueba de rendimiento `tests/e2e/rendimiento.spec.ts` con red 4G simulada: Inicio del socio y página pública interactivas en < 2 s (SC-005)
 - [ ] T054 Aplicar migraciones remotas y desplegar con `cf deploy` en `coach.titangymfit.online`
 - [ ] T055 Verificar con el MCP de Cloudflare: Worker, tablas de D1, bucket R2, dominio y `GET /api/aforo` = 200; anotar en `docs/evidencias/registro-mcp.md`
 - [ ] T056 Recorrer `quickstart.md` (V1–V10) en producción y registrar resultados

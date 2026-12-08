@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { tareasProgramadas } from "./cron";
+import { cabecerasSeguridad } from "./middleware/cabeceras";
 import { manejarError, responderError } from "./middleware/errores";
 import { cargarSesion } from "./middleware/sesion";
 import aforo from "./rutas/aforo";
@@ -38,6 +39,7 @@ api.route("/config", config);
 api.onError(manejarError);
 
 const app = new Hono<Entorno>();
+app.use(cabecerasSeguridad);
 app.route("/api", api);
 // notFound de Hono solo vale en la app principal: las rutas /api que no existen caen aquí.
 app.all("/api/*", (c) => responderError(c, 404, "no_existe", "Ese recurso no existe"));

@@ -20,6 +20,8 @@ export default defineConfig(({ mode }) => ({
 			DB: bindings.d1({ name: "titancoach-db", id: "c3b9a745-a93b-43df-b10a-07c9553c4d2b" }),
 			MEDIA: bindings.r2({ name: "titancoach-media" }),
 			ASSETS: bindings.assets(),
+			// Modo de la configuración: en "development" no va la CSP de la SPA (Vite usa scripts en línea).
+			MODO: bindings.text(mode ?? "production"),
 			TURNSTILE_SITE_KEY: bindings.text(mode === "development" ? TURNSTILE_PRUEBA : TURNSTILE_REAL),
 			// Clave secreta: local en .dev.vars; en producción sale de secretos-turnstile.json
 			// (ignorado por git) con `cf deploy --secrets-file`.
