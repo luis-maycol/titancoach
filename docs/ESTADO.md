@@ -55,9 +55,15 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
    DNI de la portada por `sessionStorage` (no en la URL), auditoría de accesibilidad en e2e, prueba de
    rendimiento sobre la compilación (`npm run test:rendimiento`, usa el puerto 8790) y `npm run verify`
    completo en `docs/evidencias/pruebas.txt`: 179 Vitest + 50 e2e + 2 de rendimiento.
-10. Siguiente: T054 desplegar (migraciones remotas + `npm run deploy`) — PEDIR CONFIRMACIÓN antes;
-   luego T055 verificar con el MCP y T056 recorrer quickstart.md en producción (revisar ahí la CSP de la
-   SPA con Turnstile real y volver a medir el rendimiento).
+10. Desplegado (T054–T055, 8 dic 2026): migraciones remotas aplicadas, `npm run deploy` en
+   `coach.titangymfit.online` (versión 2d815993, cron `*/30`), cabeceras comprobadas con curl y recursos con
+   el MCP (registro 78–82). Portada y pantalla de ingreso revisadas en producción: Turnstile real visible.
+   La zona inyecta Web Analytics y un script de detección de bots que la CSP bloquea (el sitio funciona);
+   falta que el usuario decida si se permiten o se apagan en el panel.
+   Producción tiene 0 usuarios: el dueño crea su administrador con `npm run admin:crear` (pide DNI, nombre
+   y contraseña; nunca lo hace el asistente).
+   Siguiente: T056 recorrer quickstart.md (V1–V10) en producción con esa cuenta y volver a medir el
+   rendimiento en el dominio real.
 11. Después: informe Word y guía de capturas.
 
 ## Cómo trabajar

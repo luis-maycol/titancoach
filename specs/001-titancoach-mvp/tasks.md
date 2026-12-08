@@ -175,8 +175,8 @@ description: "Lista de tareas de TitanCoach (001-titancoach-mvp)"
 - [X] T052 [P] Revisión de seguridad: cabeceras (`Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy`) en `src/worker/middleware/cabeceras.ts`; sin DNI en logs
 - [X] T053 Ejecutar `npm run verify` (tipos, unit, integración, e2e) y guardar la salida en `docs/evidencias/pruebas.txt`
 - [X] T053a [P] Prueba de rendimiento `tests/e2e/rendimiento.spec.ts` con red 4G simulada: Inicio del socio y página pública interactivas en < 2 s (SC-005)
-- [ ] T054 Aplicar migraciones remotas y desplegar con `cf deploy` en `coach.titangymfit.online`
-- [ ] T055 Verificar con el MCP de Cloudflare: Worker, tablas de D1, bucket R2, dominio y `GET /api/aforo` = 200; anotar en `docs/evidencias/registro-mcp.md`
+- [X] T054 Aplicar migraciones remotas y desplegar con `cf deploy` en `coach.titangymfit.online`
+- [X] T055 Verificar con el MCP de Cloudflare: Worker, tablas de D1, bucket R2, dominio y `GET /api/aforo` = 200; anotar en `docs/evidencias/registro-mcp.md`
 - [ ] T056 Recorrer `quickstart.md` (V1–V10) en producción y registrar resultados
 
 ---
