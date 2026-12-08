@@ -124,7 +124,7 @@ primero y deben fallar antes de implementar. Nunca se llama a la IA real en las 
 
 - [X] T033 [P] Accesibilidad: incluir el panel del asistente y la tarjeta del resumen en `tests/e2e/accesibilidad.spec.ts` (contraste, nombres, controles ≥ 44 px, `prefers-reduced-motion`)
 - [X] T034 [P] Comprobar que la CSP de la SPA (`src/worker/middleware/cabeceras.ts`) no necesita cambios (la IA se llama desde el Worker, no desde el navegador)
-- [ ] T035 Ejecutar `npm run verify` y guardar la salida en `docs/evidencias/pruebas.txt`
+- [X] T035 Ejecutar `npm run verify` y guardar la salida en `docs/evidencias/pruebas.txt`
 - [ ] T036 Antes de desplegar, confirmar con el MCP de Cloudflare el plan de la cuenta (Workers Free = sin cobro por exceso) y PEDIR APROBACIÓN al dueño para aplicar la migración 0003 remota y desplegar
 - [ ] T037 Aplicar `0003_uso_ia.sql` remota y desplegar con `npm run deploy`; verificar con el MCP el binding `AI` y la tabla `uso_ia`
 - [ ] T038 Con aprobación del dueño, recorrer `specs/002-asistente-ia/quickstart.md` V-IA6 en producción (1 borrador y 1 resumen reales), medir el tiempo y comprobar las filas de `uso_ia`

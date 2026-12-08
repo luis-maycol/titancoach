@@ -72,8 +72,7 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
    aprobados; implementadas US1 (borrador de rutina en Rutinas), US2 (resumen semanal en Reportes) y
    US3 (cupo 10/3 por persona + tope global 40/6, tabla `uso_ia`, migración 0003). En local y en
    pruebas la IA es simulada (no gasta). Pantallas del personal con carga diferida (React.lazy).
-   verify: tipos, 229 Vitest y 56 e2e en verde; el rendimiento local de la portada (sin cambios) sale
-   inestable con la máquina cargada → repetir `npm run test:rendimiento` con la máquina libre (T035).
+   verify completo en verde con la máquina libre (T035): 229 Vitest, 56 e2e, rendimiento 2/2.
    Faltan T036–T039: PEDIR APROBACIÓN para migración 0003 remota + despliegue, y probar la IA real en
    producción (V-IA6) con permiso.
 12. Después: informe Word y guía de capturas.
