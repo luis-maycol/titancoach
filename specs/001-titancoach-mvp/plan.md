@@ -17,7 +17,7 @@ el ingreso se protege con Turnstile y un Cron Trigger cierra las visitas al fina
 
 **Language/Version**: TypeScript 5.x (modo estricto), ES2022, runtime `workerd`
 
-**Primary Dependencies**: Hono 4 (API), Zod 3 (validación), React 19 + React Router 7 + Vite (SPA), Tailwind CSS 4, `@cloudflare/vite-plugin`, CLI `cf`
+**Primary Dependencies**: Hono 4 (API), Zod 4 (validación; Zod 3 tiene el aviso GHSA-mrhx-c7xc-m3w5), React 19 + React Router 7 + Vite (SPA), Tailwind CSS 4, `@cloudflare/vite-plugin`, CLI `cf`
 
 **Storage**: Cloudflare D1 (`titancoach-db`, SQLite) con migraciones versionadas; R2 (`titancoach-media`) para fotos de ejercicios y del sitio
 

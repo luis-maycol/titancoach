@@ -52,5 +52,12 @@ Cada fila es una llamada real hecha desde Claude Code. La columna "Captura" indi
 | 33 | — | mover carpeta | Separar TitanCoach de la carpeta de TitanGym | Proyecto en `C:\TITANCOACH` con su propio `CLAUDE.md` |
 | 34 | git / GitHub | `git remote add` + `git push` | Repositorio propio privado | https://github.com/luis-maycol/titancoach (ramas `main` y `001-titancoach-mvp`) |
 
+## Programación (Spec Kit `speckit-implement`)
+
+| N.° | Herramienta | Comando | Qué se hizo | Resultado |
+|---|---|---|---|---|
+| 35 | CLI `cf` 1.0.0-beta.28 | `cf auth whoami`, `cf init workers` (proyecto de referencia aparte) | Confirmar sesión en Cloudflare y tomar las plantillas oficiales de `cloudflare.config.ts` y `vite.config.ts` | Sesión válida; plantillas copiadas al proyecto |
+| 36 | Spec Kit | `speckit-implement` Fase 1 (T001, T002, T006, T007) | `package.json`, `tsconfig.json`, `vite.config.ts`, `cloudflare.config.ts` (D1, R2, assets, Turnstile, cron cada 30 min, dominio), `vitest.config.ts` (runtime de Workers + migraciones), `playwright.config.ts` (escritorio y Pixel 7). Zod 4 en vez de 3 por el aviso de seguridad GHSA-mrhx-c7xc-m3w5 | `npm audit`: 0 vulnerabilidades; `tsc` sin errores; Vitest 3/3; Playwright 2/2; `cf build` correcto |
+
 Imágenes: `docs/prototipo/` (paleta del logo) y `docs/prototipo/v1-paleta-inicial/` (primera versión, para mostrar la iteración).
 Paleta extraída del logo con Python (análisis de color por tono/saturación): ver `docs/marca/`.

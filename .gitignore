@@ -4,3 +4,12 @@ node_modules/
 secretos*.json
 dist/
 .claude/settings.local.json
+.cloudflare/
+.env*
+!.dev.vars.example
+*.log
+coverage/
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db
