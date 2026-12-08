@@ -73,8 +73,9 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
    US3 (cupo 10/3 por persona + tope global 40/6, tabla `uso_ia`, migración 0003). En local y en
    pruebas la IA es simulada (no gasta). Pantallas del personal con carga diferida (React.lazy).
    verify completo en verde con la máquina libre (T035): 229 Vitest, 56 e2e, rendimiento 2/2.
-   Faltan T036–T039: PEDIR APROBACIÓN para migración 0003 remota + despliegue, y probar la IA real en
-   producción (V-IA6) con permiso.
+   Desplegado (T036–T037, 8 dic 2026): cuenta sin Workers Paid (la IA no puede cobrar), migración
+   0003 remota aplicada, versión `108cb935` con el binding `AI`; `/api/ia/*` responde 401 sin sesión.
+   Faltan T038 (probar 1 borrador y 1 resumen reales en producción, CON PERMISO) y T039.
 12. Después: informe Word y guía de capturas.
 
 ## Cómo trabajar
