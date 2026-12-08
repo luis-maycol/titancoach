@@ -2,7 +2,9 @@ import { Hono } from "hono";
 import { tareasProgramadas } from "./cron";
 import { manejarError, responderError } from "./middleware/errores";
 import { cargarSesion } from "./middleware/sesion";
+import aforo from "./rutas/aforo";
 import auth from "./rutas/auth";
+import visitas from "./rutas/visitas";
 import type { Entorno } from "./tipos";
 
 // Un Worker, tres partes (plan.md): "/" página pública (Static Assets), "/app/*" SPA de React
@@ -14,6 +16,8 @@ api.get("/salud", (c) => c.json({ ok: true }));
 // Datos públicos que la SPA necesita antes de iniciar sesión (solo la clave PÚBLICA de Turnstile).
 api.get("/publico", (c) => c.json({ turnstileSiteKey: c.env.TURNSTILE_SITE_KEY }));
 api.route("/auth", auth);
+api.route("/aforo", aforo);
+api.route("/visitas", visitas);
 api.onError(manejarError);
 
 const app = new Hono<Entorno>();

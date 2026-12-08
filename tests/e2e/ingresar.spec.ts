@@ -14,7 +14,7 @@ async function ingresar(page: Page, dni: string, clave: string) {
 test("recepción ingresa, ve su pantalla y sale", async ({ page }) => {
 	await ingresar(page, "10000003", "titan-recep-local");
 	await expect(page).toHaveURL(/\/app\/recepcion$/);
-	await expect(page.getByRole("heading", { name: "Recepción" })).toBeVisible();
+	await expect(page.getByRole("heading", { name: "Marcar entrada" })).toBeVisible();
 	await page.getByRole("button", { name: "Salir" }).filter({ visible: true }).click();
 	await expect(page).toHaveURL(/\/app\/ingresar$/);
 });
@@ -26,7 +26,8 @@ test("el socio ingresa con su PIN y llega a su inicio", async ({ page }) => {
 });
 
 test("con clave errada muestra el error y no entra", async ({ page }) => {
-	await ingresar(page, "47123456", "999888");
+	// DNI al azar que no existe: la respuesta es la misma y el límite de intentos no se acumula entre corridas.
+	await ingresar(page, String(80_000_000 + Math.floor(Math.random() * 9_999_999)), "999888");
 	await expect(page.getByText("DNI o clave incorrectos")).toBeVisible();
 	await expect(page).toHaveURL(/\/app\/ingresar$/);
 });

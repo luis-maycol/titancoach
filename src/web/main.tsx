@@ -7,6 +7,7 @@ import { Pendiente } from "./componentes/Pendiente";
 import { INICIO_POR_ROL, ProveedorSesion, useSesion } from "./lib/sesion";
 import { CambiarClave } from "./paginas/CambiarClave";
 import { Ingresar } from "./paginas/Ingresar";
+import { Recepcion } from "./paginas/Recepcion";
 import "./estilos.css";
 
 // T019: base de la SPA en /app/ con rutas protegidas por rol (FR-003).
@@ -77,7 +78,7 @@ function App() {
 					path="/recepcion"
 					element={
 						<Protegida roles={["recepcion", "admin"]}>
-							<Pendiente titulo="Recepción" historia="US1" />
+							<Recepcion />
 						</Protegida>
 					}
 				/>

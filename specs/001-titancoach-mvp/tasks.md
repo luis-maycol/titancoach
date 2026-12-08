@@ -68,18 +68,18 @@ description: "Lista de tareas de TitanCoach (001-titancoach-mvp)"
 
 ### Tests for User Story 1 ⚠️
 
-- [ ] T021 [P] [US1] Prueba de integración `tests/integration/visitas.test.ts`: entrada correcta, `ya_dentro`, `inactivo`, `dni_no_existe`, `aforo_completo`, dos entradas simultáneas (solo una pasa), salida, `ya_salio`, permisos (socio → 403)
-- [ ] T022 [P] [US1] Prueba de integración `tests/integration/aforo.test.ts`: `GET /api/aforo` sin sesión, nivel en 20 y 32 de 40, cabecera de caché
-- [ ] T023 [P] [US1] Prueba de integración `tests/integration/cron.test.ts`: visitas abiertas tras la hora de cierre quedan cerradas con `cerrada_por_sistema = 1`
-- [ ] T024 [P] [US1] Prueba e2e `tests/e2e/recepcion.spec.ts`: recepción marca entrada y salida y la página pública muestra el aforo nuevo
+- [X] T021 [P] [US1] Prueba de integración `tests/integration/visitas.test.ts`: entrada correcta, `ya_dentro`, `inactivo`, `dni_no_existe`, `aforo_completo`, dos entradas simultáneas (solo una pasa), salida, `ya_salio`, permisos (socio → 403)
+- [X] T022 [P] [US1] Prueba de integración `tests/integration/aforo.test.ts`: `GET /api/aforo` sin sesión, nivel en 20 y 32 de 40, cabecera de caché
+- [X] T023 [P] [US1] Prueba de integración `tests/integration/cron.test.ts`: visitas abiertas tras la hora de cierre quedan cerradas con `cerrada_por_sistema = 1`
+- [X] T024 [P] [US1] Prueba e2e `tests/e2e/recepcion.spec.ts`: recepción marca entrada y salida y la página pública muestra el aforo nuevo
 
 ### Implementation for User Story 1
 
-- [ ] T025 [US1] Implementar `src/worker/servicios/visitas.ts` (entrada en una sola sentencia con control de aforo, salida, dentro ahora, movimientos de hoy)
-- [ ] T026 [US1] Implementar `src/worker/rutas/visitas.ts` y `src/worker/rutas/aforo.ts` (`/aforo`, `/aforo/por-hora`, Cache API 10 s)
-- [ ] T027 [US1] Implementar el cierre automático en `src/worker/cron.ts` y conectarlo al handler `scheduled`
-- [ ] T028 [US1] Implementar `src/web/paginas/Recepcion.tsx` según el prototipo de Claude Design (DNI grande, mensajes de resultado, 40 casillas de aforo, dentro ahora con tiempo, movimientos)
-- [ ] T029 [P] [US1] Llevar la landing a `public/index.html` y `public/img/`: aforo real con `fetch('/api/aforo')` cada 20 s, gráfico con `/api/aforo/por-hora`, DNI de la portada que lleva a `/app/ingresar?dni=`
+- [X] T025 [US1] Implementar `src/worker/servicios/visitas.ts` (entrada en una sola sentencia con control de aforo, salida, dentro ahora, movimientos de hoy)
+- [X] T026 [US1] Implementar `src/worker/rutas/visitas.ts` y `src/worker/rutas/aforo.ts` (`/aforo`, `/aforo/por-hora`, Cache API 10 s)
+- [X] T027 [US1] Implementar el cierre automático en `src/worker/cron.ts` y conectarlo al handler `scheduled`
+- [X] T028 [US1] Implementar `src/web/paginas/Recepcion.tsx` según el prototipo de Claude Design (DNI grande, mensajes de resultado, 40 casillas de aforo, dentro ahora con tiempo, movimientos)
+- [X] T029 [P] [US1] Llevar la landing a `public/index.html` y `public/img/`: aforo real con `fetch('/api/aforo')` cada 20 s, gráfico con `/api/aforo/por-hora`, DNI de la portada que lleva a `/app/ingresar?dni=`
 
 **Checkpoint**: MVP funcional: asistencia y aforo público
 

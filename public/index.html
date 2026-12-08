@@ -1,12 +1,707 @@
-<!doctype html>
+<!DOCTYPE html>
+<!-- TitanCoach · Página pública (prototipo interactivo).
+     Estilo tomado de la referencia aprobada por el usuario: fondo carbón #24282A, acento cobre #C48F46,
+     tipografía Arapey (titular), Lora (títulos de sección) y Open Sans (texto).
+     Se mantiene el logo oficial de TITÁN GYM FITNESS. Fotos y datos reales del gimnasio.
+     El aforo y la afluencia por hora salen de la API real (/api/aforo y /api/aforo/por-hora, T029).
+     El gráfico de progreso es una ilustración de lo que el socio ve en la app. -->
 <html lang="es">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>TITÁN GYM FITNESS</title>
-	</head>
-	<body>
-		<!-- Provisional: T029 trae aquí la landing de docs/prototipo/landing/. -->
-		<p>TITÁN GYM FITNESS</p>
-	</body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TitanCoach · TITÁN GYM FITNESS · Satipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arapey:ital@0;1&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#24282A; --bg2:#1C1F21; --bg3:#2C3133; --line:rgba(255,255,255,.09);
+  --cobre:#C48F46; --cobre2:#D9A863; --txt:#fff; --txt2:rgba(255,255,255,.7); --txt3:rgba(255,255,255,.5);
+  --bajo:#4CAF6E; --mod:#E0A030; --lleno:#C84B3C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt2);font:16px/1.75 "Open Sans",sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{color:var(--txt);font-weight:400}
+h1{font-family:"Arapey",serif}
+h2,h3{font-family:"Lora",serif}
+.wrap{max-width:1170px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 30px;
+  font:600 13px "Open Sans";letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--cobre);
+  color:#fff;background:var(--cobre);transition:.3s;cursor:pointer}
+.btn:hover{background:transparent;color:var(--cobre)}
+.btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.btn.line:hover{border-color:var(--cobre);color:var(--cobre)}
+
+/* Ornamento de sección (línea · rombo · línea), como el separador de la referencia */
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--cobre);
+  font:600 13px "Open Sans";letter-spacing:.3em;text-transform:uppercase}
+.eyebrow::before,.eyebrow::after{content:"";width:46px;height:1px;background:var(--cobre);opacity:.7}
+.eyebrow.left{justify-content:flex-start}
+.eyebrow.left::before{display:none}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0}
+.orn i{width:60px;height:1px;background:rgba(196,143,70,.5)}
+.orn b{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--cobre)}
+.sec{padding:110px 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 60px}
+.sec-head h2{font-size:clamp(34px,5vw,50px);line-height:1.15;margin-top:14px}
+.sec-head p{margin-top:16px}
+
+/* Barra superior */
+.topbar{background:var(--bg2);border-bottom:1px solid var(--line);font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:44px;gap:20px}
+.topbar span b{color:var(--cobre);font-weight:600;margin-right:6px}
+.abierto{display:inline-flex;align-items:center;gap:8px}
+.abierto i{width:8px;height:8px;border-radius:50%;background:var(--txt3)}
+.abierto.si i{background:var(--bajo);box-shadow:0 0 0 0 rgba(76,175,110,.7);animation:pulso 1.8s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 10px rgba(76,175,110,0)}100%{box-shadow:0 0 0 0 rgba(76,175,110,0)}}
+
+/* Navegación: logo al centro, enlaces a los lados (como la referencia) */
+header.nav{position:sticky;top:0;z-index:50;transition:.35s;background:rgba(36,40,42,0)}
+header.nav.solid{background:rgba(28,31,33,.96);box-shadow:0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+header.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:96px;transition:.35s}
+header.nav.solid .wrap{height:74px}
+.nav ul{display:flex;gap:34px;list-style:none;font:600 13px "Open Sans";letter-spacing:.16em;text-transform:uppercase}
+.nav ul.r{justify-content:flex-end}
+.nav ul a{color:#fff;position:relative;padding:6px 0}
+.nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--cobre);transition:.3s}
+.nav ul a:hover{color:var(--cobre)} .nav ul a:hover::after{right:0}
+.logo{width:76px;height:76px;border-radius:50%;overflow:hidden;border:2px solid var(--cobre);transition:.35s;background:#000}
+.nav.solid .logo{width:58px;height:58px}
+.logo img{width:100%;height:100%;object-fit:cover}
+.burger{display:none;background:none;border:0;color:#fff;font-size:26px;justify-self:end;cursor:pointer}
+
+/* Hero con fotos reales en carrusel (efecto Ken Burns) */
+.hero{position:relative;height:calc(100vh - 140px);min-height:600px;max-height:880px;overflow:hidden;margin-top:-96px;padding-top:96px}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease}
+.slide.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.18) translate(1.5%,1%)}to{transform:scale(1.02) translate(0,0)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,31,33,.75),rgba(36,40,42,.55) 40%,rgba(36,40,42,.92) 92%,var(--bg))}
+.hero-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px}
+.hero h1{font-size:clamp(46px,8.5vw,104px);line-height:1;margin:22px 0 18px;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+.hero h1 em{color:var(--cobre);font-style:italic}
+.hero p.lead{font-size:clamp(16px,2vw,19px);max-width:620px;color:rgba(255,255,255,.85)}
+.rotador{display:inline-block;color:var(--cobre2);font-family:"Lora";font-style:italic;transition:opacity .4s}
+.dni{margin-top:34px;display:flex;width:100%;max-width:560px;border:1px solid rgba(255,255,255,.35);background:rgba(28,31,33,.6);backdrop-filter:blur(4px)}
+.dni input{flex:1;min-width:0;background:none;border:0;color:#fff;font:16px "Open Sans";padding:0 20px;height:56px;outline:none}
+.dni input::placeholder{color:rgba(255,255,255,.55)}
+.dni .btn{height:56px}
+.hero-dots{position:absolute;z-index:3;bottom:120px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.hero-dots i{width:34px;height:2px;background:rgba(255,255,255,.3);overflow:hidden;position:relative}
+.hero-dots i.on::after{content:"";position:absolute;inset:0;background:var(--cobre);animation:barra 6s linear forwards}
+@keyframes barra{from{transform:translateX(-100%)}to{transform:none}}
+.aforo-pill{position:absolute;z-index:3;bottom:40px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;
+  background:rgba(28,31,33,.85);border:1px solid rgba(196,143,70,.4);padding:12px 22px;font-size:14px;white-space:nowrap}
+.aforo-pill b{color:#fff}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--bajo);animation:pulso 1.8s infinite}
+
+/* Cinta en movimiento */
+.cinta{background:var(--cobre);color:#1C1F21;overflow:hidden;white-space:nowrap;padding:16px 0}
+.cinta div{display:inline-flex;gap:50px;animation:marq 32s linear infinite;font:400 26px "Lora";font-style:italic}
+.cinta span::after{content:"◆";font-size:11px;margin-left:50px;vertical-align:middle;font-style:normal}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* Qué hace TitanCoach */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.feat{text-align:center}
+.feat .ph{width:190px;height:190px;margin:0 auto;border-radius:50%;overflow:hidden;border:1px solid var(--line);padding:8px;transition:.4s}
+.feat .ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;transition:.6s}
+.feat:hover .ph{border-color:var(--cobre)} .feat:hover .ph img{transform:scale(1.1)}
+.feat h3{font-size:24px;margin:24px 0 10px}
+.feat p{font-size:15px}
+
+/* Nosotros */
+.about{background:var(--bg2)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-img{position:relative}
+.about-img img{width:100%;height:540px;object-fit:cover}
+.about-img::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--cobre);z-index:0}
+.about-img img{position:relative;z-index:1}
+.about-img .sello{position:absolute;z-index:2;right:-26px;bottom:40px;background:var(--cobre);color:#1C1F21;padding:22px 26px;text-align:center}
+.sello b{display:block;font:400 44px/1 "Arapey"} .sello small{font:700 11px "Open Sans";letter-spacing:.2em;text-transform:uppercase}
+.about h2{font-size:clamp(32px,4.4vw,46px);line-height:1.2;margin:14px 0 22px}
+.valores{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0}
+.valores div{border-top:1px solid var(--cobre);padding-top:14px}
+.valores b{display:block;color:#fff;font:400 20px "Lora"}
+.valores span{font-size:14px}
+
+/* Contadores con fondo fijo (parallax) */
+.counters{position:relative;padding:100px 0;background:url(img/peso-libre.jpg) center/cover fixed}
+.counters::before{content:"";position:absolute;inset:0;background:rgba(28,31,33,.86)}
+.counters .wrap{position:relative;display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.counters .c{border-right:1px solid var(--line);padding:10px}
+.counters .c:last-child{border:0}
+.counters b{display:block;color:var(--cobre);font:400 64px/1 "Arapey"}
+.counters span{display:block;margin-top:12px;font:600 13px "Open Sans";letter-spacing:.2em;text-transform:uppercase;color:#fff}
+
+/* Aforo en vivo y gráfico por hora */
+.vivo .grid{display:grid;grid-template-columns:400px 1fr;gap:40px}
+.card{background:var(--bg3);border:1px solid var(--line);padding:36px}
+.gauge{position:relative;width:260px;height:260px;margin:10px auto 0}
+.gauge svg{transform:rotate(-90deg)}
+.gauge .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge .val b{font:400 72px/1 "Arapey";color:#fff}
+.gauge .val small{font-size:13px;letter-spacing:.15em;text-transform:uppercase}
+#arco{transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1),stroke .6s}
+.estado{text-align:center;margin-top:22px}
+.estado b{font:400 26px "Lora";transition:color .6s}
+.estado p{font-size:14px}
+.leyenda{display:flex;justify-content:center;gap:18px;margin-top:22px;font-size:13px}
+.leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px}
+.tabs button{background:none;border:1px solid var(--line);color:var(--txt2);font:600 12px "Open Sans";letter-spacing:.15em;padding:9px 14px;cursor:pointer;transition:.25s}
+.tabs button.on,.tabs button:hover{border-color:var(--cobre);color:#fff;background:rgba(196,143,70,.15)}
+.chart{display:flex;align-items:flex-end;gap:14px;height:260px;border-bottom:1px solid var(--line);padding:0 6px;position:relative}
+.chart .lim{position:absolute;left:0;right:0;border-top:1px dashed rgba(200,75,60,.6);font-size:11px;color:var(--lleno);text-align:right}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar i{width:100%;max-width:56px;height:0;background:linear-gradient(180deg,var(--cobre2),var(--cobre));transition:height 1s cubic-bezier(.2,.8,.2,1),background .5s;position:relative}
+.bar i.ahora{background:linear-gradient(180deg,#fff,var(--cobre2));box-shadow:0 0 24px rgba(196,143,70,.6)}
+.bar i span{position:absolute;top:-24px;left:0;right:0;text-align:center;font-size:12px;color:#fff;opacity:0;transition:opacity .4s .6s}
+.bar.show i span{opacity:1}
+.horas{display:flex;gap:14px;padding:10px 6px 0}
+.horas span{flex:1;text-align:center;font-size:12px}
+.nota{font-size:12px;color:var(--txt3);margin-top:18px}
+
+/* Progreso: gráfico de línea que se dibuja */
+.prog{background:var(--bg2)}
+.prog .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center}
+.prog h2{font-size:clamp(32px,4.4vw,46px);line-height:1.2;margin:14px 0 20px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.kpis div{background:var(--bg3);padding:18px;border-left:2px solid var(--cobre)}
+.kpis b{display:block;color:#fff;font:400 30px/1.1 "Arapey"}
+.kpis span{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+#linea{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.4s ease}
+#area{opacity:0;transition:opacity 1.2s 1.4s}
+.pt{opacity:0;transition:opacity .4s}
+.drawn #linea{stroke-dashoffset:0} .drawn #area{opacity:1} .drawn .pt{opacity:1}
+
+/* Por qué elegirnos */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
+.why div{padding:44px 36px;border:1px solid var(--line);position:relative;overflow:hidden;transition:.4s}
+.why div::before{content:"";position:absolute;inset:0;background:var(--cobre);transform:scaleY(0);transform-origin:bottom;transition:.45s;z-index:0}
+.why div:hover::before{transform:scaleY(1)}
+.why div>*{position:relative;z-index:1}
+.why .n{font:400 48px/1 "Arapey";color:var(--cobre);transition:.4s}
+.why h3{font-size:23px;margin:14px 0 10px}
+.why div:hover .n,.why div:hover h3,.why div:hover p{color:#1C1F21}
+
+/* Galería en carrusel */
+.gal{position:relative}
+.gal-view{overflow:hidden;margin:0 -10px}
+.gal-track{display:flex;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.gal-item{flex:0 0 33.333%;padding:0 10px;position:relative}
+.gal-item .im{height:420px;overflow:hidden;position:relative}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:1s}
+.gal-item:hover img{transform:scale(1.08)}
+.gal-item .cap{position:absolute;left:10px;right:10px;bottom:0;padding:60px 24px 22px;background:linear-gradient(transparent,rgba(20,22,24,.95))}
+.cap b{display:block;font:400 24px "Lora";color:#fff}
+.cap span{font-size:14px}
+.flechas{display:flex;justify-content:center;gap:12px;margin-top:34px}
+.flechas button{width:50px;height:50px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font-size:20px;cursor:pointer;transition:.3s}
+.flechas button:hover{background:var(--cobre);border-color:var(--cobre)}
+
+/* Entrenadores en carrusel */
+.coach{background:var(--bg2)}
+.coach-stage{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;min-height:520px}
+.coach-foto{position:relative;height:520px}
+.coach-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.06);transition:opacity .9s,transform 1.4s}
+.coach-foto img.on{opacity:1;transform:none}
+.coach-foto::after{content:"";position:absolute;inset:auto -18px -18px 18px;height:100%;border:1px solid var(--cobre);z-index:-1}
+.coach-txt .slot{transition:opacity .5s,transform .5s}
+.coach-txt .slot.out{opacity:0;transform:translateY(16px)}
+.coach-txt h3{font-size:clamp(30px,4vw,42px);line-height:1.2;margin:14px 0 6px}
+.coach-txt .rol{color:var(--cobre);font:italic 20px "Lora"}
+.coach-txt p{margin-top:20px}
+.coach-nav{display:flex;gap:14px;margin-top:34px}
+.coach-nav button{background:none;border:0;border-top:2px solid rgba(255,255,255,.2);color:var(--txt2);text-align:left;padding-top:12px;font:600 13px "Open Sans";cursor:pointer;flex:1;position:relative}
+.coach-nav button.on{color:#fff}
+.coach-nav button.on::before{content:"";position:absolute;top:-2px;left:0;height:2px;background:var(--cobre);animation:llenar 6s linear forwards}
+@keyframes llenar{from{width:0}to{width:100%}}
+
+/* Horario y contacto */
+.hor .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.hor-card{background:var(--bg3);padding:50px;border:1px solid var(--line);position:relative}
+.hor-card::before{content:"";position:absolute;inset:10px;border:1px solid rgba(196,143,70,.25);pointer-events:none}
+.hor-card h3{font-size:34px;text-align:center;margin:12px 0 30px}
+.fila{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px dashed var(--line);transition:.3s}
+.fila.hoy{color:#fff;border-bottom-color:var(--cobre)}
+.fila.hoy b{color:var(--cobre)}
+.fila b{color:#fff;font-weight:600}
+.contacto-lista{display:grid;gap:22px;margin-top:10px}
+.contacto-lista div{display:flex;flex-direction:column}
+.contacto-lista small{color:var(--cobre);font:600 12px "Open Sans";letter-spacing:.2em;text-transform:uppercase}
+.contacto-lista span{color:#fff;font:400 20px "Lora"}
+
+footer{background:#16181A;padding:70px 0 30px;text-align:center;font-size:14px}
+footer .logo{margin:0 auto 18px;width:84px;height:84px}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:28px;margin:26px 0;font:600 12px "Open Sans";letter-spacing:.18em;text-transform:uppercase}
+footer nav a:hover{color:var(--cobre)}
+footer .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:26px;color:var(--txt3)}
+
+/* Aparición al hacer scroll */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.l{transform:translateX(-50px)} .rv.r{transform:translateX(50px)} .rv.z{transform:scale(.9)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}.d5{transition-delay:.6s}
+
+@media (max-width:980px){
+  .nav ul{display:none} .burger{display:block}
+  header.nav .wrap{grid-template-columns:1fr auto 1fr}
+  .feats{grid-template-columns:repeat(2,1fr)}
+  .about .wrap,.prog .wrap,.vivo .grid,.coach-stage,.hor .wrap{grid-template-columns:1fr}
+  .why{grid-template-columns:1fr 1fr}
+  .gal-item{flex-basis:50%}
+  .counters .wrap{grid-template-columns:1fr 1fr;gap:30px 0} .counters .c:nth-child(2){border:0}
+  .about-img .sello{right:10px}
+}
+@media (max-width:640px){
+  .sec{padding:76px 0}
+  .topbar .hide-m{display:none}
+  .topbar .wrap{justify-content:center}
+  header.nav .wrap{height:80px}
+  .logo{width:60px;height:60px}
+  .hero{margin-top:-80px;padding-top:80px;min-height:640px}
+  .dni{flex-direction:column;border:0;background:none;backdrop-filter:none;gap:10px}
+  .dni input{flex:none;border:1px solid rgba(255,255,255,.35);background:rgba(28,31,33,.7)}
+  .eyebrow{letter-spacing:.2em;font-size:12px} .eyebrow::before,.eyebrow::after{width:26px}
+  .feats,.why{grid-template-columns:1fr}
+  .feat .ph{width:160px;height:160px}
+  .gal-item{flex-basis:100%} .gal-item .im{height:360px}
+  .about-img img{height:380px} .coach-foto{height:420px}
+  .valores,.kpis{grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .counters b{font-size:50px}
+  .hor-card{padding:36px 24px}
+  .aforo-pill{font-size:12px;padding:10px 14px;gap:10px}
+  .aforo-pill .hide-m{display:none}
+  .card{padding:26px 18px} .chart{gap:8px}
+  .counters{background-attachment:scroll}
+}
+/* Modo captura (?captura): muestra todo sin esperar al scroll, para las imágenes del informe */
+.captura .rv{opacity:1;transform:none;transition:none}
+.captura .hero{height:820px}
+.captura *{transition:none!important}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="hide-m"><b>Dirección</b>Av. Perú 177, Satipo, Junín</span>
+    <span class="abierto" id="abierto"><i></i><span>Horario de hoy…</span></span>
+    <span class="hide-m"><b>WhatsApp</b>921 787 527</span>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#app">La app</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#vivo">Aforo</a></li>
+    </ul>
+    <a class="logo" href="#inicio" aria-label="TITÁN GYM FITNESS"><img src="img/logo.jpg" alt="Logo de TITÁN GYM FITNESS"></a>
+    <ul class="r">
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#entrenadores">Entrenadores</a></li>
+      <li><a href="#horario">Horario</a></li>
+      <li><a href="#ingresar" style="color:var(--cobre)">Ingresar</a></li>
+    </ul>
+    <button class="burger" aria-label="Menú">☰</button>
+  </div>
+</header>
+
+<!-- 1. HERO -->
+<section class="hero" id="inicio">
+  <div class="slide on" style="background-image:url(img/portada.jpg)"></div>
+  <div class="slide" style="background-image:url(img/maquinas.jpg)"></div>
+  <div class="slide" style="background-image:url(img/ambiente.jpg)"></div>
+  <div class="hero-in">
+    <div class="eyebrow rv">TITÁN GYM FITNESS · Satipo</div>
+    <h1 class="rv d1">Entrena con <em>plan</em>,<br>no a ciegas</h1>
+    <p class="lead rv d2">TitanCoach te muestra tu rutina del día, tu <span class="rotador" id="rot">progreso</span> y cuánta gente hay en el gym antes de salir de casa.</p>
+    <form class="dni rv d3" id="ingresar" action="/app/ingresar" method="get">
+      <input name="dni" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" required aria-label="Tu DNI" placeholder="Ingresa tu DNI (8 dígitos)">
+      <button class="btn">Ver mi rutina</button>
+    </form>
+  </div>
+  <div class="hero-dots"><i class="on"></i><i></i><i></i></div>
+  <a class="aforo-pill" href="#vivo"><span class="dot" id="pillDot"></span><span>Aforo ahora: <b id="pillN">–</b> de <span id="pillMax">40</span> · <b id="pillE" style="color:var(--bajo)">…</b></span><span class="hide-m" style="color:var(--cobre)">Ver en vivo →</span></a>
+</section>
+
+<div class="cinta" aria-hidden="true"><div>
+  <span>Musculación</span><span>Entrenamiento personalizado</span><span>Rutina diaria</span><span>Peso libre</span><span>Zona de cardio</span><span>Planes para estudiantes</span>
+  <span>Musculación</span><span>Entrenamiento personalizado</span><span>Rutina diaria</span><span>Peso libre</span><span>Zona de cardio</span><span>Planes para estudiantes</span>
+</div></div>
+
+<!-- 2. QUÉ HACE TITANCOACH -->
+<section class="sec" id="app">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">Qué hace TitanCoach</div>
+      <h2 class="rv d1">Todo tu entrenamiento en un solo lugar</h2>
+      <div class="orn rv d2"><i></i><b></b><i></i></div>
+    </div>
+    <div class="feats">
+      <div class="feat rv d1"><div class="ph"><img src="img/zona-cardio.jpg" alt=""></div><h3>Aforo en vivo</h3><p>Mira cuántas personas hay dentro y elige la hora más tranquila.</p></div>
+      <div class="feat rv d2"><div class="ph"><img src="img/servicio-personalizado.jpg" alt=""></div><h3>Rutina de tu entrenador</h3><p>Tu entrenador arma tu plan; tú lo ves ejercicio por ejercicio.</p></div>
+      <div class="feat rv d3"><div class="ph"><img src="img/banca-y-rack.jpg" alt=""></div><h3>Tu progreso</h3><p>Registra peso y medidas y mira cómo cambia tu IMC mes a mes.</p></div>
+      <div class="feat rv d4"><div class="ph"><img src="img/piernas.jpg" alt=""></div><h3>Entrada con DNI</h3><p>Recepción marca tu entrada y salida en segundos, sin papeles.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. NOSOTROS -->
+<section class="sec about" id="nosotros">
+  <div class="wrap">
+    <div class="about-img rv l">
+      <img src="img/nosotros-fachada.jpg" alt="Fachada de TITÁN GYM FITNESS en Av. Perú 177, Satipo">
+      <div class="sello"><b>Satipo</b><small>Av. Perú 177</small></div>
+    </div>
+    <div class="rv r">
+      <div class="eyebrow left">Sobre el gimnasio</div>
+      <h2>Un gimnasio de barrio con entrenadores de verdad</h2>
+      <p>TITÁN GYM FITNESS es el gimnasio de Satipo donde se entrena con técnica y acompañamiento. Musculación, peso libre, cardio y rutinas guiadas por licenciados, en un ambiente que motiva: murales de titanes y césped sintético.</p>
+      <div class="valores">
+        <div><b>Técnica primero</b><span>Aprender a moverse bien antes de cargar.</span></div>
+        <div><b>Constancia</b><span>Pequeños avances cada semana.</span></div>
+        <div><b>Para todos</b><span>Desde el primer día hasta el avanzado.</span></div>
+      </div>
+      <a class="btn line" href="#entrenadores">Conoce al equipo</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. CONTADORES -->
+<section class="counters">
+  <div class="wrap">
+    <div class="c rv d1"><b data-to="3">0</b><span>Entrenadores</span></div>
+    <div class="c rv d2"><b data-to="6">0</b><span>Zonas de entreno</span></div>
+    <div class="c rv d3"><b data-to="30">0</b><span>Horas abiertas / semana</span></div>
+    <div class="c rv d4"><b data-to="40">0</b><span>Aforo máximo</span></div>
+  </div>
+</section>
+
+<!-- 5. AFORO EN VIVO -->
+<section class="sec vivo" id="vivo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">Aforo en vivo</div>
+      <h2 class="rv d1">¿Hay mucha gente ahora?</h2>
+      <div class="orn rv d2"><i></i><b></b><i></i></div>
+    </div>
+    <div class="grid">
+      <div class="card rv l">
+        <div class="gauge">
+          <svg width="260" height="260" viewBox="0 0 260 260">
+            <circle cx="130" cy="130" r="112" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/>
+            <circle id="arco" cx="130" cy="130" r="112" fill="none" stroke="#4CAF6E" stroke-width="14" stroke-linecap="round" stroke-dasharray="703.7" stroke-dashoffset="703.7"/>
+          </svg>
+          <div class="val"><b id="gN">0</b><small id="gMax">de 40 personas</small></div>
+        </div>
+        <div class="estado"><b id="gE" style="color:var(--bajo)">Bajo</b><p id="gT">Buen momento para entrenar</p></div>
+        <div class="leyenda"><span><i style="background:var(--bajo)"></i>Bajo &lt;50%</span><span><i style="background:var(--mod)"></i>Moderado</span><span><i style="background:var(--lleno)"></i>Lleno ≥80%</span></div>
+      </div>
+      <div class="card rv r">
+        <h3 style="font-size:26px;margin-bottom:6px">Afluencia por hora</h3>
+        <p style="font-size:14px;margin-bottom:20px">Promedio de personas dentro del gimnasio en cada hora.</p>
+        <div class="tabs" id="tabs"></div>
+        <div class="chart" id="chart"><div class="lim" style="bottom:80%">80% · lleno</div></div>
+        <div class="horas" id="horas"></div>
+        <p class="nota">Promedio de los últimos 30 días, calculado con las entradas y salidas registradas por DNI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PROGRESO -->
+<section class="sec prog">
+  <div class="wrap">
+    <div class="rv l">
+      <div class="eyebrow left">Tu progreso</div>
+      <h2>Mira cómo cambias, semana a semana</h2>
+      <p>Cada vez que registras tu peso, TitanCoach actualiza tu gráfica y calcula tu IMC. Tu entrenador ve lo mismo y ajusta tu rutina.</p>
+      <div class="kpis">
+        <div><b data-to="-6.4" data-dec="1">0</b><span>kg en 12 sem.</span></div>
+        <div><b data-to="24.1" data-dec="1">0</b><span>IMC actual</span></div>
+        <div><b data-to="46">0</b><span>Asistencias</span></div>
+      </div>
+    </div>
+    <div class="card rv r" id="progCard">
+      <svg viewBox="0 0 600 320" width="100%">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C48F46" stop-opacity=".45"/><stop offset="1" stop-color="#C48F46" stop-opacity="0"/></linearGradient></defs>
+        <g stroke="rgba(255,255,255,.07)"><line x1="40" y1="40" x2="590" y2="40"/><line x1="40" y1="110" x2="590" y2="110"/><line x1="40" y1="180" x2="590" y2="180"/><line x1="40" y1="250" x2="590" y2="250"/></g>
+        <g fill="rgba(255,255,255,.5)" font-size="12" font-family="Open Sans"><text x="0" y="44">84</text><text x="0" y="114">81</text><text x="0" y="184">78</text><text x="0" y="254">75</text></g>
+        <path id="area" fill="url(#g)"/>
+        <path id="linea" fill="none" stroke="#C48F46" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <g id="pts"></g>
+        <g id="ejeX" fill="rgba(255,255,255,.5)" font-size="12" font-family="Open Sans"></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 7. POR QUÉ ELEGIRNOS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">Por qué TitanCoach</div>
+      <h2 class="rv d1">Seis razones para entrenar con nosotros</h2>
+      <div class="orn rv d2"><i></i><b></b><i></i></div>
+    </div>
+    <div class="why">
+      <div class="rv d1"><span class="n">01</span><h3>Entrenadores licenciados</h3><p>Tres profesionales que corrigen tu técnica en sala.</p></div>
+      <div class="rv d2"><span class="n">02</span><h3>Rutina siempre a mano</h3><p>Tu plan en el celular, sin hojas que se pierden.</p></div>
+      <div class="rv d3"><span class="n">03</span><h3>Sin hacer cola</h3><p>Revisa el aforo y llega cuando hay espacio.</p></div>
+      <div class="rv d1"><span class="n">04</span><h3>Progreso medible</h3><p>Peso, IMC y asistencias en una sola gráfica.</p></div>
+      <div class="rv d2"><span class="n">05</span><h3>Equipos completos</h3><p>Máquinas, peso libre, rack, cardio y zona de piernas.</p></div>
+      <div class="rv d3"><span class="n">06</span><h3>Ambiente que motiva</h3><p>Murales de titanes y césped sintético para funcional.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. GALERÍA -->
+<section class="sec" id="galeria" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">Instalaciones</div>
+      <h2 class="rv d1">Recorre el gimnasio</h2>
+      <div class="orn rv d2"><i></i><b></b><i></i></div>
+    </div>
+    <div class="gal rv z">
+      <div class="gal-view"><div class="gal-track" id="galTrack">
+        <div class="gal-item"><div class="im"><img src="img/maquinas.jpg" alt=""></div><div class="cap"><b>Zona de máquinas</b><span>Equipos guiados para todo el cuerpo</span></div></div>
+        <div class="gal-item"><div class="im"><img src="img/peso-libre.jpg" alt=""></div><div class="cap"><b>Peso libre</b><span>Mancuernas y barras olímpicas</span></div></div>
+        <div class="gal-item"><div class="im"><img src="img/zona-cardio.jpg" alt=""></div><div class="cap"><b>Zona de cardio</b><span>Caminadoras y bicicletas</span></div></div>
+        <div class="gal-item"><div class="im"><img src="img/piernas.jpg" alt=""></div><div class="cap"><b>Zona de piernas</b><span>Prensa, hack y extensiones</span></div></div>
+        <div class="gal-item"><div class="im"><img src="img/banca-y-rack.jpg" alt=""></div><div class="cap"><b>Banca y rack</b><span>Press y sentadilla con seguridad</span></div></div>
+        <div class="gal-item"><div class="im"><img src="img/ambiente.jpg" alt=""></div><div class="cap"><b>Ambiente que motiva</b><span>Murales de titanes y césped sintético</span></div></div>
+      </div></div>
+      <div class="flechas"><button id="galPrev" aria-label="Anterior">←</button><button id="galNext" aria-label="Siguiente">→</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. ENTRENADORES -->
+<section class="sec coach" id="entrenadores">
+  <div class="wrap">
+    <div class="coach-stage">
+      <div class="coach-foto rv l">
+        <img class="on" src="img/jim-taco.jpg" alt="Lic. Jim Alexander Taco Huayhua">
+        <img src="img/yim-taco.jpg" alt="Lic. Yim Antony Taco Huayhua">
+        <img src="img/lizbet-maita.jpg" alt="Lic. Lizbet Nelly Maita Santiago">
+      </div>
+      <div class="coach-txt rv r">
+        <div class="eyebrow left">Nuestros entrenadores</div>
+        <div class="slot" id="coachSlot">
+          <h3 id="cN">Lic. Jim Alexander Taco Huayhua</h3>
+          <div class="rol" id="cR">Entrenador</div>
+          <p id="cP">Arma rutinas de musculación por objetivo y corrige la técnica en cada serie.</p>
+        </div>
+        <div class="coach-nav" id="coachNav">
+          <button class="on">Jim</button><button>Yim</button><button>Lizbet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. HORARIO Y CONTACTO -->
+<section class="sec hor" id="horario">
+  <div class="wrap">
+    <div class="hor-card rv l">
+      <div class="eyebrow">Horario</div>
+      <h3>Te esperamos</h3>
+      <div id="filas"></div>
+    </div>
+    <div class="hor-card rv r">
+      <div class="eyebrow">Contacto</div>
+      <h3>Visítanos en Satipo</h3>
+      <div class="contacto-lista">
+        <div><small>Dirección</small><span>Av. Perú 177, Satipo, Junín</span></div>
+        <div><small>WhatsApp</small><span>921 787 527</span></div>
+        <div><small>TikTok</small><span>@titangym120624</span></div>
+        <div><small>Correo</small><span>contacto@titangymfit.online</span></div>
+      </div>
+      <a class="btn" style="margin-top:30px;width:100%" href="https://wa.me/51921787527">Escríbenos por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo"><img src="img/logo.jpg" alt="Logo de TITÁN GYM FITNESS"></div>
+    <p>TitanCoach es la plataforma de entrenamiento de TITÁN GYM FITNESS.</p>
+    <nav><a href="#inicio">Inicio</a><a href="#app">La app</a><a href="#vivo">Aforo</a><a href="#galeria">Galería</a><a href="#entrenadores">Entrenadores</a><a href="#horario">Horario</a></nav>
+    <div class="copy">© 2026 TITÁN GYM FITNESS · Satipo, Junín · Desplegado en Cloudflare</div>
+  </div>
+</footer>
+
+<script>
+const CAP = location.search.includes('captura');
+if (CAP) document.documentElement.classList.add('captura');
+/* En modo captura nada se mueve solo, para que la imagen salga estable */
+const cada = (f, ms) => CAP ? 0 : setInterval(f, ms);
+
+/* Navegación sólida al bajar */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 60), {passive:true});
+
+/* Hero: carrusel de fotos + palabra que rota */
+const slides = [...document.querySelectorAll('.slide')], dots = [...document.querySelectorAll('.hero-dots i')];
+let hs = 0;
+cada(() => {
+  slides[hs].classList.remove('on'); dots[hs].classList.remove('on');
+  hs = (hs + 1) % slides.length;
+  slides[hs].classList.add('on'); dots[hs].classList.add('on');
+}, 6000);
+const palabras = ['progreso','rutina de hoy','IMC','asistencia'], rot = document.getElementById('rot');
+let pi = 0;
+cada(() => { rot.style.opacity = 0; setTimeout(() => { pi = (pi + 1) % palabras.length; rot.textContent = palabras[pi]; rot.style.opacity = 1; }, 400); }, 2600);
+
+/* Contadores animados */
+function contar(el) {
+  const to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0), t0 = performance.now(), dur = 1800;
+  (function paso(t) {
+    const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = (to * e).toFixed(dec).replace('.', ',');
+    if (p < 1) requestAnimationFrame(paso);
+  })(t0);
+}
+
+/* Aforo en vivo: lee GET /api/aforo cada 20 s (FR-013). */
+let CAPMAX = 40, aforo = 0, nivel = 'bajo', abierto = true;
+const C = 2 * Math.PI * 112;
+const COLOR = {bajo:'#4CAF6E', moderado:'#E0A030', lleno:'#C84B3C'};
+const TEXTO = {bajo:['Bajo','Buen momento para entrenar'], moderado:['Moderado','Hay movimiento, aún hay espacio'], lleno:['Lleno','Mejor espera un poco']};
+function pintarAforo(n) {
+  const col = COLOR[nivel], [e, txt] = TEXTO[nivel];
+  const arco = document.getElementById('arco');
+  arco.style.strokeDashoffset = C * (1 - Math.min(n / CAPMAX, 1)); arco.style.stroke = col;
+  document.getElementById('gN').textContent = n;
+  document.getElementById('gMax').textContent = 'de ' + CAPMAX + ' personas';
+  const gE = document.getElementById('gE'); gE.textContent = e; gE.style.color = col;
+  document.getElementById('gT').textContent = abierto ? txt : 'El gimnasio está cerrado ahora';
+  document.getElementById('pillN').textContent = n;
+  document.getElementById('pillMax').textContent = CAPMAX;
+  const pE = document.getElementById('pillE'); pE.textContent = e; pE.style.color = col;
+  document.getElementById('pillDot').style.background = col;
+}
+async function leerAforo() {
+  try {
+    const r = await fetch('/api/aforo');
+    if (!r.ok) return;
+    const d = await r.json();
+    CAPMAX = d.max; aforo = d.dentro; nivel = d.nivel; abierto = d.abierto;
+    pintarAforo(aforo);
+  } catch { /* sin conexión: se reintenta en la siguiente vuelta */ }
+}
+leerAforo();
+setInterval(leerAforo, 20000);
+
+/* Afluencia por hora: promedio real de los últimos 30 días, GET /api/aforo/por-hora?dia=1..6 */
+const DIAS = ['LUN','MAR','MIÉ','JUE','VIE','SÁB'];
+const limaAhora = () => new Date(new Date().toLocaleString('en-US', {timeZone:'America/Lima'}));
+const tabs = document.getElementById('tabs'), chart = document.getElementById('chart'), horas = document.getElementById('horas');
+const hoyIdx = (limaAhora().getDay() + 6) % 7; // 0 = lunes
+const porDia = {};
+let diaSel = Math.min(hoyIdx, 5);
+DIAS.forEach((k, i) => { const b = document.createElement('button'); b.textContent = k; b.onclick = () => { diaSel = i; dibujarBarras(); }; tabs.appendChild(b); });
+const textoHora = h => { const n = +h.slice(0, 2); return (n % 12 || 12) + (n < 12 ? ' am' : ' pm'); };
+const numero = v => v.toLocaleString('es-PE', {maximumFractionDigits:1});
+async function dibujarBarras() {
+  const dia = diaSel;
+  [...tabs.children].forEach((b, i) => b.classList.toggle('on', i === dia));
+  if (!porDia[dia]) {
+    try { porDia[dia] = (await (await fetch('/api/aforo/por-hora?dia=' + (dia + 1))).json()).franjas; }
+    catch { porDia[dia] = []; }
+  }
+  if (dia !== diaSel) return;
+  const datos = porDia[dia], horaAhora = dia === hoyIdx ? limaAhora().getHours() : -1;
+  chart.querySelectorAll('.bar').forEach(b => b.remove());
+  horas.innerHTML = datos.map(f => '<span>' + textoHora(f.hora) + '</span>').join('');
+  datos.forEach((f, i) => {
+    const d = document.createElement('div'); d.className = 'bar'; d.innerHTML = '<i><span></span></i>'; chart.appendChild(d);
+    const barra = d.querySelector('i');
+    barra.classList.toggle('ahora', +f.hora.slice(0, 2) === horaAhora);
+    setTimeout(() => { barra.style.height = Math.min(f.promedio / CAPMAX * 100, 100) + '%'; barra.querySelector('span').textContent = numero(f.promedio); d.classList.add('show'); }, 80 + i * 110);
+  });
+}
+
+/* Gráfico de progreso (peso en 12 semanas) */
+const PESO = [83.6,83.1,82.4,82.0,81.1,80.6,80.2,79.3,78.8,78.1,77.6,77.2];
+(function () {
+  const x = i => 50 + i * 49, y = v => 40 + (84 - v) / 9 * 210;
+  const d = PESO.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(v)).join(' ');
+  document.getElementById('linea').setAttribute('d', d);
+  document.getElementById('area').setAttribute('d', d + ` L${x(11)} 250 L${x(0)} 250 Z`);
+  document.getElementById('pts').innerHTML = PESO.map((v, i) => `<circle class="pt" style="transition-delay:${.2 * i}s" cx="${x(i)}" cy="${y(v)}" r="5" fill="#24282A" stroke="#C48F46" stroke-width="2.5"/>`).join('');
+  document.getElementById('ejeX').innerHTML = PESO.map((v, i) => i % 2 ? '' : `<text x="${x(i) - 10}" y="285">S${i + 1}</text>`).join('');
+})();
+
+/* Galería en carrusel automático */
+const track = document.getElementById('galTrack'), items = track.children.length;
+let gi = 0, galTimer;
+const visibles = () => innerWidth <= 640 ? 1 : innerWidth <= 980 ? 2 : 3;
+function irGal(n) { const max = items - visibles(); gi = n > max ? 0 : n < 0 ? max : n; track.style.transform = `translateX(-${gi * 100 / visibles()}%)`; }
+function autoGal() { clearInterval(galTimer); galTimer = cada(() => irGal(gi + 1), 3500); }
+document.getElementById('galNext').onclick = () => { irGal(gi + 1); autoGal(); };
+document.getElementById('galPrev').onclick = () => { irGal(gi - 1); autoGal(); };
+track.parentElement.onmouseenter = () => clearInterval(galTimer);
+track.parentElement.onmouseleave = autoGal;
+let x0 = null;
+track.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
+track.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { irGal(gi + (dx < 0 ? 1 : -1)); autoGal(); } x0 = null; });
+addEventListener('resize', () => irGal(gi));
+autoGal();
+
+/* Entrenadores en carrusel */
+const COACH = [
+  ['Lic. Jim Alexander Taco Huayhua', 'Entrenador', 'Arma rutinas de musculación por objetivo y corrige la técnica en cada serie.'],
+  ['Lic. Yim Antony Taco Huayhua', 'Entrenador', 'Acompaña el entrenamiento personalizado y el seguimiento del progreso de cada socio.'],
+  ['Lic. Lizbet Nelly Maita Santiago', 'Entrenadora', 'Guía a quienes empiezan y prepara planes para estudiantes y grupos.']
+];
+const fotos = [...document.querySelectorAll('.coach-foto img')], cbtn = [...document.querySelectorAll('#coachNav button')], slot = document.getElementById('coachSlot');
+let ci = 0, cTimer;
+function irCoach(n) {
+  ci = n % COACH.length;
+  fotos.forEach((f, i) => f.classList.toggle('on', i === ci));
+  cbtn.forEach((b, i) => { b.classList.remove('on'); if (i === ci) { void b.offsetWidth; b.classList.add('on'); } });
+  slot.classList.add('out');
+  setTimeout(() => { [cN.textContent, cR.textContent, cP.textContent] = COACH[ci]; slot.classList.remove('out'); }, 450);
+}
+function autoCoach() { clearInterval(cTimer); cTimer = cada(() => irCoach(ci + 1), 6000); }
+cbtn.forEach((b, i) => b.onclick = () => { irCoach(i); autoCoach(); });
+autoCoach();
+
+/* Horario: resalta el día de hoy y dice si está abierto (hora de Lima) */
+const HORARIO = [['Lunes','5:00 – 10:00 p. m.',[17,22]],['Martes','5:00 – 10:00 p. m.',[17,22]],['Miércoles','5:00 – 10:00 p. m.',[17,22]],['Jueves','5:00 – 10:00 p. m.',[17,22]],['Viernes','5:00 – 10:00 p. m.',[17,22]],['Sábado','6:00 – 11:00 a. m.',[6,11]],['Domingo','Cerrado',null]];
+(function () {
+  const lima = new Date(new Date().toLocaleString('en-US', {timeZone:'America/Lima'}));
+  const di = (lima.getDay() + 6) % 7, h = lima.getHours() + lima.getMinutes() / 60, r = HORARIO[di][2];
+  document.getElementById('filas').innerHTML = HORARIO.map((f, i) => `<div class="fila${i === di ? ' hoy' : ''}"><span>${f[0]}${i === di ? ' · hoy' : ''}</span><b>${f[1]}</b></div>`).join('');
+  const ab = document.getElementById('abierto'), abierto = r && h >= r[0] && h < r[1];
+  ab.classList.toggle('si', !!abierto);
+  ab.querySelector('span').textContent = abierto ? 'Abierto ahora · cierra ' + HORARIO[di][1].split('– ')[1] : 'Hoy: ' + HORARIO[di][1];
+})();
+
+/* Aparición al hacer scroll y arranque de gráficos */
+function activar(el) {
+  el.classList.add('in');
+  if (!CAP) { el.querySelectorAll('[data-to]').forEach(contar); if (el.matches('[data-to]')) contar(el); }
+  if (el.contains(chart)) dibujarBarras();
+  if (el.contains(document.getElementById('arco'))) setTimeout(() => pintarAforo(aforo), 300);
+  if (el.id === 'progCard') el.classList.add('drawn');
+}
+if (CAP) {
+  document.querySelectorAll('.rv').forEach(activar);
+  document.querySelectorAll('[data-to]').forEach(el => el.textContent = (+el.dataset.to).toFixed(+(el.dataset.dec || 0)).replace('.', ','));
+} else {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { activar(e.target); io.unobserve(e.target); } }), {threshold:.18});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
+</script>
+</body>
 </html>

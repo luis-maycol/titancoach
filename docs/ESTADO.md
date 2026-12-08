@@ -1,4 +1,4 @@
-# Estado del proyecto TitanCoach (actualizado 2026-12-08, fin de Fase 1)
+# Estado del proyecto TitanCoach (actualizado 2026-12-08, fin de US1)
 
 Documento de traspaso: lo que cualquier sesión nueva debe leer primero.
 
@@ -26,15 +26,20 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
 2. Fase 2 terminada (T008–T020): esquema y semilla, reglas compartidas (aforo, horario, IMC),
    PBKDF2 y PIN, sesión con cookie, roles, Turnstile, bloqueo por intentos, `/api/auth/*`, base de
    la SPA (menú por rol, Salir) e Ingresar según el prototipo. 67 pruebas Vitest + 12 e2e en verde.
-3. Siguiente: `/speckit-implement` US1 (T021–T029, MVP: entradas por DNI y aforo en vivo), luego US2–US6.
-4. Pruebas (unit, integración, e2e) → despliegue en `coach.titangymfit.online` → verificación
+3. US1 terminada (T021–T029, MVP): entradas y salidas por DNI con control de aforo en una sola
+   sentencia, `/api/aforo` con caché de 10 s, `/api/aforo/por-hora` (promedio de 30 días), cierre
+   automático por cron, pantalla Recepción y landing en `public/` con el aforo real.
+   101 pruebas Vitest + 18 e2e en verde.
+4. Siguiente: `/speckit-implement` US2 (rutinas del entrenador y rutina del día del socio), luego US3–US6.
+5. Pruebas (unit, integración, e2e) → despliegue en `coach.titangymfit.online` → verificación
    con el MCP → informe Word y guía de capturas.
 
 ## Cómo trabajar
 - `npm run dev` (puerto 8788), `npm test`, `npm run test:e2e`, `npm run verify`.
 - `npm run deploy` corre verify y despliega con `--no-provision` (no crea recursos solo).
 - Base local: `npm run db:migrar:local` y luego `npm run db:semilla:local` (usuarios de prueba, solo
-  local; credenciales en `scripts/generar-semilla-local.mjs`). Los e2e de ingreso dependen de esa semilla.
+  local; credenciales en `scripts/generar-semilla-local.mjs`). Los e2e dependen de esa semilla; las visitas
+  que crean quedan en la D1 local (el e2e de recepción marca la salida de su socio si quedó dentro).
 - Decisiones de la Fase 2: PBKDF2 con 100 000 iteraciones (límite de CPU del plan gratuito; medir en
   T055); Zod 4; `medicion.fecha` es la fecha local de Lima; en desarrollo Turnstile usa la clave de prueba.
 

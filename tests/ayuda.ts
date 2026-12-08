@@ -1,6 +1,7 @@
 import { env, exports } from "cloudflare:workers";
 import { vi } from "vitest";
 import type { Rol } from "@shared/esquemas";
+import { cacheBorde } from "../src/worker/cache";
 import { hashClave } from "../src/worker/seguridad/pbkdf2";
 
 // Utilidades para las pruebas de integración: llaman al Worker real (exports.default.fetch)
@@ -25,6 +26,39 @@ export async function crearUsuario(o: OpcionesUsuario): Promise<number> {
 		.first<{ id: number }>();
 	if (o.rol === "socio") await env.DB.prepare("INSERT INTO socio (usuario_id) VALUES (?)").bind(r!.id).run();
 	return r!.id;
+}
+
+/** Socios sin clave (rápido, para llenar el aforo). Devuelve sus ids; DNI 7000000N. */
+export async function crearSocios(cantidad: number, desde = 0): Promise<number[]> {
+	const ids: number[] = [];
+	for (let i = 0; i < cantidad; i++) {
+		const dni = String(70_000_000 + desde + i);
+		const r = await env.DB.prepare("INSERT INTO usuario (dni, nombre, rol, debe_cambiar_clave) VALUES (?, ?, 'socio', 0) RETURNING id")
+			.bind(dni, `Socio ${dni}`)
+			.first<{ id: number }>();
+		await env.DB.prepare("INSERT INTO socio (usuario_id) VALUES (?)").bind(r!.id).run();
+		ids.push(r!.id);
+	}
+	return ids;
+}
+
+/** Abre visitas directamente en la base (sin pasar por la API). */
+export async function abrirVisitas(socioIds: number[], entrada = new Date(Date.now() - 30 * 60_000)) {
+	for (const id of socioIds) {
+		await env.DB.prepare("INSERT INTO visita (socio_id, entrada) VALUES (?, ?)").bind(id, entrada.toISOString()).run();
+	}
+}
+
+/** Deja la base como recién migrada (cada archivo de prueba comparte su D1 entre pruebas). */
+export async function limpiarBase() {
+	await env.DB.batch(
+		["sesion_web", "intento_ingreso", "visita", "asignacion", "sesion_ejercicio", "sesion", "medicion", "socio"].map((t) =>
+			env.DB.prepare(`DELETE FROM ${t}`),
+		),
+	);
+	await env.DB.prepare("DELETE FROM usuario").run();
+	await env.DB.prepare("UPDATE configuracion SET aforo_max = 40 WHERE id = 1").run();
+	await cacheBorde().delete("https://coach.test/api/aforo");
 }
 
 /** Simula la respuesta de Turnstile siteverify (las pruebas no salen a internet). */
