@@ -102,6 +102,8 @@ export function Reportes() {
 	const [error, ponerError] = useState("");
 	const [aforo, ponerAforo] = useState<Aforo | null>(null);
 	const [sel, ponerSel] = useState<Celda | null>(null);
+	// La casilla que tocó la persona se mantiene al cambiar de periodo (aunque toque mientras carga).
+	const tocada = useRef<{ dia: number; hora: string } | null>(null);
 	const k = useAvance(reporte);
 
 	useEffect(() => {
@@ -111,7 +113,8 @@ export function Reportes() {
 			.then((r) => {
 				if (!vigente) return;
 				ponerReporte(r);
-				ponerSel(r.horaPunta ?? r.mapa[0] ?? null);
+				const previa = tocada.current && r.mapa.find((c) => c.dia === tocada.current?.dia && c.hora === tocada.current?.hora);
+				ponerSel(previa || (r.horaPunta ?? r.mapa[0] ?? null));
 			})
 			.catch((e: Error) => vigente && ponerError(e.message));
 		return () => {
@@ -256,7 +259,10 @@ export function Reportes() {
 												<button
 													key={i}
 													type="button"
-													onClick={() => ponerSel(c)}
+													onClick={() => {
+														tocada.current = { dia: c.dia, hora: c.hora };
+														ponerSel(c);
+													}}
 													aria-pressed={elegida}
 													aria-label={`${NOMBRE_DIA[c.dia]} ${hora12(c.hora)}: ${decimal(c.promedio)} personas en promedio`}
 													className={`celda-mapa h-11 text-[13px] font-semibold ${elegida ? "outline-2 -outline-offset-2 outline-white" : ""}`}

@@ -1,3 +1,4 @@
+import { HORARIO_INICIAL } from "@shared/horario";
 import { env, exports } from "cloudflare:workers";
 import { vi } from "vitest";
 import type { Rol } from "@shared/esquemas";
@@ -68,7 +69,9 @@ export async function limpiarBase() {
 		].map((sql) => env.DB.prepare(sql)),
 	);
 	await env.DB.prepare("DELETE FROM usuario").run();
-	await env.DB.prepare("UPDATE configuracion SET aforo_max = 40 WHERE id = 1").run();
+	await env.DB.prepare("UPDATE configuracion SET aforo_max = 40, horario_json = ? WHERE id = 1")
+		.bind(JSON.stringify(HORARIO_INICIAL))
+		.run();
 	await cacheBorde().delete("https://coach.test/api/aforo");
 }
 

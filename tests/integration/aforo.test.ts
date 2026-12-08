@@ -19,8 +19,19 @@ describe("GET /aforo", () => {
 			pct: 0,
 			nivel: "bajo",
 			abierto: expect.any(Boolean),
+			hoy: expect.any(Number),
+			horario: expect.objectContaining({ "1": ["17:00", "22:00"], "6": ["06:00", "11:00"], "7": null }),
 			actualizado: expect.any(String),
 		});
+	});
+
+	it("da el horario configurado y el día de hoy para la portada (US5)", async () => {
+		const horario = { "1": ["16:00", "21:00"], "2": null, "3": null, "4": null, "5": null, "6": null, "7": ["08:00", "12:00"] };
+		await env.DB.prepare("UPDATE configuracion SET horario_json = ? WHERE id = 1").bind(JSON.stringify(horario)).run();
+		const datos = await aforo();
+		expect(datos.horario).toEqual(horario);
+		expect(datos.hoy).toBeGreaterThanOrEqual(1);
+		expect(datos.hoy).toBeLessThanOrEqual(7);
 	});
 
 	it("se puede guardar 10 segundos en caché", async () => {

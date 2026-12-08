@@ -21,7 +21,7 @@ Roles: A = admin, E = entrenador, R = recepción, S = socio, P = público.
 
 | Método y ruta | Roles | Cuerpo / parámetros | Respuesta | FR |
 |---|---|---|---|---|
-| `GET /aforo` | P | — | 200 `{ dentro, max, pct, nivel, abierto, actualizado }`, `Cache-Control: public, max-age=10` | 012, 013 |
+| `GET /aforo` | P | — | 200 `{ dentro, max, pct, nivel, abierto, hoy, horario, actualizado }` (`hoy` 1..7 en Lima; `horario` el configurado, para la portada), `Cache-Control: public, max-age=10` | 012, 013, 029 |
 | `GET /aforo/por-hora` | P | `?dia=1..7` | 200 `{ dia, franjas: [{ hora: "17:00", promedio }] }` (últimos 30 días) | 029 |
 | `POST /visitas/entrada` | R, A | `{ dni }` | 201 `{ visita, socio: { nombre, rutinaHoy }, aforo }` · 404 `dni_no_existe` · 409 `ya_dentro` / `inactivo` / `aforo_completo`; si el gimnasio está cerrado, igual 201 con `aviso: "fuera_de_horario"` | 009, 010 |
 | `POST /visitas/:id/salida` | R, A | — | 200 `{ visita, minutos, aforo }` · 409 `ya_salio` | 011 |

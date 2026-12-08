@@ -88,7 +88,7 @@ export function Ingresar() {
 	return (
 		<div className="relative min-h-dvh overflow-hidden">
 			<div aria-hidden="true" className="absolute inset-x-0 top-0 h-[360px] overflow-hidden">
-				<div className="animar-foto h-full bg-[url(/img/portada.jpg)] bg-cover bg-center" />
+				<div className="animar-foto h-full bg-[url(/img/portada.webp)] bg-cover bg-center" />
 				<div className="absolute inset-0 bg-carbon-2/55" />
 				<div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-carbon" />
 			</div>

@@ -1,5 +1,5 @@
 import { nivelAforo, type NivelAforo } from "@shared/aforo";
-import { abiertoAhora, fechaLocal } from "@shared/horario";
+import { abiertoAhora, diaLocal, fechaLocal, type DiaSemana, type Horario } from "@shared/horario";
 import { ErrorApi } from "../middleware/errores";
 import { leerConfig } from "./config";
 
@@ -11,6 +11,9 @@ export interface Aforo {
 	pct: number;
 	nivel: NivelAforo;
 	abierto: boolean;
+	/** Día de hoy en Lima (1 = lunes) y horario configurado: la portada los muestra (US5, FR-029). */
+	hoy: DiaSemana;
+	horario: Horario;
 	actualizado: string;
 }
 
@@ -25,6 +28,8 @@ export async function estadoAforo(db: D1Database, ahora = new Date()): Promise<A
 		max: config.aforoMax,
 		...nivelAforo(dentro, config.aforoMax),
 		abierto: abiertoAhora(ahora, config.horario),
+		hoy: diaLocal(ahora),
+		horario: config.horario,
 		actualizado: ahora.toISOString(),
 	};
 }

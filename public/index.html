@@ -10,6 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TitanCoach · TITÁN GYM FITNESS · Satipo</title>
+<link rel="preload" as="image" href="img/portada.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arapey:ital@0;1&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -128,7 +129,7 @@ header.nav.solid .wrap{height:74px}
 .valores span{font-size:14px}
 
 /* Contadores con fondo fijo (parallax) */
-.counters{position:relative;padding:100px 0;background:url(img/peso-libre.jpg) center/cover fixed}
+.counters{position:relative;padding:100px 0;background:url(img/peso-libre.webp) center/cover fixed}
 .counters::before{content:"";position:absolute;inset:0;background:rgba(28,31,33,.86)}
 .counters .wrap{position:relative;display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
 .counters .c{border-right:1px solid var(--line);padding:10px}
@@ -282,6 +283,16 @@ footer .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:26px;c
 .captura .rv{opacity:1;transform:none;transition:none}
 .captura .hero{height:820px}
 .captura *{transition:none!important}
+/* T046 (FR-030): si el dispositivo pide menos movimiento, nada se mueve solo. Todo se ve completo
+   desde el inicio y los carruseles solo cambian con las flechas o los puntos. */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .rv{opacity:1;transform:none}
+  .slide.on{transform:none}
+  .cinta div{transform:none}
+  .counters{background-attachment:scroll}
+}
 </style>
 </head>
 <body>
@@ -302,7 +313,7 @@ footer .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:26px;c
       <li><a href="#nosotros">Nosotros</a></li>
       <li><a href="#vivo">Aforo</a></li>
     </ul>
-    <a class="logo" href="#inicio" aria-label="TITÁN GYM FITNESS"><img src="img/logo.jpg" alt="Logo de TITÁN GYM FITNESS"></a>
+    <a class="logo" href="#inicio" aria-label="TITÁN GYM FITNESS"><img src="img/logo.webp" alt="Logo de TITÁN GYM FITNESS"></a>
     <ul class="r">
       <li><a href="#galeria">Galería</a></li>
       <li><a href="#entrenadores">Entrenadores</a></li>
@@ -315,9 +326,9 @@ footer .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:26px;c
 
 <!-- 1. HERO -->
 <section class="hero" id="inicio">
-  <div class="slide on" style="background-image:url(img/portada.jpg)"></div>
-  <div class="slide" style="background-image:url(img/maquinas.jpg)"></div>
-  <div class="slide" style="background-image:url(img/ambiente.jpg)"></div>
+  <div class="slide on" style="background-image:url(img/portada.webp)"></div>
+  <div class="slide" style="background-image:url(img/maquinas.webp)"></div>
+  <div class="slide" style="background-image:url(img/ambiente.webp)"></div>
   <div class="hero-in">
     <div class="eyebrow rv">TITÁN GYM FITNESS · Satipo</div>
     <h1 class="rv d1">Entrena con <em>plan</em>,<br>no a ciegas</h1>
@@ -345,10 +356,10 @@ footer .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:26px;c
       <div class="orn rv d2"><i></i><b></b><i></i></div>
     </div>
     <div class="feats">
-      <div class="feat rv d1"><div class="ph"><img src="img/zona-cardio.jpg" alt=""></div><h3>Aforo en vivo</h3><p>Mira cuántas personas hay dentro y elige la hora más tranquila.</p></div>
-      <div class="feat rv d2"><div class="ph"><img src="img/servicio-personalizado.jpg" alt=""></div><h3>Rutina de tu entrenador</h3><p>Tu entrenador arma tu plan; tú lo ves ejercicio por ejercicio.</p></div>
-      <div class="feat rv d3"><div class="ph"><img src="img/banca-y-rack.jpg" alt=""></div><h3>Tu progreso</h3><p>Registra peso y medidas y mira cómo cambia tu IMC mes a mes.</p></div>
-      <div class="feat rv d4"><div class="ph"><img src="img/piernas.jpg" alt=""></div><h3>Entrada con DNI</h3><p>Recepción marca tu entrada y salida en segundos, sin papeles.</p></div>
+      <div class="feat rv d1"><div class="ph"><img loading="lazy" decoding="async" src="img/zona-cardio.webp" alt=""></div><h3>Aforo en vivo</h3><p>Mira cuántas personas hay dentro y elige la hora más tranquila.</p></div>
+      <div class="feat rv d2"><div class="ph"><img loading="lazy" decoding="async" src="img/servicio-personalizado.webp" alt=""></div><h3>Rutina de tu entrenador</h3><p>Tu entrenador arma tu plan; tú lo ves ejercicio por ejercicio.</p></div>
+      <div class="feat rv d3"><div class="ph"><img loading="lazy" decoding="async" src="img/banca-y-rack.webp" alt=""></div><h3>Tu progreso</h3><p>Registra peso y medidas y mira cómo cambia tu IMC mes a mes.</p></div>
+      <div class="feat rv d4"><div class="ph"><img loading="lazy" decoding="async" src="img/piernas.webp" alt=""></div><h3>Entrada con DNI</h3><p>Recepción marca tu entrada y salida en segundos, sin papeles.</p></div>
     </div>
   </div>
 </section>
@@ -357,7 +368,7 @@ footer .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:26px;c
 <section class="sec about" id="nosotros">
   <div class="wrap">
     <div class="about-img rv l">
-      <img src="img/nosotros-fachada.jpg" alt="Fachada de TITÁN GYM FITNESS en Av. Perú 177, Satipo">
+      <img loading="lazy" decoding="async" src="img/nosotros-fachada.webp" alt="Fachada de TITÁN GYM FITNESS en Av. Perú 177, Satipo">
       <div class="sello"><b>Satipo</b><small>Av. Perú 177</small></div>
     </div>
     <div class="rv r">
@@ -472,12 +483,12 @@ footer .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:26px;c
     </div>
     <div class="gal rv z">
       <div class="gal-view"><div class="gal-track" id="galTrack">
-        <div class="gal-item"><div class="im"><img src="img/maquinas.jpg" alt=""></div><div class="cap"><b>Zona de máquinas</b><span>Equipos guiados para todo el cuerpo</span></div></div>
-        <div class="gal-item"><div class="im"><img src="img/peso-libre.jpg" alt=""></div><div class="cap"><b>Peso libre</b><span>Mancuernas y barras olímpicas</span></div></div>
-        <div class="gal-item"><div class="im"><img src="img/zona-cardio.jpg" alt=""></div><div class="cap"><b>Zona de cardio</b><span>Caminadoras y bicicletas</span></div></div>
-        <div class="gal-item"><div class="im"><img src="img/piernas.jpg" alt=""></div><div class="cap"><b>Zona de piernas</b><span>Prensa, hack y extensiones</span></div></div>
-        <div class="gal-item"><div class="im"><img src="img/banca-y-rack.jpg" alt=""></div><div class="cap"><b>Banca y rack</b><span>Press y sentadilla con seguridad</span></div></div>
-        <div class="gal-item"><div class="im"><img src="img/ambiente.jpg" alt=""></div><div class="cap"><b>Ambiente que motiva</b><span>Murales de titanes y césped sintético</span></div></div>
+        <div class="gal-item"><div class="im"><img loading="lazy" decoding="async" src="img/maquinas.webp" alt=""></div><div class="cap"><b>Zona de máquinas</b><span>Equipos guiados para todo el cuerpo</span></div></div>
+        <div class="gal-item"><div class="im"><img loading="lazy" decoding="async" src="img/peso-libre.webp" alt=""></div><div class="cap"><b>Peso libre</b><span>Mancuernas y barras olímpicas</span></div></div>
+        <div class="gal-item"><div class="im"><img loading="lazy" decoding="async" src="img/zona-cardio.webp" alt=""></div><div class="cap"><b>Zona de cardio</b><span>Caminadoras y bicicletas</span></div></div>
+        <div class="gal-item"><div class="im"><img loading="lazy" decoding="async" src="img/piernas.webp" alt=""></div><div class="cap"><b>Zona de piernas</b><span>Prensa, hack y extensiones</span></div></div>
+        <div class="gal-item"><div class="im"><img loading="lazy" decoding="async" src="img/banca-y-rack.webp" alt=""></div><div class="cap"><b>Banca y rack</b><span>Press y sentadilla con seguridad</span></div></div>
+        <div class="gal-item"><div class="im"><img loading="lazy" decoding="async" src="img/ambiente.webp" alt=""></div><div class="cap"><b>Ambiente que motiva</b><span>Murales de titanes y césped sintético</span></div></div>
       </div></div>
       <div class="flechas"><button id="galPrev" aria-label="Anterior">←</button><button id="galNext" aria-label="Siguiente">→</button></div>
     </div>
@@ -489,9 +500,9 @@ footer .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:26px;c
   <div class="wrap">
     <div class="coach-stage">
       <div class="coach-foto rv l">
-        <img class="on" src="img/jim-taco.jpg" alt="Lic. Jim Alexander Taco Huayhua">
-        <img src="img/yim-taco.jpg" alt="Lic. Yim Antony Taco Huayhua">
-        <img src="img/lizbet-maita.jpg" alt="Lic. Lizbet Nelly Maita Santiago">
+        <img loading="lazy" decoding="async" class="on" src="img/jim-taco.webp" alt="Lic. Jim Alexander Taco Huayhua">
+        <img loading="lazy" decoding="async" src="img/yim-taco.webp" alt="Lic. Yim Antony Taco Huayhua">
+        <img loading="lazy" decoding="async" src="img/lizbet-maita.webp" alt="Lic. Lizbet Nelly Maita Santiago">
       </div>
       <div class="coach-txt rv r">
         <div class="eyebrow left">Nuestros entrenadores</div>
@@ -532,7 +543,7 @@ footer .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:26px;c
 
 <footer>
   <div class="wrap">
-    <div class="logo"><img src="img/logo.jpg" alt="Logo de TITÁN GYM FITNESS"></div>
+    <div class="logo"><img loading="lazy" decoding="async" src="img/logo.webp" alt="Logo de TITÁN GYM FITNESS"></div>
     <p>TitanCoach es la plataforma de entrenamiento de TITÁN GYM FITNESS.</p>
     <nav><a href="#inicio">Inicio</a><a href="#app">La app</a><a href="#vivo">Aforo</a><a href="#galeria">Galería</a><a href="#entrenadores">Entrenadores</a><a href="#horario">Horario</a></nav>
     <div class="copy">© 2026 TITÁN GYM FITNESS · Satipo, Junín · Desplegado en Cloudflare</div>
@@ -542,8 +553,11 @@ footer .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:26px;c
 <script>
 const CAP = location.search.includes('captura');
 if (CAP) document.documentElement.classList.add('captura');
-/* En modo captura nada se mueve solo, para que la imagen salga estable */
-const cada = (f, ms) => CAP ? 0 : setInterval(f, ms);
+/* En modo captura, o si el dispositivo pide menos movimiento (T046, FR-030), nada se mueve solo.
+   Con la pestaña oculta los carruseles se pausan. */
+const MENOS = matchMedia('(prefers-reduced-motion: reduce)');
+const quieto = () => CAP || MENOS.matches;
+const cada = (f, ms) => quieto() ? 0 : setInterval(() => { if (!document.hidden && !quieto()) f(); }, ms);
 
 /* Navegación sólida al bajar */
 const nav = document.getElementById('nav');
@@ -563,6 +577,7 @@ cada(() => { rot.style.opacity = 0; setTimeout(() => { pi = (pi + 1) % palabras.
 
 /* Contadores animados */
 function contar(el) {
+  if (quieto()) { el.textContent = (+el.dataset.to).toFixed(+(el.dataset.dec || 0)).replace('.', ','); return; }
   const to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0), t0 = performance.now(), dur = 1800;
   (function paso(t) {
     const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
@@ -596,6 +611,7 @@ async function leerAforo() {
     const d = await r.json();
     CAPMAX = d.max; aforo = d.dentro; nivel = d.nivel; abierto = d.abierto;
     pintarAforo(aforo);
+    if (d.horario && d.hoy) pintarHorario(d.horario, d.hoy, d.abierto);
   } catch { /* sin conexión: se reintenta en la siguiente vuelta */ }
 }
 leerAforo();
@@ -676,15 +692,23 @@ function autoCoach() { clearInterval(cTimer); cTimer = cada(() => irCoach(ci + 1
 cbtn.forEach((b, i) => b.onclick = () => { irCoach(i); autoCoach(); });
 autoCoach();
 
-/* Horario: resalta el día de hoy y dice si está abierto (hora de Lima) */
-const HORARIO = [['Lunes','5:00 – 10:00 p. m.',[17,22]],['Martes','5:00 – 10:00 p. m.',[17,22]],['Miércoles','5:00 – 10:00 p. m.',[17,22]],['Jueves','5:00 – 10:00 p. m.',[17,22]],['Viernes','5:00 – 10:00 p. m.',[17,22]],['Sábado','6:00 – 11:00 a. m.',[6,11]],['Domingo','Cerrado',null]];
+/* Horario: resalta el día de hoy y dice si está abierto (hora de Lima). Se pinta con el horario
+   inicial y luego con el configurado que llega en GET /api/aforo (FR-028, FR-029). */
+const NOMBRES = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const HORARIO_INICIAL = {1:['17:00','22:00'],2:['17:00','22:00'],3:['17:00','22:00'],4:['17:00','22:00'],5:['17:00','22:00'],6:['06:00','11:00'],7:null};
+const reloj = hhmm => { const [h, m] = hhmm.split(':').map(Number); return { t: (h % 12 || 12) + ':' + String(m).padStart(2, '0'), s: h < 12 ? 'a. m.' : 'p. m.' }; };
+const textoFranja = f => { if (!f) return 'Cerrado'; const a = reloj(f[0]), b = reloj(f[1]); return a.s === b.s ? `${a.t} – ${b.t} ${b.s}` : `${a.t} ${a.s} – ${b.t} ${b.s}`; };
+function pintarHorario(horario, hoy, estaAbierto) {
+  document.getElementById('filas').innerHTML = NOMBRES.map((n, i) => `<div class="fila${i + 1 === hoy ? ' hoy' : ''}"><span>${n}${i + 1 === hoy ? ' · hoy' : ''}</span><b>${textoFranja(horario[i + 1])}</b></div>`).join('');
+  const ab = document.getElementById('abierto'), f = horario[hoy];
+  ab.classList.toggle('si', !!estaAbierto);
+  if (estaAbierto) { const c = reloj(f[1]); ab.querySelector('span').textContent = `Abierto ahora · cierra ${c.t} ${c.s}`; }
+  else ab.querySelector('span').textContent = 'Hoy: ' + textoFranja(f);
+}
 (function () {
-  const lima = new Date(new Date().toLocaleString('en-US', {timeZone:'America/Lima'}));
-  const di = (lima.getDay() + 6) % 7, h = lima.getHours() + lima.getMinutes() / 60, r = HORARIO[di][2];
-  document.getElementById('filas').innerHTML = HORARIO.map((f, i) => `<div class="fila${i === di ? ' hoy' : ''}"><span>${f[0]}${i === di ? ' · hoy' : ''}</span><b>${f[1]}</b></div>`).join('');
-  const ab = document.getElementById('abierto'), abierto = r && h >= r[0] && h < r[1];
-  ab.classList.toggle('si', !!abierto);
-  ab.querySelector('span').textContent = abierto ? 'Abierto ahora · cierra ' + HORARIO[di][1].split('– ')[1] : 'Hoy: ' + HORARIO[di][1];
+  const lima = limaAhora(), hoy = (lima.getDay() + 6) % 7 + 1, h = lima.getHours() * 60 + lima.getMinutes(), f = HORARIO_INICIAL[hoy];
+  const min = x => { const [a, b] = x.split(':').map(Number); return a * 60 + b; };
+  pintarHorario(HORARIO_INICIAL, hoy, !!f && h >= min(f[0]) && h < min(f[1]));
 })();
 
 /* Aparición al hacer scroll y arranque de gráficos */
