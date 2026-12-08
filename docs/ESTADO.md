@@ -75,7 +75,9 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
    verify completo en verde con la máquina libre (T035): 229 Vitest, 56 e2e, rendimiento 2/2.
    Desplegado (T036–T037, 8 dic 2026): cuenta sin Workers Paid (la IA no puede cobrar), migración
    0003 remota aplicada, versión `108cb935` con el binding `AI`; `/api/ia/*` responde 401 sin sesión.
-   Faltan T038 (probar 1 borrador y 1 resumen reales en producción, CON PERMISO) y T039.
+   IA real probada en producción (T038, V-IA6): borrador en 12,8 s y resumen en 3,3 s, ambos
+   válidos; 2 filas `valido` en `uso_ia`. 002 completo (T001–T039). Falta unir 002 a main cuando
+   el dueño lo pida.
 12. Después: informe Word y guía de capturas.
 
 ## Cómo trabajar

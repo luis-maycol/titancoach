@@ -127,8 +127,8 @@ primero y deben fallar antes de implementar. Nunca se llama a la IA real en las 
 - [X] T035 Ejecutar `npm run verify` y guardar la salida en `docs/evidencias/pruebas.txt`
 - [X] T036 Antes de desplegar, confirmar con el MCP de Cloudflare el plan de la cuenta (Workers Free = sin cobro por exceso) y PEDIR APROBACIÓN al dueño para aplicar la migración 0003 remota y desplegar
 - [X] T037 Aplicar `0003_uso_ia.sql` remota y desplegar con `npm run deploy`; verificar con el MCP el binding `AI` y la tabla `uso_ia`
-- [ ] T038 Con aprobación del dueño, recorrer `specs/002-asistente-ia/quickstart.md` V-IA6 en producción (1 borrador y 1 resumen reales), medir el tiempo y comprobar las filas de `uso_ia`
-- [ ] T039 Anotar todo en `docs/evidencias/registro-mcp.md` y actualizar `docs/ESTADO.md`
+- [X] T038 Con aprobación del dueño, recorrer `specs/002-asistente-ia/quickstart.md` V-IA6 en producción (1 borrador y 1 resumen reales), medir el tiempo y comprobar las filas de `uso_ia`
+- [X] T039 Anotar todo en `docs/evidencias/registro-mcp.md` y actualizar `docs/ESTADO.md`
 
 ---
 
