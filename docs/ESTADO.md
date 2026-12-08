@@ -1,4 +1,4 @@
-# Estado del proyecto TitanCoach (actualizado 2026-12-08, fin de US1)
+# Estado del proyecto TitanCoach (actualizado 2026-12-08, fin de US2)
 
 Documento de traspaso: lo que cualquier sesión nueva debe leer primero.
 
@@ -30,8 +30,12 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
    sentencia, `/api/aforo` con caché de 10 s, `/api/aforo/por-hora` (promedio de 30 días), cierre
    automático por cron, pantalla Recepción y landing en `public/` con el aforo real.
    101 pruebas Vitest + 18 e2e en verde.
-4. Siguiente: `/speckit-implement` US2 (rutinas del entrenador y rutina del día del socio), luego US3–US6.
-5. Pruebas (unit, integración, e2e) → despliegue en `coach.titangymfit.online` → verificación
+4. US2 terminada (T030–T037): biblioteca de ejercicios con imagen en R2, rutinas compartidas (editar
+   avisa a cuántos socios afecta y conserva lo ya marcado ese día, duplicar, asignar), `/mi/hoy` en hora
+   de Lima, pantallas Rutinas (entrenador) e Inicio (socio). `GET /socios` (solo lectura) se adelantó
+   de US6. 129 pruebas Vitest + 22 e2e en verde.
+5. Siguiente: `/speckit-implement` US3 (progreso corporal: mediciones, IMC y gráfica), luego US4–US6.
+6. Pruebas (unit, integración, e2e) → despliegue en `coach.titangymfit.online` → verificación
    con el MCP → informe Word y guía de capturas.
 
 ## Cómo trabajar
@@ -39,7 +43,8 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
 - `npm run deploy` corre verify y despliega con `--no-provision` (no crea recursos solo).
 - Base local: `npm run db:migrar:local` y luego `npm run db:semilla:local` (usuarios de prueba, solo
   local; credenciales en `scripts/generar-semilla-local.mjs`). Los e2e dependen de esa semilla; las visitas
-  que crean quedan en la D1 local (el e2e de recepción marca la salida de su socio si quedó dentro).
+  que crean quedan en la D1 local (el e2e de recepción marca la salida de su socio si quedó dentro; el de rutinas crea una rutina
+  "Prueba …" por corrida: para limpiar, volver a crear la D1 local y sembrarla).
 - Decisiones de la Fase 2: PBKDF2 con 100 000 iteraciones (límite de CPU del plan gratuito; medir en
   T055); Zod 4; `medicion.fecha` es la fecha local de Lima; en desarrollo Turnstile usa la clave de prueba.
 

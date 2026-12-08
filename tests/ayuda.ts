@@ -52,9 +52,20 @@ export async function abrirVisitas(socioIds: number[], entrada = new Date(Date.n
 /** Deja la base como recién migrada (cada archivo de prueba comparte su D1 entre pruebas). */
 export async function limpiarBase() {
 	await env.DB.batch(
-		["sesion_web", "intento_ingreso", "visita", "asignacion", "sesion_ejercicio", "sesion", "medicion", "socio"].map((t) =>
-			env.DB.prepare(`DELETE FROM ${t}`),
-		),
+		[
+			"DELETE FROM sesion_web",
+			"DELETE FROM intento_ingreso",
+			"DELETE FROM visita",
+			"DELETE FROM sesion_ejercicio",
+			"DELETE FROM sesion",
+			"DELETE FROM asignacion",
+			"DELETE FROM rutina_ejercicio",
+			"DELETE FROM rutina",
+			"DELETE FROM ejercicio WHERE creado_por IS NOT NULL",
+			"UPDATE ejercicio SET imagen_clave = NULL",
+			"DELETE FROM medicion",
+			"DELETE FROM socio",
+		].map((sql) => env.DB.prepare(sql)),
 	);
 	await env.DB.prepare("DELETE FROM usuario").run();
 	await env.DB.prepare("UPDATE configuracion SET aforo_max = 40 WHERE id = 1").run();

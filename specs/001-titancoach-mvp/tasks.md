@@ -93,17 +93,17 @@ description: "Lista de tareas de TitanCoach (001-titancoach-mvp)"
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T030 [P] [US2] Prueba de integración `tests/integration/rutinas.test.ts`: crear, `sin_ejercicios`, editar devuelve `afectados`, duplicar, asignar reemplaza la activa
-- [ ] T031 [P] [US2] Prueba de integración `tests/integration/mi-hoy.test.ts`: ejercicios del día local, descanso, marcar/desmarcar, avance, la sesión conserva la copia tras editar la rutina, otro socio → sin acceso
-- [ ] T032 [P] [US2] Prueba e2e `tests/e2e/rutina.spec.ts`: entrenador asigna y el socio marca en celular
+- [X] T030 [P] [US2] Prueba de integración `tests/integration/rutinas.test.ts`: crear, `sin_ejercicios`, editar devuelve `afectados`, duplicar, asignar reemplaza la activa
+- [X] T031 [P] [US2] Prueba de integración `tests/integration/mi-hoy.test.ts`: ejercicios del día local, descanso, marcar/desmarcar, avance, la sesión conserva la copia tras editar la rutina, otro socio → sin acceso
+- [X] T032 [P] [US2] Prueba e2e `tests/e2e/rutina.spec.ts`: entrenador asigna y el socio marca en celular
 
 ### Implementation for User Story 2
 
-- [ ] T033 [P] [US2] Implementar `src/worker/rutas/ejercicios.ts` (CRUD y subida de imagen a R2 ≤ 2 MB)
-- [ ] T034 [US2] Implementar `src/worker/servicios/rutinas.ts` y `src/worker/rutas/rutinas.ts` (crear, editar con conteo de afectados, duplicar, asignar)
-- [ ] T035 [US2] Implementar `src/worker/rutas/mi.ts` (`/mi/hoy`, `PUT /mi/hoy/:id`) con copia del ejercicio en `sesion_ejercicio`
-- [ ] T036 [US2] Implementar `src/web/paginas/Rutinas.tsx` (biblioteca por zona, orden, series ±, duración estimada, asignar, aviso de socios afectados)
-- [ ] T037 [US2] Implementar `src/web/paginas/Inicio.tsx` del socio (anillo de aforo, rutina de hoy con casillas, avance, entrenador)
+- [X] T033 [P] [US2] Implementar `src/worker/rutas/ejercicios.ts` (CRUD y subida de imagen a R2 ≤ 2 MB)
+- [X] T034 [US2] Implementar `src/worker/servicios/rutinas.ts` y `src/worker/rutas/rutinas.ts` (crear, editar con conteo de afectados, duplicar, asignar)
+- [X] T035 [US2] Implementar `src/worker/rutas/mi.ts` (`/mi/hoy`, `PUT /mi/hoy/:id`) con copia del ejercicio en `sesion_ejercicio`
+- [X] T036 [US2] Implementar `src/web/paginas/Rutinas.tsx` (biblioteca por zona, orden, series ±, duración estimada, asignar, aviso de socios afectados)
+- [X] T037 [US2] Implementar `src/web/paginas/Inicio.tsx` del socio (anillo de aforo, rutina de hoy con casillas, avance, entrenador)
 
 **Checkpoint**: US1 y US2 funcionan por separado
 

@@ -4,6 +4,10 @@ import { manejarError, responderError } from "./middleware/errores";
 import { cargarSesion } from "./middleware/sesion";
 import aforo from "./rutas/aforo";
 import auth from "./rutas/auth";
+import ejercicios from "./rutas/ejercicios";
+import mi from "./rutas/mi";
+import rutinas from "./rutas/rutinas";
+import socios from "./rutas/socios";
 import visitas from "./rutas/visitas";
 import type { Entorno } from "./tipos";
 
@@ -18,6 +22,10 @@ api.get("/publico", (c) => c.json({ turnstileSiteKey: c.env.TURNSTILE_SITE_KEY }
 api.route("/auth", auth);
 api.route("/aforo", aforo);
 api.route("/visitas", visitas);
+api.route("/ejercicios", ejercicios);
+api.route("/rutinas", rutinas);
+api.route("/mi", mi);
+api.route("/socios", socios);
 api.onError(manejarError);
 
 const app = new Hono<Entorno>();

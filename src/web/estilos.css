@@ -94,6 +94,40 @@
 		color: #fff;
 		border-color: rgb(255 255 255 / 0.4);
 	}
+	/* Botones de filtro (zona, día, rutina) y botones chicos de ± */
+	.chip {
+		min-height: 40px;
+		padding: 0 14px;
+		border: 1px solid rgb(255 255 255 / 0.18);
+		background: transparent;
+		color: rgb(255 255 255 / 0.75);
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		cursor: pointer;
+		transition:
+			background-color 0.2s,
+			border-color 0.2s;
+	}
+	.chip:hover {
+		border-color: var(--color-cobre);
+	}
+	.chip-on {
+		border-color: var(--color-cobre);
+		background: var(--color-cobre);
+		color: var(--color-carbon-2);
+	}
+	.mini {
+		width: 32px;
+		height: 32px;
+		border: 1px solid rgb(255 255 255 / 0.15);
+		background: var(--color-carbon-2);
+		color: #fff;
+		cursor: pointer;
+	}
+	.mini:hover {
+		border-color: var(--color-cobre);
+	}
 }
 
 @keyframes kb {
