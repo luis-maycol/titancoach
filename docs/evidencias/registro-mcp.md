@@ -89,6 +89,7 @@ Cada fila es una llamada real hecha desde Claude Code. La columna "Captura" indi
 | 64 | Vitest (TDD) | prueba de `/api/aforo` con horario | `/api/aforo` ahora también da `hoy` y el `horario` configurado, para que la portada no lo tenga fijo en el código (queda listo para US6) | 1 prueba nueva; total 154 en verde |
 | 65 | Spec Kit | `speckit-implement` T046, T047 | Bloque `prefers-reduced-motion` y pausa de los carruseles con la pestaña oculta; 14 fotos pasadas a WebP con `sharp` (`scripts/optimizar-fotos.mjs`: 3,7 MB → 1,6 MB, ninguna pasa de 200 KB), `loading="lazy"` fuera de la portada y la primera foto precargada; las originales en `fotos-originales/` | US5 funcionando en local |
 | 66 | Playwright + navegador integrado | `npm run test:e2e` y revisión en 375 px | Horario, aforo y fotos cargando bien en el celular. La suite completa mostró un fallo intermitente en Reportes (tocar una casilla mientras cargaba otro periodo perdía la selección); ahora se conserva | 38/38 en verde |
+| 67 | cf CLI | `cf r2 objects put` (simulado con `--dry-run` y luego real) y `cf r2 objects list --prefix fotos-originales/` | Las 14 fotos originales subidas al bucket `titancoach-media` bajo `fotos-originales/`, con permiso del usuario | 14 objetos, 3 783 432 bytes, igual que en local |
 
 Imágenes: `docs/prototipo/` (paleta del logo) y `docs/prototipo/v1-paleta-inicial/` (primera versión, para mostrar la iteración).
 Paleta extraída del logo con Python (análisis de color por tono/saturación): ver `docs/marca/`.

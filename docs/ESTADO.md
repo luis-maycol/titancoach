@@ -42,10 +42,10 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
    horario, barras por día, lectura del periodo) y exportación CSV con BOM para Excel. El solapamiento por
    franja se calcula en el Worker (no con el CTE recursivo de research.md §11); `/api/aforo/por-hora` usa
    el mismo cálculo. 153 Vitest + 30 e2e.
-7. US5 terminada (T045–T046 y T047 en local): la portada respeta "menos movimiento" (nada avanza solo,
+7. US5 terminada (T045–T047): la portada respeta "menos movimiento" (nada avanza solo,
    sin animaciones) y pausa los carruseles con la pestaña oculta; toma el horario configurado de
    `/api/aforo` (que ahora da `hoy` y `horario`); fotos en WebP ≤ 200 KB con carga diferida. Las originales
-   están en `fotos-originales/`; falta subirlas a R2 `titancoach-media` (pedir confirmación). 154 Vitest + 38 e2e.
+   están en `fotos-originales/` y en R2 `titancoach-media/fotos-originales/` (14 objetos). 154 Vitest + 38 e2e.
 8. Siguiente: `/speckit-implement` US6 (T048–T050). Al guardar la configuración, borrar la caché de
    `/api/aforo` (lleva el horario) como ya hace recepción.
 9. Pruebas (unit, integración, e2e) → despliegue en `coach.titangymfit.online` → verificación

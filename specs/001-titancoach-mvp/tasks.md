@@ -151,7 +151,7 @@ description: "Lista de tareas de TitanCoach (001-titancoach-mvp)"
 
 - [X] T045 [P] [US5] Prueba e2e `tests/e2e/publica.spec.ts`: secciones visibles, aforo coincide con la API, horario de hoy, con `reducedMotion: 'reduce'` el carrusel no avanza
 - [X] T046 [US5] Añadir a `public/index.html` el bloque `@media (prefers-reduced-motion: reduce)` y pausar los intervalos cuando corresponde
-- [ ] T047 [P] [US5] Optimizar las fotos de `public/img/` (WebP ≤ 200 KB, `loading="lazy"` fuera de la portada) y subir las originales a R2
+- [X] T047 [P] [US5] Optimizar las fotos de `public/img/` (WebP ≤ 200 KB, `loading="lazy"` fuera de la portada) y subir las originales a R2
 
 ---
 
