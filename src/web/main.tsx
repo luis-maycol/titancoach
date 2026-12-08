@@ -11,6 +11,7 @@ import { FichaSocio } from "./paginas/FichaSocio";
 import { Inicio } from "./paginas/Inicio";
 import { Progreso } from "./paginas/Progreso";
 import { Recepcion } from "./paginas/Recepcion";
+import { Reportes } from "./paginas/Reportes";
 import { Rutinas } from "./paginas/Rutinas";
 import { Socios } from "./paginas/Socios";
 import "./estilos.css";
@@ -115,7 +116,7 @@ function App() {
 					path="/reportes"
 					element={
 						<Protegida roles={["admin"]}>
-							<Pendiente titulo="Reportes" historia="US4" />
+							<Reportes />
 						</Protegida>
 					}
 				/>

@@ -1,4 +1,4 @@
-# Estado del proyecto TitanCoach (actualizado 2026-12-08, fin de US3)
+# Estado del proyecto TitanCoach (actualizado 2026-12-08, fin de US4)
 
 Documento de traspaso: lo que cualquier sesión nueva debe leer primero.
 
@@ -37,8 +37,13 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
 5. US3 terminada (T038–T041a): mediciones del entrenador y peso diario del socio con IMC (si el socio
    aún no tiene talla registrada, 409 `sin_talla`), Mi progreso con gráfica 4/12 semanas, ficha del socio
    para el entrenador y una lista de socios mínima (US6 le suma alta y edición). 143 Vitest + 26 e2e.
-6. Siguiente: `/speckit-implement` US4 (reporte de afluencia), luego US5–US6.
-7. Pruebas (unit, integración, e2e) → despliegue en `coach.titangymfit.online` → verificación
+6. US4 terminada (T042–T044): reporte de afluencia del administrador (7/30/90 días, asistencias con
+   comparación, socios distintos, promedio por día de atención, hora punta, mapa por día y hora del
+   horario, barras por día, lectura del periodo) y exportación CSV con BOM para Excel. El solapamiento por
+   franja se calcula en el Worker (no con el CTE recursivo de research.md §11); `/api/aforo/por-hora` usa
+   el mismo cálculo. 153 Vitest + 30 e2e.
+7. Siguiente: `/speckit-implement` US5 (T045–T047), luego US6 (T048–T050).
+8. Pruebas (unit, integración, e2e) → despliegue en `coach.titangymfit.online` → verificación
    con el MCP → informe Word y guía de capturas.
 
 ## Cómo trabajar

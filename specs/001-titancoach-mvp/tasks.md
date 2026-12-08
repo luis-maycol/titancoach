@@ -137,9 +137,9 @@ description: "Lista de tareas de TitanCoach (001-titancoach-mvp)"
 
 **Independent Test**: asistencias de prueba cargadas producen el mapa y los totales esperados
 
-- [ ] T042 [P] [US4] Prueba de integración `tests/integration/reportes.test.ts` con visitas sembradas: totales, hora punta, mapa por (día, hora), periodo 7/30/90, CSV, recepción → 403
-- [ ] T043 [US4] Implementar `src/worker/servicios/reportes.ts` (CTE recursivo de franjas y solapamiento) y `src/worker/rutas/reportes.ts`
-- [ ] T044 [US4] Implementar `src/web/paginas/Reportes.tsx` (periodo, cifras animadas, mapa de calor tocable, barras por día, lectura del periodo, exportar)
+- [X] T042 [P] [US4] Prueba de integración `tests/integration/reportes.test.ts` con visitas sembradas: totales, hora punta, mapa por (día, hora), periodo 7/30/90, CSV, recepción → 403
+- [X] T043 [US4] Implementar `src/worker/servicios/reportes.ts` (CTE recursivo de franjas y solapamiento) y `src/worker/rutas/reportes.ts`
+- [X] T044 [US4] Implementar `src/web/paginas/Reportes.tsx` (periodo, cifras animadas, mapa de calor tocable, barras por día, lectura del periodo, exportar)
 
 ---
 

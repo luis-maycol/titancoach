@@ -196,3 +196,18 @@
 		animation: none;
 	}
 }
+
+/* Casillas del mapa de calor (Reportes) */
+.celda-mapa {
+	position: relative;
+	cursor: pointer;
+	transition:
+		transform 0.15s,
+		background-color 0.6s;
+}
+.celda-mapa:hover,
+.celda-mapa:focus-visible {
+	z-index: 2;
+	transform: scale(1.08);
+	outline: 1px solid #fff;
+}
