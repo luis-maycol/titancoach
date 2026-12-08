@@ -7,6 +7,7 @@ import aforo from "./rutas/aforo";
 import auth from "./rutas/auth";
 import config from "./rutas/config";
 import ejercicios from "./rutas/ejercicios";
+import ia from "./rutas/ia";
 import { miProgreso, progresoSocio } from "./rutas/mediciones";
 import mi from "./rutas/mi";
 import personal from "./rutas/personal";
@@ -36,6 +37,7 @@ api.route("/socios", progresoSocio);
 api.route("/reportes", reportes);
 api.route("/personal", personal);
 api.route("/config", config);
+api.route("/ia", ia);
 api.onError(manejarError);
 
 const app = new Hono<Entorno>();

@@ -73,3 +73,18 @@ describe("cierre automático", () => {
 		expect(fila!.n).toBe(0);
 	});
 });
+
+describe("limpieza del registro de IA (002 T032)", () => {
+	it("borra el uso de IA de hace más de 90 días y deja el reciente", async () => {
+		const id = (await crearSocios(1))[0]!;
+		const ahora = new Date("2026-12-08T20:00:00Z");
+		for (const dia of ["2026-09-08", "2026-09-10", "2026-12-08"]) {
+			await env.DB.prepare("INSERT INTO uso_ia (usuario_id, funcion, dia, en, estado) VALUES (?, 'rutina', ?, ?, 'valido')")
+				.bind(id, dia, `${dia}T15:00:00Z`)
+				.run();
+		}
+		await tareasProgramadas(env, ahora);
+		const { results } = await env.DB.prepare("SELECT dia FROM uso_ia ORDER BY dia").all<{ dia: string }>();
+		expect(results.map((r) => r.dia)).toEqual(["2026-09-10", "2026-12-08"]);
+	});
+});

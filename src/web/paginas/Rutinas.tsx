@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { diaLocal, type DiaSemana } from "@shared/horario";
+import { AsistenteRutina, type BorradorIa } from "../componentes/AsistenteRutina";
 import { ErrorDeApi, pedir } from "../lib/api";
 
 // T036: el entrenador arma rutinas por día según el prototipo de Claude Design: biblioteca por zona,
@@ -103,6 +104,26 @@ export function Rutinas() {
 		ponerElegidos(new Set());
 		ponerConfirmar(false);
 		ponerMensaje(null);
+	}
+
+	/** 002: carga el borrador de la IA como rutina nueva, sin guardar (FR-004). */
+	function cargarBorrador(b: BorradorIa) {
+		const porId = new Map(biblioteca.map((e) => [e.id, e]));
+		const nuevos = vacio();
+		for (const d of b.dias) {
+			nuevos[d.dia] = d.ejercicios.flatMap((e) => {
+				const ej = porId.get(e.ejercicioId);
+				return ej ? [{ ...e, nombre: ej.nombre, zona: ej.zona, clave: siguienteClave++ }] : [];
+			});
+		}
+		ponerEditando(null);
+		ponerNombre(b.nombre);
+		ponerObjetivo(b.objetivo);
+		ponerDias(nuevos);
+		ponerElegidos(new Set());
+		ponerConfirmar(false);
+		if (b.dias[0]) ponerDia(b.dias[0].dia);
+		ponerMensaje({ ok: true, texto: "Borrador generado con IA: revísalo antes de guardar. Todavía no está guardado." });
 	}
 
 	async function abrir(id: number) {
@@ -230,6 +251,9 @@ export function Rutinas() {
 							Duplicar
 						</button>
 					)}
+				</div>
+				<div className="mt-3 flex">
+					<AsistenteRutina hayCambios={Boolean(editando) || totalEjercicios > 0} alRecibir={cargarBorrador} />
 				</div>
 				<label htmlFor="nombre-rutina" className="sr-only">
 					Nombre de la rutina

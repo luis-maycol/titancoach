@@ -155,6 +155,15 @@
 .animar-entrada {
 	animation: sube 0.7s ease both;
 }
+/* 002: mientras la IA trabaja, el texto del botón late suave (sin movimiento con reduced-motion). */
+.ia-pensando {
+	animation: latido 1.4s ease-in-out infinite;
+}
+@keyframes latido {
+	50% {
+		opacity: 0.45;
+	}
+}
 
 /* FR-030: sin movimiento para quien lo pide en su sistema. */
 @media (prefers-reduced-motion: reduce) {

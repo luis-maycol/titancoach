@@ -54,6 +54,7 @@ export async function abrirVisitas(socioIds: number[], entrada = new Date(Date.n
 export async function limpiarBase() {
 	await env.DB.batch(
 		[
+			"DELETE FROM uso_ia",
 			"DELETE FROM sesion_web",
 			"DELETE FROM intento_ingreso",
 			"DELETE FROM visita",

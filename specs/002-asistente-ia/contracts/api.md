@@ -1,6 +1,6 @@
 # Contrato HTTP: Asistente de IA (002)
 
-Prefijo `/api/ia`. Todas las rutas piden sesión (cookie) y cambian la contraseña inicial antes,
+Prefijo `/api/ia`. Los permisos usan los códigos de siempre: 401 `sin_sesion` y 403 `rol`. Todas las rutas piden sesión (cookie) y cambian la contraseña inicial antes,
 igual que el resto de la API. Errores con el formato existente `{ error: { codigo, mensaje } }`.
 Cabeceras: `Cache-Control: no-store`.
 
@@ -43,7 +43,8 @@ Cuerpo (`pedidoBorrador`):
 | Código | `error.codigo` | Cuándo | ¿Cuenta en el cupo? |
 |---|---|---|---|
 | 400 | `datos_invalidos` | el cuerpo no cumple `pedidoBorrador` | No |
-| 403 | `sin_permiso` | rol recepción o socio | No |
+| 401 | `sin_sesion` | sin sesión | No |
+| 403 | `rol` | rol recepción o socio | No |
 | 422 | `ia_respuesta_invalida` | la IA respondió algo que no pasa la validación | **Sí** |
 | 429 | `cupo_agotado` | sin cupo personal o global hoy | No (no llama a la IA) |
 | 503 | `ia_no_disponible` | la IA dio error o pasó de 20 s | No |
@@ -61,5 +62,5 @@ Roles: admin. Sin cuerpo.
 
 `200` sin visitas (no llama a la IA, no cuenta): `{ "texto": "No hubo ingresos en estos 7 días.", "generadoConIa": false, … }`.
 
-Errores: 403 `sin_permiso`, 422 `ia_respuesta_invalida` (cuenta), 429 `cupo_agotado`,
+Errores: 401 `sin_sesion`, 403 `rol`, 422 `ia_respuesta_invalida` (cuenta), 429 `cupo_agotado`,
 503 `ia_no_disponible`.

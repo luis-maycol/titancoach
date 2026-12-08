@@ -1,20 +1,24 @@
-import { StrictMode, type ReactNode } from "react";
+import { lazy, StrictMode, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router";
 import type { Rol } from "@shared/esquemas";
 import { Marco } from "./componentes/Marco";
 import { INICIO_POR_ROL, ProveedorSesion, useSesion } from "./lib/sesion";
 import { CambiarClave } from "./paginas/CambiarClave";
-import { Configuracion } from "./paginas/Configuracion";
 import { Ingresar } from "./paginas/Ingresar";
-import { FichaSocio } from "./paginas/FichaSocio";
 import { Inicio } from "./paginas/Inicio";
 import { Progreso } from "./paginas/Progreso";
-import { Recepcion } from "./paginas/Recepcion";
-import { Reportes } from "./paginas/Reportes";
-import { Rutinas } from "./paginas/Rutinas";
-import { Socios } from "./paginas/Socios";
 import "./estilos.css";
+
+// Las pantallas del personal se cargan aparte: el socio, en su celular, solo baja lo suyo (SC rendimiento).
+const pagina = <K extends string>(cargar: () => Promise<Record<K, () => ReactNode>>, nombre: K) =>
+	lazy(() => cargar().then((m) => ({ default: m[nombre] })));
+const Configuracion = pagina(() => import("./paginas/Configuracion"), "Configuracion");
+const FichaSocio = pagina(() => import("./paginas/FichaSocio"), "FichaSocio");
+const Recepcion = pagina(() => import("./paginas/Recepcion"), "Recepcion");
+const Reportes = pagina(() => import("./paginas/Reportes"), "Reportes");
+const Rutinas = pagina(() => import("./paginas/Rutinas"), "Rutinas");
+const Socios = pagina(() => import("./paginas/Socios"), "Socios");
 
 // T019: base de la SPA en /app/ con rutas protegidas por rol (FR-003).
 

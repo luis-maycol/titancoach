@@ -10,6 +10,8 @@ export default defineConfig(async () => {
 		plugins: [
 			cloudflareTest({
 				config: true,
+				// 002: la IA nunca se llama en pruebas (se inyecta una falsa); sin conexión remota.
+				remoteBindings: false,
 				miniflare: {
 					bindings: {
 						TEST_MIGRATIONS: migraciones,

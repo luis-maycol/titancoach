@@ -1,6 +1,3 @@
-# npm run verify — 2026-12-08 15:05 (hora de Lima)
-# typecheck + Vitest (unit e integración) + Playwright e2e + rendimiento con 4G simulada
-
 
 > verify
 > npm run typecheck && npm run test && npm run test:e2e && npm run test:rendimiento
@@ -20,70 +17,76 @@
  RUN  v5.1.2 C:/TITANCOACH
 
 
- Test Files  18 passed (18)
-      Tests  179 passed (179)
-   Start at  15:03:24
-   Duration  25.46s (transform 68%, tests 25%, setup 6%, worker 2%)
+ Test Files  25 passed (25)
+      Tests  229 passed (229)
+   Start at  16:04:56
+   Duration  17.54s (transform 73%, tests 18%, setup 6%, worker 2%, import 1%)
 
 
 > test:e2e
 > playwright test
 
 
-Running 50 tests using 12 workers
+Running 56 tests using 12 workers
 
-  ok  7 [escritorio] › tests\e2e\publica.spec.ts:8:1 › muestra todas las secciones con fotos reales (1.6s)
-  ok 11 [celular] › tests\e2e\arranque.spec.ts:4:1 › sirve la página pública, la SPA y la API (2.3s)
-  ok  2 [escritorio] › tests\e2e\arranque.spec.ts:4:1 › sirve la página pública, la SPA y la API (2.7s)
-  ok 13 [escritorio] › tests\e2e\publica.spec.ts:24:1 › el aforo coincide con la API y el horario resalta el día de hoy (1.3s)
-  ok 15 [escritorio] › tests\e2e\publica.spec.ts:48:1 › sin preferencia el carrusel de portada avanza (1.3s)
-  ok  1 [escritorio] › tests\e2e\accesibilidad.spec.ts:33:1 › página pública e ingreso (10.5s)
-  ok 10 [celular] › tests\e2e\accesibilidad.spec.ts:33:1 › página pública e ingreso (10.5s)
-  ok 16 [escritorio] › tests\e2e\publica.spec.ts:56:1 › con menos movimiento los carruseles no avanzan solos (7.6s)
-  ok  4 [escritorio] › tests\e2e\ingresar.spec.ts:14:1 › recepción ingresa, ve su pantalla y sale (12.4s)
-  ok 14 [celular] › tests\e2e\ingresar.spec.ts:14:1 › recepción ingresa, ve su pantalla y sale (9.9s)
-  ok  9 [escritorio] › tests\e2e\reportes.spec.ts:6:1 › el administrador revisa la afluencia y exporta el CSV (13.5s)
-  ok  6 [escritorio] › tests\e2e\recepcion.spec.ts:21:1 › recepción marca entrada y salida, y la portada lo refleja (15.5s)
-  ok 23 [celular] › tests\e2e\publica.spec.ts:8:1 › muestra todas las secciones con fotos reales (4.7s)
-  ok 21 [celular] › tests\e2e\ingresar.spec.ts:22:1 › el socio ingresa con su PIN y llega a su inicio (7.9s)
-  ok 20 [escritorio] › tests\e2e\ingresar.spec.ts:22:1 › el socio ingresa con su PIN y llega a su inicio (8.7s)
-  ok  5 [escritorio] › tests\e2e\progreso.spec.ts:20:1 › el entrenador mide al socio y el socio registra su peso en la gráfica (21.5s)
-  ok 22 [escritorio] › tests\e2e\reportes.spec.ts:29:1 › recepción no puede abrir Reportes (8.5s)
-  ok 24 [escritorio] › tests\e2e\recepcion.spec.ts:65:1 › un DNI que no existe muestra el mensaje (6.5s)
-  ok 25 [celular] › tests\e2e\publica.spec.ts:24:1 › el aforo coincide con la API y el horario resalta el día de hoy (1.9s)
-  ok 29 [celular] › tests\e2e\publica.spec.ts:48:1 › sin preferencia el carrusel de portada avanza (988ms)
-  ok  8 [escritorio] › tests\e2e\rutina.spec.ts:19:1 › el entrenador asigna una rutina para hoy y el socio la marca (23.2s)
-  ok 30 [celular] › tests\e2e\publica.spec.ts:56:1 › con menos movimiento los carruseles no avanzan solos (1.2s)
-  ok 12 [celular] › tests\e2e\admin.spec.ts:18:1 › recepción registra un socio y el socio entra con su PIN inicial (24.4s)
-  ok  3 [escritorio] › tests\e2e\admin.spec.ts:18:1 › recepción registra un socio y el socio entra con su PIN inicial (25.2s)
-  ok 17 [celular] › tests\e2e\progreso.spec.ts:20:1 › el entrenador mide al socio y el socio registra su peso en la gráfica (16.3s)
-  ok 26 [celular] › tests\e2e\ingresar.spec.ts:28:1 › con clave errada muestra el error y no entra (5.9s)
-  ok 27 [escritorio] › tests\e2e\ingresar.spec.ts:28:1 › con clave errada muestra el error y no entra (6.3s)
-  ok 38 [celular] › tests\e2e\ingresar.spec.ts:35:1 › una pantalla protegida sin sesión lleva a Ingresar (1.7s)
-  ok 28 [escritorio] › tests\e2e\progreso.spec.ts:53:1 › un peso fuera de rango no se registra (7.9s)
-  ok 31 [escritorio] › tests\e2e\rutina.spec.ts:55:1 › sin ejercicios no deja guardar la rutina (6.1s)
-  ok 39 [escritorio] › tests\e2e\ingresar.spec.ts:35:1 › una pantalla protegida sin sesión lleva a Ingresar (2.3s)
-  ok 33 [celular] › tests\e2e\admin.spec.ts:45:1 › el administrador ve el nivel recalculado al cambiar el aforo y guarda la configuración (5.9s)
-  ok 34 [escritorio] › tests\e2e\admin.spec.ts:45:1 › el administrador ve el nivel recalculado al cambiar el aforo y guarda la configuración (6.0s)
-  ok 40 [celular] › tests\e2e\ingresar.spec.ts:40:1 › el DNI de la portada llega prellenado sin pasar por la URL (3.7s)
-  ok 36 [celular] › tests\e2e\reportes.spec.ts:6:1 › el administrador revisa la afluencia y exporta el CSV (6.4s)
-  ok 41 [escritorio] › tests\e2e\ingresar.spec.ts:40:1 › el DNI de la portada llega prellenado sin pasar por la URL (3.0s)
-  ok 37 [celular] › tests\e2e\progreso.spec.ts:53:1 › un peso fuera de rango no se registra (7.1s)
-  ok 35 [celular] › tests\e2e\recepcion.spec.ts:21:1 › recepción marca entrada y salida, y la portada lo refleja (8.1s)
-  ok 19 [celular] › tests\e2e\accesibilidad.spec.ts:38:1 › pantallas del administrador (25.4s)
-  ok 18 [escritorio] › tests\e2e\accesibilidad.spec.ts:38:1 › pantallas del administrador (25.9s)
-  ok 44 [celular] › tests\e2e\reportes.spec.ts:29:1 › recepción no puede abrir Reportes (5.1s)
-  ok 42 [celular] › tests\e2e\admin.spec.ts:67:1 › el administrador crea una cuenta del personal y la desactiva (6.7s)
-  ok 32 [celular] › tests\e2e\rutina.spec.ts:19:1 › el entrenador asigna una rutina para hoy y el socio la marca (13.3s)
-  ok 45 [celular] › tests\e2e\recepcion.spec.ts:65:1 › un DNI que no existe muestra el mensaje (4.5s)
-  ok 43 [escritorio] › tests\e2e\admin.spec.ts:67:1 › el administrador crea una cuenta del personal y la desactiva (7.5s)
-  ok 49 [celular] › tests\e2e\rutina.spec.ts:55:1 › sin ejercicios no deja guardar la rutina (4.6s)
-  ok 46 [celular] › tests\e2e\accesibilidad.spec.ts:45:1 › pantallas del socio (8.7s)
-  ok 48 [celular] › tests\e2e\admin.spec.ts:85:1 › el administrador elimina los datos de un socio con confirmación escrita (7.7s)
-  ok 47 [escritorio] › tests\e2e\accesibilidad.spec.ts:45:1 › pantallas del socio (9.2s)
-  ok 50 [escritorio] › tests\e2e\admin.spec.ts:85:1 › el administrador elimina los datos de un socio con confirmación escrita (7.8s)
+  ok 10 [escritorio] › tests\e2e\publica.spec.ts:8:1 › muestra todas las secciones con fotos reales (1.7s)
+  ok 13 [escritorio] › tests\e2e\publica.spec.ts:24:1 › el aforo coincide con la API y el horario resalta el día de hoy (902ms)
+  ok  6 [escritorio] › tests\e2e\arranque.spec.ts:4:1 › sirve la página pública, la SPA y la API (2.7s)
+  ok 14 [escritorio] › tests\e2e\publica.spec.ts:48:1 › sin preferencia el carrusel de portada avanza (832ms)
+  ok 15 [escritorio] › tests\e2e\publica.spec.ts:56:1 › con menos movimiento los carruseles no avanzan solos (2.5s)
+  ok  2 [escritorio] › tests\e2e\accesibilidad.spec.ts:33:1 › página pública e ingreso (7.5s)
+  ok 12 [celular] › tests\e2e\accesibilidad.spec.ts:33:1 › página pública e ingreso (7.9s)
+  ok  7 [escritorio] › tests\e2e\ingresar.spec.ts:14:1 › recepción ingresa, ve su pantalla y sale (8.5s)
+  ok  4 [escritorio] › tests\e2e\reportes.spec.ts:6:1 › el administrador revisa la afluencia y exporta el CSV (9.1s)
+  ok 16 [celular] › tests\e2e\arranque.spec.ts:4:1 › sirve la página pública, la SPA y la API (4.6s)
+  ok  9 [escritorio] › tests\e2e\recepcion.spec.ts:21:1 › recepción marca entrada y salida, y la portada lo refleja (11.2s)
+  ok  5 [escritorio] › tests\e2e\asistente.spec.ts:14:1 › el entrenador genera un borrador con IA, lo ajusta y lo guarda (13.7s)
+  ok 20 [escritorio] › tests\e2e\ingresar.spec.ts:22:1 › el socio ingresa con su PIN y llega a su inicio (5.8s)
+  ok  3 [escritorio] › tests\e2e\progreso.spec.ts:20:1 › el entrenador mide al socio y el socio registra su peso en la gráfica (16.5s)
+  ok 22 [celular] › tests\e2e\ingresar.spec.ts:14:1 › recepción ingresa, ve su pantalla y sale (6.9s)
+  ok 21 [escritorio] › tests\e2e\reportes.spec.ts:29:1 › recepción no puede abrir Reportes (8.4s)
+  ok 23 [escritorio] › tests\e2e\recepcion.spec.ts:65:1 › un DNI que no existe muestra el mensaje (6.2s)
+  ok  1 [escritorio] › tests\e2e\admin.spec.ts:18:1 › recepción registra un socio y el socio entra con su PIN inicial (17.8s)
+  ok 11 [celular] › tests\e2e\admin.spec.ts:18:1 › recepción registra un socio y el socio entra con su PIN inicial (18.1s)
+  ok  8 [escritorio] › tests\e2e\rutina.spec.ts:19:1 › el entrenador asigna una rutina para hoy y el socio la marca (18.4s)
+  ok 19 [celular] › tests\e2e\asistente.spec.ts:14:1 › el entrenador genera un borrador con IA, lo ajusta y lo guarda (11.5s)
+  ok 25 [escritorio] › tests\e2e\ingresar.spec.ts:28:1 › con clave errada muestra el error y no entra (6.1s)
+  ok 24 [escritorio] › tests\e2e\asistente.spec.ts:47:1 › el administrador pide el resumen de la semana (6.9s)
+  ok 31 [celular] › tests\e2e\publica.spec.ts:8:1 › muestra todas las secciones con fotos reales (1.7s)
+  ok 34 [escritorio] › tests\e2e\ingresar.spec.ts:35:1 › una pantalla protegida sin sesión lleva a Ingresar (1.5s)
+  ok 27 [celular] › tests\e2e\ingresar.spec.ts:22:1 › el socio ingresa con su PIN y llega a su inicio (5.5s)
+  ok 28 [escritorio] › tests\e2e\admin.spec.ts:45:1 › el administrador ve el nivel recalculado al cambiar el aforo y guarda la configuración (5.0s)
+  ok 26 [escritorio] › tests\e2e\progreso.spec.ts:53:1 › un peso fuera de rango no se registra (6.4s)
+  ok 35 [celular] › tests\e2e\publica.spec.ts:24:1 › el aforo coincide con la API y el horario resalta el día de hoy (1.2s)
+  ok 29 [celular] › tests\e2e\admin.spec.ts:45:1 › el administrador ve el nivel recalculado al cambiar el aforo y guarda la configuración (5.4s)
+  ok 30 [escritorio] › tests\e2e\rutina.spec.ts:55:1 › sin ejercicios no deja guardar la rutina (5.3s)
+  ok 39 [celular] › tests\e2e\publica.spec.ts:48:1 › sin preferencia el carrusel de portada avanza (1.4s)
+  ok 36 [escritorio] › tests\e2e\ingresar.spec.ts:40:1 › el DNI de la portada llega prellenado sin pasar por la URL (3.3s)
+  ok 33 [celular] › tests\e2e\asistente.spec.ts:47:1 › el administrador pide el resumen de la semana (6.2s)
+  ok 42 [celular] › tests\e2e\publica.spec.ts:56:1 › con menos movimiento los carruseles no avanzan solos (1.9s)
+  ok 37 [celular] › tests\e2e\ingresar.spec.ts:28:1 › con clave errada muestra el error y no entra (5.3s)
+  ok 45 [celular] › tests\e2e\ingresar.spec.ts:35:1 › una pantalla protegida sin sesión lleva a Ingresar (962ms)
+  ok 17 [escritorio] › tests\e2e\accesibilidad.spec.ts:38:1 › pantallas del administrador (21.8s)
+  ok 41 [celular] › tests\e2e\admin.spec.ts:67:1 › el administrador crea una cuenta del personal y la desactiva (6.3s)
+  ok 18 [celular] › tests\e2e\accesibilidad.spec.ts:38:1 › pantallas del administrador (21.9s)
+  ok 38 [escritorio] › tests\e2e\admin.spec.ts:67:1 › el administrador crea una cuenta del personal y la desactiva (7.2s)
+  ok 40 [celular] › tests\e2e\recepcion.spec.ts:21:1 › recepción marca entrada y salida, y la portada lo refleja (6.4s)
+  ok 32 [celular] › tests\e2e\progreso.spec.ts:20:1 › el entrenador mide al socio y el socio registra su peso en la gráfica (10.1s)
+  ok 46 [celular] › tests\e2e\ingresar.spec.ts:40:1 › el DNI de la portada llega prellenado sin pasar por la URL (2.7s)
+  ok 44 [celular] › tests\e2e\reportes.spec.ts:6:1 › el administrador revisa la afluencia y exporta el CSV (6.0s)
+  ok 52 [celular] › tests\e2e\progreso.spec.ts:53:1 › un peso fuera de rango no se registra (5.0s)
+  ok 51 [celular] › tests\e2e\recepcion.spec.ts:65:1 › un DNI que no existe muestra el mensaje (5.2s)
+  ok 53 [celular] › tests\e2e\reportes.spec.ts:29:1 › recepción no puede abrir Reportes (4.3s)
+  ok 48 [celular] › tests\e2e\admin.spec.ts:85:1 › el administrador elimina los datos de un socio con confirmación escrita (8.1s)
+  ok 43 [celular] › tests\e2e\rutina.spec.ts:19:1 › el entrenador asigna una rutina para hoy y el socio la marca (12.4s)
+  ok 50 [escritorio] › tests\e2e\admin.spec.ts:85:1 › el administrador elimina los datos de un socio con confirmación escrita (8.4s)
+  ok 47 [escritorio] › tests\e2e\accesibilidad.spec.ts:45:1 › pantallas del socio (9.4s)
+  ok 49 [celular] › tests\e2e\accesibilidad.spec.ts:45:1 › pantallas del socio (9.9s)
+  ok 54 [celular] › tests\e2e\rutina.spec.ts:55:1 › sin ejercicios no deja guardar la rutina (5.0s)
+  ok 55 [escritorio] › tests\e2e\accesibilidad.spec.ts:52:1 › asistente de IA abierto (002) (7.5s)
+  ok 56 [celular] › tests\e2e\accesibilidad.spec.ts:52:1 › asistente de IA abierto (002) (7.4s)
 
-  50 passed (48.6s)
+  56 passed (52.5s)
 
 > test:rendimiento
 > playwright test --config playwright.rendimiento.config.ts
@@ -92,33 +95,70 @@ Running 50 tests using 12 workers
 [WebServer] │  Delegating to "C:\Program Files\nodejs\node.exe" "C:\TITANCOACH\node_modules\vite\bin\vite.js" build
 [WebServer] vite v8.4.1 building ssr environment for production...
 [WebServer] transforming...
-[WebServer] ✓ 160 modules transformed.
+[WebServer] ✓ 167 modules transformed.
 [WebServer] rendering chunks...
 [WebServer] computing gzip size...
-[WebServer] .cloudflare/output/v1/workers/default/bundle/index.js  305.63 kB │ gzip: 75.02 kB │ map: 773.32 kB
+[WebServer] .cloudflare/output/v1/workers/default/bundle/index.js  322.37 kB │ gzip: 81.00 kB │ map: 807.92 kB
 [WebServer] 
-[WebServer] ✓ built in 140ms
+[WebServer] ✓ built in 211ms
 [WebServer] vite v8.4.1 building client environment for production...
 [WebServer] transforming...
-[WebServer] ✓ 38 modules transformed.
+[WebServer] ✓ 41 modules transformed.
 [WebServer] rendering chunks...
 [WebServer] computing gzip size...
 [WebServer] .cloudflare/output/v1/workers/default/assets/app/index.html                   0.84 kB │ gzip:   0.47 kB
-[WebServer] .cloudflare/output/v1/workers/default/assets/app/assets/index-CTJQyYI0.css   41.53 kB │ gzip:   8.48 kB
-[WebServer] .cloudflare/output/v1/workers/default/assets/app/assets/index-Dd-hvv5p.js   341.53 kB │ gzip: 103.18 kB
+[WebServer] .cloudflare/output/v1/workers/default/assets/app/assets/index-Cq0yeaq-.css   42.59 kB │ gzip:   8.65 kB
+[WebServer] .cloudflare/output/v1/workers/default/assets/app/assets/index-Dw0yqtwp.js   349.83 kB │ gzip: 105.03 kB
 [WebServer] 
-[WebServer] ✓ built in 446ms
+[WebServer] ✓ built in 843ms
 [WebServer] ◆  Build complete
 [WebServer] Default inspector port 9229 not available, using 9230 instead
 [WebServer] 
 
 Running 2 tests using 1 worker
 
-/: listo en 1553 ms de mediana (1553, 703, 2765 ms; último LCP 1984 ms)
-  ok 1 tests\rendimiento\rendimiento.spec.ts:45:1 › la página pública está lista en menos de 2 s con 4G (5.2s)
-/app/inicio: listo en 1678 ms de mediana (1699, 1625, 1678 ms; último LCP 1468 ms)
-  ok 2 tests\rendimiento\rendimiento.spec.ts:55:1 › el Inicio del socio está listo en menos de 2 s con 4G (6.0s)
+/: listo en 2287 ms de mediana (4085, 2287, 2242 ms; último LCP 828 ms)
+  x  1 tests\rendimiento\rendimiento.spec.ts:45:1 › la página pública está lista en menos de 2 s con 4G (9.0s)
+/app/inicio: listo en 2488 ms de mediana (4600, 2488, 2356 ms; último LCP 2324 ms)
+  x  2 tests\rendimiento\rendimiento.spec.ts:55:1 › el Inicio del socio está listo en menos de 2 s con 4G (10.8s)
 
-  2 passed (21.9s)
 
-código de salida: 0
+  1) tests\rendimiento\rendimiento.spec.ts:45:1 › la página pública está lista en menos de 2 s con 4G 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 2000
+    Received:   2287
+
+      50 | 		await expect(page.getByLabel("Tu DNI")).toBeEditable();
+      51 | 	});
+    > 52 | 	expect(ms).toBeLessThan(LIMITE_MS);
+         | 	           ^
+      53 | });
+      54 |
+      55 | test("el Inicio del socio está listo en menos de 2 s con 4G", async ({ page }) => {
+        at C:\TITANCOACH\tests\rendimiento\rendimiento.spec.ts:52:13
+
+    Error Context: test-results\rendimiento-la-página-públ-85bf5-ista-en-menos-de-2-s-con-4G\error-context.md
+
+  2) tests\rendimiento\rendimiento.spec.ts:55:1 › el Inicio del socio está listo en menos de 2 s con 4G 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 2000
+    Received:   2488
+
+      63 | 		await expect(page.getByText("Cargando tu rutina…")).toHaveCount(0);
+      64 | 	});
+    > 65 | 	expect(ms).toBeLessThan(LIMITE_MS);
+         | 	           ^
+      66 | });
+      67 |
+        at C:\TITANCOACH\tests\rendimiento\rendimiento.spec.ts:65:13
+
+    Error Context: test-results\rendimiento-el-Inicio-del--0bdb2-isto-en-menos-de-2-s-con-4G\error-context.md
+
+  2 failed
+    tests\rendimiento\rendimiento.spec.ts:45:1 › la página pública está lista en menos de 2 s con 4G 
+    tests\rendimiento\rendimiento.spec.ts:55:1 › el Inicio del socio está listo en menos de 2 s con 4G 
+codigo de salida: 1

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ETIQUETA_NIVEL, type NivelAforo } from "@shared/aforo";
 import { NOMBRE_DIA, type DiaSemana } from "@shared/horario";
+import { ResumenIa } from "../componentes/ResumenIa";
 import { pedir } from "../lib/api";
 
 // T044: reporte de afluencia según el prototipo de Claude Design: periodo 7/30/90, cifras que
@@ -189,6 +190,8 @@ export function Reportes() {
 				</span>
 				<span className="ml-auto text-[13px] text-white/50">Se actualiza con cada entrada y salida por DNI</span>
 			</div>
+
+			<ResumenIa />
 
 			{error && (
 				<p role="alert" className="border border-error/60 bg-error/10 px-4 py-3 text-sm text-white">

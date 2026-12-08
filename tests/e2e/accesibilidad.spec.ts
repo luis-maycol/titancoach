@@ -48,3 +48,13 @@ test("pantallas del socio", async ({ page }) => {
 	for (const r of ["/app/inicio", "/app/progreso"]) hallazgos.push(...(await revisar(page, r)));
 	expect(hallazgos).toEqual([]);
 });
+
+test("asistente de IA abierto (002)", async ({ page }) => {
+	await ingresar(page, "10000001", "titan-admin-local");
+	const hallazgos = await revisar(page, "/app/rutinas");
+	await page.getByRole("button", { name: "Generar con IA" }).click();
+	await expect(page.getByRole("heading", { name: "Borrador con IA" })).toBeVisible();
+	await page.waitForTimeout(800);
+	hallazgos.push(...(await auditar(page)).map((h) => `panel IA · ${h.regla}: ${h.detalle}`));
+	expect(hallazgos).toEqual([]);
+});

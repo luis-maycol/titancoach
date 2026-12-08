@@ -26,6 +26,9 @@ export default defineConfig(({ mode }) => ({
 			// Clave secreta: local en .dev.vars; en producción sale de secretos-turnstile.json
 			// (ignorado por git) con `cf deploy --secrets-file`.
 			TURNSTILE_SECRET: bindings.secret(),
+			// 002: asistente de IA. Sin `dev.remote`: en desarrollo y pruebas se usa la IA simulada
+			// (src/worker/ia/cliente.ts) para no gastar la cuota gratuita (research.md §5).
+			AI: bindings.ai(),
 		},
 		assets: {
 			// "/" sirve la página pública; la SPA y la API pasan primero por el Worker,

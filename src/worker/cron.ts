@@ -36,7 +36,10 @@ export async function tareasProgramadas(env: Cloudflare.Env, ahora = new Date())
 	await cerrarVisitasVencidas(env.DB, ahora);
 	// Purga de datos de seguridad vencidos.
 	const haceUnDia = new Date(ahora.getTime() - 24 * 60 * 60 * 1000).toISOString();
+	// 002 T032: el registro de IA se guarda 90 días (data-model.md).
+	const hace90 = fechaLocal(new Date(ahora.getTime() - 90 * 24 * 60 * 60 * 1000));
 	await env.DB.batch([
+		env.DB.prepare("DELETE FROM uso_ia WHERE dia < ?").bind(hace90),
 		env.DB.prepare("DELETE FROM intento_ingreso WHERE en < ?").bind(haceUnDia),
 		env.DB.prepare("DELETE FROM sesion_web WHERE vence < ?").bind(ahora.toISOString()),
 	]);

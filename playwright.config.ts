@@ -5,6 +5,7 @@ const URL_BASE = "http://localhost:8788";
 
 export default defineConfig({
 	testDir: "tests/e2e",
+	globalSetup: "./tests/e2e/preparar.mjs",
 	fullyParallel: false,
 	retries: process.env.CI ? 2 : 0,
 	reporter: [["list"], ["html", { open: "never" }]],

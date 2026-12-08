@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router";
 import type { Rol } from "@shared/esquemas";
 import { useSesion } from "../lib/sesion";
@@ -85,7 +86,15 @@ export function Marco() {
 				</div>
 			</header>
 			<main className="px-5 py-6 md:px-10 md:py-10">
-				<Outlet />
+				<Suspense
+					fallback={
+						<p role="status" className="p-8 text-center">
+							Cargando…
+						</p>
+					}
+				>
+					<Outlet />
+				</Suspense>
 			</main>
 		</div>
 	);

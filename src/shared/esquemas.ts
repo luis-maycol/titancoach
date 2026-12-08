@@ -58,6 +58,19 @@ export const rutina = z.object({
 		.max(7),
 });
 
+// 002-asistente-ia: pedido de borrador de rutina (FR-001).
+export const nivel = z.enum(["principiante", "intermedio", "avanzado"]);
+export const pedidoBorrador = z.object({
+	objetivo,
+	dias: z
+		.array(z.number().int().min(1).max(7))
+		.min(1, "Elige al menos un día")
+		.max(6, "Elige como máximo 6 días")
+		.refine((d) => new Set(d).size === d.length, "No repitas días"),
+	nivel,
+	nota: z.string().max(200, "La nota tiene como máximo 200 caracteres").optional(),
+});
+
 export const medicion = z.object({
 	pesoKg,
 	tallaM,

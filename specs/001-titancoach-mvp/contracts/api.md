@@ -78,3 +78,8 @@ Roles: A = admin, E = entrenador, R = recepción, S = socio, P = público.
 | Disparador | Acción | FR |
 |---|---|---|
 | Cron `*/30 * * * *` | Cierra visitas abiertas de días cuyo horario terminó; purga `intento_ingreso` > 1 día y `sesion_web` vencidas | 014 |
+
+## Asistente de IA (002)
+
+`GET /ia/cupo`, `POST /ia/rutina` y `POST /ia/resumen`: ver
+[specs/002-asistente-ia/contracts/api.md](../../002-asistente-ia/contracts/api.md).
