@@ -50,6 +50,7 @@ Cada fila es una llamada real hecha desde Claude Code. La columna "Captura" indi
 | 31 | Spec Kit | `speckit-analyze` | Cruce de spec, plan, tareas y constitución | `analysis.md`: 0 críticos, 2 altos, 3 medios, 3 bajos; cobertura 91 % → 100 % tras remediar |
 | 32 | git | commits por fase | Historial del ciclo de vida | `a9735f6` init · `b004c66` spec · `3ab4883` plan · `a8c7792` tasks |
 | 33 | — | mover carpeta | Separar TitanCoach de la carpeta de TitanGym | Proyecto en `C:\TITANCOACH` con su propio `CLAUDE.md` |
+| 34 | git / GitHub | `git remote add` + `git push` | Repositorio propio privado | https://github.com/luis-maycol/titancoach (ramas `main` y `001-titancoach-mvp`) |
 
 Imágenes: `docs/prototipo/` (paleta del logo) y `docs/prototipo/v1-paleta-inicial/` (primera versión, para mostrar la iteración).
 Paleta extraída del logo con Python (análisis de color por tono/saturación): ver `docs/marca/`.
