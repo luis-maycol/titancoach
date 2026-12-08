@@ -3,9 +3,9 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router";
 import type { Rol } from "@shared/esquemas";
 import { Marco } from "./componentes/Marco";
-import { Pendiente } from "./componentes/Pendiente";
 import { INICIO_POR_ROL, ProveedorSesion, useSesion } from "./lib/sesion";
 import { CambiarClave } from "./paginas/CambiarClave";
+import { Configuracion } from "./paginas/Configuracion";
 import { Ingresar } from "./paginas/Ingresar";
 import { FichaSocio } from "./paginas/FichaSocio";
 import { Inicio } from "./paginas/Inicio";
@@ -124,7 +124,7 @@ function App() {
 					path="/configuracion"
 					element={
 						<Protegida roles={["admin"]}>
-							<Pendiente titulo="Configuración" historia="US6" />
+							<Configuracion />
 						</Protegida>
 					}
 				/>

@@ -34,6 +34,7 @@ Roles: A = admin, E = entrenador, R = recepción, S = socio, P = público.
 |---|---|---|---|---|
 | `GET /socios` | R, A, E | `?q=&activo=` | 200 lista paginada (50) | 006 |
 | `POST /socios` | R, A | `{ dni, nombre, celular, fechaNacimiento, objetivo }` | 201 `{ socio, pinInicial }` (solo esta vez) · 409 `dni_duplicado` | 006, 007 |
+| `GET /socios/:id` | R, A, E | — | 200 `{ id, dni, nombre, celular, fechaNacimiento, objetivo, activo, rutina }` (sin PIN) | 006 |
 | `PATCH /socios/:id` | R, A | campos editables, `activo` | 200 | 006 |
 | `POST /socios/:id/reiniciar-pin` | R, A | — | 200 `{ pinInicial }` | 007 |
 | `DELETE /socios/:id/datos` | A | `{ confirmacion: "ELIMINAR" }` | 204 (anonimiza) | 008a |
@@ -70,7 +71,7 @@ Roles: A = admin, E = entrenador, R = recepción, S = socio, P = público.
 | `GET /reportes/afluencia` | A | `?dias=7\|30\|90` | 200 `{ asistencias, sociosDistintos, promedioDia, horaPunta, mapa: [{ dia, hora, promedio, pct, nivel }], porDia: [{ dia, asistencias }] }` | 026 |
 | `GET /reportes/afluencia.csv` | A | `?dias=` | 200 `text/csv` | 027 |
 | `GET /config` | A | — | 200 `{ aforoMax, horario }` | 028 |
-| `PUT /config` | A | `{ aforoMax, horario }` | 200 | 028 |
+| `PUT /config` | A | `{ aforoMax, horario }` | 200 `{ aforoMax, horario }`; borra la caché de `/aforo` | 028 |
 
 ## Programado
 

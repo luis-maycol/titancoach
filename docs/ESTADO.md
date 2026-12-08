@@ -1,4 +1,4 @@
-# Estado del proyecto TitanCoach (actualizado 2026-12-08, fin de US5)
+# Estado del proyecto TitanCoach (actualizado 2026-12-08, fin de US6)
 
 Documento de traspaso: lo que cualquier sesión nueva debe leer primero.
 
@@ -46,9 +46,13 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
    sin animaciones) y pausa los carruseles con la pestaña oculta; toma el horario configurado de
    `/api/aforo` (que ahora da `hoy` y `horario`); fotos en WebP ≤ 200 KB con carga diferida. Las originales
    están en `fotos-originales/` y en R2 `titancoach-media/fotos-originales/` (14 objetos). 154 Vitest + 38 e2e.
-8. Siguiente: `/speckit-implement` US6 (T048–T050). Al guardar la configuración, borrar la caché de
-   `/api/aforo` (lleva el horario) como ya hace recepción.
-9. Pruebas (unit, integración, e2e) → despliegue en `coach.titangymfit.online` → verificación
+8. US6 terminada (T048–T050): configuración (aforo y horario; al guardar se borra la caché de
+   `/api/aforo`), socios (alta con PIN inicial visible una vez, edición, desactivar, reiniciar PIN, eliminar
+   datos con la palabra ELIMINAR: visitas intactas y DNI libre) y personal (crear, editar, rol, contraseña,
+   desactivar). Desactivar, cambiar rol o clave cierra las sesiones abiertas. 173 Vitest + 46 e2e.
+9. Siguiente: fase final (T051–T056): accesibilidad, cabeceras de seguridad, `npm run verify`,
+   rendimiento con 4G simulada y luego el despliegue (pedir confirmación antes de migrar y desplegar).
+10. Pruebas (unit, integración, e2e) → despliegue en `coach.titangymfit.online` → verificación
    con el MCP → informe Word y guía de capturas.
 
 ## Cómo trabajar
@@ -57,7 +61,7 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
 - Base local: `npm run db:migrar:local` y luego `npm run db:semilla:local` (usuarios de prueba, solo
   local; credenciales en `scripts/generar-semilla-local.mjs`). Los e2e dependen de esa semilla; las visitas
   que crean quedan en la D1 local (el e2e de recepción marca la salida de su socio si quedó dentro; el de rutinas crea una rutina
-  "Prueba …" por corrida: para limpiar, volver a crear la D1 local y sembrarla).
+  "Prueba …" por corrida y el de admin socios y personal de prueba (DNI 6xxxxxxx): para limpiar, volver a crear la D1 local y sembrarla).
 - Decisiones de la Fase 2: PBKDF2 con 100 000 iteraciones (límite de CPU del plan gratuito; medir en
   T055); Zod 4; `medicion.fecha` es la fecha local de Lima; en desarrollo Turnstile usa la clave de prueba.
 

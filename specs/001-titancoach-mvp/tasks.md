@@ -161,9 +161,9 @@ description: "Lista de tareas de TitanCoach (001-titancoach-mvp)"
 
 **Independent Test**: bajar el aforo de 40 a 30 y ver el nivel recalculado
 
-- [ ] T048 [P] [US6] Prueba de integración `tests/integration/admin.test.ts`: configuración, socio con DNI duplicado, PIN inicial, reiniciar PIN, personal, anonimizar (datos borrados, visitas intactas, DNI libre), permisos
-- [ ] T049 [US6] Implementar `src/worker/rutas/config.ts`, `src/worker/rutas/socios.ts` y `src/worker/rutas/personal.ts`
-- [ ] T050 [US6] Implementar `src/web/paginas/Socios.tsx` (alta con PIN inicial visible una vez, editar, desactivar, reiniciar PIN, eliminar datos con confirmación) y `src/web/paginas/Configuracion.tsx` (aforo, horario por día y gestión de personal: crear, editar, desactivar)
+- [X] T048 [P] [US6] Prueba de integración `tests/integration/admin.test.ts`: configuración, socio con DNI duplicado, PIN inicial, reiniciar PIN, personal, anonimizar (datos borrados, visitas intactas, DNI libre), permisos
+- [X] T049 [US6] Implementar `src/worker/rutas/config.ts`, `src/worker/rutas/socios.ts` y `src/worker/rutas/personal.ts`
+- [X] T050 [US6] Implementar `src/web/paginas/Socios.tsx` (alta con PIN inicial visible una vez, editar, desactivar, reiniciar PIN, eliminar datos con confirmación) y `src/web/paginas/Configuracion.tsx` (aforo, horario por día y gestión de personal: crear, editar, desactivar)
 
 ---
 

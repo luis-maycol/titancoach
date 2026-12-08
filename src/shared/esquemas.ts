@@ -66,3 +66,43 @@ export const medicion = z.object({
 	brazoCm: medidaCm.optional(),
 	grasaPct: grasaPct.optional(),
 });
+
+// US6: socios, personal y configuración (FR-006 a FR-008a, FR-028).
+
+const hoyIso = () => new Date().toISOString().slice(0, 10);
+export const fechaNacimiento = z
+	.string()
+	.regex(/^\d{4}-\d{2}-\d{2}$/, "Fecha como AAAA-MM-DD")
+	.refine((f) => !Number.isNaN(Date.parse(f)) && f >= "1920-01-01" && f <= hoyIso(), "Revisa la fecha de nacimiento");
+
+export const socioNuevo = z.object({
+	dni,
+	nombre,
+	celular: celular.nullish(),
+	fechaNacimiento: fechaNacimiento.nullish(),
+	objetivo: objetivo.nullish(),
+});
+
+export const socioCambios = socioNuevo.partial().extend({ activo: z.boolean().optional() });
+
+export const rolPersonal = z.enum(["entrenador", "recepcion"], "El rol es entrenador o recepción");
+
+export const personalNuevo = z.object({ dni, nombre, rol: rolPersonal, clave: contrasena });
+
+export const personalCambios = z.object({
+	nombre: nombre.optional(),
+	rol: rolPersonal.optional(),
+	clave: contrasena.optional(),
+	activo: z.boolean().optional(),
+});
+
+const horaHHMM = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Hora como HH:MM");
+const franja = z
+	.tuple([horaHHMM, horaHHMM])
+	.refine(([a, b]) => a < b, "La hora de cierre va después de la de apertura")
+	.nullable();
+
+export const configuracion = z.object({
+	aforoMax: z.number().int().min(5, "El aforo va de 5 a 500").max(500, "El aforo va de 5 a 500"),
+	horario: z.object({ "1": franja, "2": franja, "3": franja, "4": franja, "5": franja, "6": franja, "7": franja }).strict(),
+});
