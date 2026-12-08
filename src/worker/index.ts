@@ -5,6 +5,7 @@ import { cargarSesion } from "./middleware/sesion";
 import aforo from "./rutas/aforo";
 import auth from "./rutas/auth";
 import ejercicios from "./rutas/ejercicios";
+import { miProgreso, progresoSocio } from "./rutas/mediciones";
 import mi from "./rutas/mi";
 import rutinas from "./rutas/rutinas";
 import socios from "./rutas/socios";
@@ -25,7 +26,9 @@ api.route("/visitas", visitas);
 api.route("/ejercicios", ejercicios);
 api.route("/rutinas", rutinas);
 api.route("/mi", mi);
+api.route("/mi", miProgreso);
 api.route("/socios", socios);
+api.route("/socios", progresoSocio);
 api.onError(manejarError);
 
 const app = new Hono<Entorno>();

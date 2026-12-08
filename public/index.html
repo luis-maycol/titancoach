@@ -610,7 +610,7 @@ const porDia = {};
 let diaSel = Math.min(hoyIdx, 5);
 DIAS.forEach((k, i) => { const b = document.createElement('button'); b.textContent = k; b.onclick = () => { diaSel = i; dibujarBarras(); }; tabs.appendChild(b); });
 const textoHora = h => { const n = +h.slice(0, 2); return (n % 12 || 12) + (n < 12 ? ' am' : ' pm'); };
-const numero = v => v.toLocaleString('es-PE', {maximumFractionDigits:1});
+const numero = v => String(Math.round(v * 10) / 10).replace('.', ',');
 async function dibujarBarras() {
   const dia = diaSel;
   [...tabs.children].forEach((b, i) => b.classList.toggle('on', i === dia));

@@ -117,15 +117,15 @@ description: "Lista de tareas de TitanCoach (001-titancoach-mvp)"
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T038 [P] [US3] Prueba de integración `tests/integration/mediciones.test.ts`: medición del entrenador, peso del socio con la última talla, `ya_registro_hoy`, rangos, acceso a otro socio → 403
-- [ ] T039 [P] [US3] Prueba e2e `tests/e2e/progreso.spec.ts`: el socio registra su peso y aparece en la gráfica
+- [X] T038 [P] [US3] Prueba de integración `tests/integration/mediciones.test.ts`: medición del entrenador, peso del socio con la última talla, `ya_registro_hoy`, rangos, acceso a otro socio → 403
+- [X] T039 [P] [US3] Prueba e2e `tests/e2e/progreso.spec.ts`: el socio registra su peso y aparece en la gráfica
 
 ### Implementation for User Story 3
 
-- [ ] T040 [US3] Implementar `src/worker/rutas/mediciones.ts` (`/mi/progreso`, `/mi/peso`, `/socios/:id/progreso`, `/socios/:id/mediciones`)
-- [ ] T041 [US3] Implementar `src/web/paginas/Progreso.tsx` (gráfica SVG que se dibuja, 4/12 semanas, origen del registro, barra de IMC, registrar peso)
+- [X] T040 [US3] Implementar `src/worker/rutas/mediciones.ts` (`/mi/progreso`, `/mi/peso`, `/socios/:id/progreso`, `/socios/:id/mediciones`)
+- [X] T041 [US3] Implementar `src/web/paginas/Progreso.tsx` (gráfica SVG que se dibuja, 4/12 semanas, origen del registro, barra de IMC, registrar peso)
 
-- [ ] T041a [US3] Implementar `src/web/paginas/FichaSocio.tsx` para el entrenador: formulario de medición (peso, talla, cintura, pecho, brazo, % grasa) con IMC calculado al escribir y la gráfica del socio (FR-022, FR-025)
+- [X] T041a [US3] Implementar `src/web/paginas/FichaSocio.tsx` para el entrenador: formulario de medición (peso, talla, cintura, pecho, brazo, % grasa) con IMC calculado al escribir y la gráfica del socio (FR-022, FR-025)
 
 **Checkpoint**: US1–US3 funcionan
 

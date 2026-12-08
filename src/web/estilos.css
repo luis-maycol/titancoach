@@ -165,3 +165,34 @@
 		transition-duration: 0.01ms !important;
 	}
 }
+
+/* Gráfica de progreso: la línea se dibuja y los puntos aparecen uno a uno */
+@keyframes trazar {
+	from {
+		stroke-dashoffset: 1;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+@keyframes aparecer {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+.trazo {
+	stroke-dasharray: 1;
+	animation: trazar 1.6s ease both;
+}
+.punto {
+	animation: aparecer 0.4s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+	.trazo,
+	.punto {
+		animation: none;
+	}
+}
