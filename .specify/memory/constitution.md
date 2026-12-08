@@ -1,5 +1,11 @@
 <!--
 Sync Impact Report
+- Versión: 1.0.0 → 1.1.0 (MENOR, 2026-12-08): el principio I nombra Workers AI entre los servicios
+  permitidos, con cupo obligatorio y sin datos personales hacia el modelo; «Restricciones técnicas»
+  añade la línea de IA. Motivo: funcionalidad 002-asistente-ia.
+- Plantillas: sin cambios necesarios. Pendientes: ninguno.
+
+Historial
 - Versión: plantilla → 1.0.0 (primera ratificación)
 - Principios definidos: I. Todo en Cloudflare · II. Especificación primero y trazabilidad ·
   III. Pruebas antes de desplegar (NO NEGOCIABLE) · IV. Datos personales protegidos ·
@@ -19,8 +25,10 @@ No es comercio electrónico: no vende ni cobra nada.
 ### I. Todo en Cloudflare
 
 Todo el sistema MUST ejecutarse en la plataforma de Cloudflare: Workers para la API y el
-frontend (Workers Static Assets), D1 como base de datos, R2 para fotos, Turnstile contra bots
-y Cron Triggers para tareas programadas. No se permite ningún servidor, base de datos o
+frontend (Workers Static Assets), D1 como base de datos, R2 para fotos, Turnstile contra bots,
+Cron Triggers para tareas programadas y Workers AI para el asistente de IA. Todo uso de IA MUST
+tener un cupo que lo mantenga en la cuota gratuita y MUST NOT recibir datos personales de socios
+ni del personal. No se permite ningún servidor, base de datos o
 hosting fuera de Cloudflare. La infraestructura se crea y se verifica desde el MCP de
 Cloudflare o el CLI `cf`, y cada paso queda registrado como evidencia.
 
@@ -90,6 +98,7 @@ ser mínimos.
 - API: Hono sobre Cloudflare Workers, TypeScript estricto, respuestas JSON.
 - Datos: D1 (SQLite) con migraciones versionadas en `migrations/`; R2 para fotos.
 - Seguridad: Turnstile, PBKDF2, cookie de sesión, Zod.
+- IA: Workers AI (binding `AI`), con IA simulada en desarrollo y pruebas; cupo diario en D1.
 - Tareas programadas: Cron Trigger que cierra las visitas abiertas al terminar el horario.
 - Pruebas: Vitest, `@cloudflare/vitest-pool-workers`, Playwright.
 - Despliegue: CLI `cf`, dominio `coach.titangymfit.online`.
@@ -114,4 +123,4 @@ justifica en la tabla de complejidad del plan. Las enmiendas se documentan en es
 con su informe de impacto y siguen versionado semántico: MAYOR si se elimina o redefine un
 principio, MENOR si se añade uno o se amplía, PARCHE si solo se aclara la redacción.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-07
+**Version**: 1.1.0 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-08
