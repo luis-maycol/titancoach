@@ -101,3 +101,5 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
    (f5c78ef9); el beacon carga en producción. La detección de bots de Cloudflare queda bloqueada a
    propósito (pediría 'unsafe-inline'); el ingreso ya se protege con Turnstile. DNS y CDN: el dominio
    usa los servidores de nombres de Cloudflare y la portada se sirve desde su caché.
+14. Sustentación (10 dic 2026): `docs/sustentacion/TitanCoach-Sustentacion.pptx` (11 diapositivas, notas del
+   orador, PDF de respaldo) y `Guia-de-exposicion.docx` (guion de 9:40 y preguntas probables).
