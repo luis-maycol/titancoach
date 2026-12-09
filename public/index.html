@@ -235,7 +235,22 @@ header.nav.solid .wrap{height:74px}
 .contacto-lista{display:grid;gap:22px;margin-top:10px}
 .contacto-lista div{display:flex;flex-direction:column}
 .contacto-lista small{color:var(--cobre);font:600 12px "Open Sans";letter-spacing:.2em;text-transform:uppercase}
-.contacto-lista span{color:#fff;font:400 20px "Lora"}
+.contacto-lista span,.contacto-lista a{color:#fff;font:400 20px "Lora"}
+.contacto-lista a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:rgba(196,143,70,.5);text-underline-offset:4px;transition:.3s}
+.contacto-lista a:hover{color:var(--cobre)}
+/* WhatsApp: botón verde de la marca y botón flotante en toda la portada */
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:30px;width:100%;padding:16px 20px;background:#25D366;color:#0B2E1A;font:700 13px "Open Sans";letter-spacing:.18em;text-transform:uppercase;transition:.3s}
+.btn-wa:hover{background:#1EBE5A}
+.btn-wa svg{width:24px;height:24px;flex:none}
+.wa-flotante{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.4);transition:transform .3s,background .3s}
+.wa-flotante:hover{background:#1EBE5A;transform:scale(1.08)}
+.wa-flotante svg{width:32px;height:32px}
+/* Mapa de la dirección exacta */
+.hor .wrap.mapa-wrap{display:block}
+.mapa{margin-top:40px;border:1px solid var(--line);background:var(--bg3);padding:10px}
+.mapa iframe{display:block;width:100%;height:380px;border:0}
+.mapa-pie{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:16px 8px 6px;color:var(--txt2)}
+.mapa-pie a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--cobre);font:600 12px "Open Sans";letter-spacing:.18em;text-transform:uppercase}
 
 footer{background:#16181A;padding:70px 0 30px;text-align:center;font-size:14px}
 footer .logo{margin:0 auto 18px;width:84px;height:84px}
@@ -260,6 +275,9 @@ footer .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:26px;c
   .about-img .sello{right:10px}
 }
 @media (max-width:640px){
+  .mapa iframe{height:300px}
+  .wa-flotante{right:16px;bottom:16px;width:54px;height:54px}
+  .btn-wa{letter-spacing:.1em}
   .sec{padding:76px 0}
   .topbar .hide-m{display:none}
   .topbar .wrap{justify-content:center}
@@ -541,12 +559,18 @@ footer .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:26px;c
       <div class="eyebrow">Contacto</div>
       <h3>Visítanos en Satipo</h3>
       <div class="contacto-lista">
-        <div><small>Dirección</small><span>Av. Perú 177, Satipo, Junín</span></div>
-        <div><small>WhatsApp</small><span>921 787 527</span></div>
-        <div><small>TikTok</small><span>@titangym120624</span></div>
-        <div><small>Correo</small><span>contacto@titangymfit.online</span></div>
+        <div><small>Dirección</small><a href="#mapa">Av. Perú 177, Satipo, Junín</a></div>
+        <div><small>WhatsApp</small><a href="https://wa.me/51921787527" target="_blank" rel="noopener">921 787 527</a></div>
+        <div><small>TikTok</small><a href="https://www.tiktok.com/@titangym120624" target="_blank" rel="noopener">@titangym120624</a></div>
+        <div><small>Correo</small><a href="mailto:contacto@titangymfit.online">contacto@titangymfit.online</a></div>
       </div>
-      <a class="btn" style="margin-top:30px;width:100%" href="https://wa.me/51921787527">Escríbenos por WhatsApp</a>
+      <a class="btn-wa" href="https://wa.me/51921787527" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path></svg>Escríbenos por WhatsApp</a>
+    </div>
+  </div>
+  <div class="wrap mapa-wrap">
+    <div class="mapa rv" id="mapa">
+      <iframe title="Mapa de TITÁN GYM FITNESS en Av. Perú 177, Satipo" data-src="https://www.google.com/maps?q=TITAN+GYM+FITNESS,+Av.+Per%C3%BA+177,+Satipo,+Jun%C3%ADn,+Per%C3%BA&amp;z=17&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="mapa-pie"><span>Av. Perú 177, Satipo, Junín</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=TITAN+GYM+FITNESS,+Av.+Per%C3%BA+177,+Satipo,+Jun%C3%ADn,+Per%C3%BA" target="_blank" rel="noopener">Cómo llegar</a></div>
     </div>
   </div>
 </section>
@@ -559,6 +583,8 @@ footer .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:26px;c
     <div class="copy">© 2026 TITÁN GYM FITNESS · Satipo, Junín · Desplegado en Cloudflare</div>
   </div>
 </footer>
+
+<a class="wa-flotante" href="https://wa.me/51921787527" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path></svg></a>
 
 <script>
 document.getElementById('fuentes').media = 'all';
@@ -578,6 +604,14 @@ document.getElementById('ingresar').addEventListener('submit', e => {
   try { sessionStorage.setItem('tc_dni', dni); } catch { /* sin almacenamiento: se escribe de nuevo */ }
   location.href = '/app/ingresar';
 });
+
+/* El mapa de Google pesa: se carga solo cuando el visitante se acerca a esa parte (no compite con el aforo) */
+const mapa = document.querySelector('#mapa iframe');
+const cargarMapa = () => { if (!mapa.src) mapa.src = mapa.dataset.src; };
+if ('IntersectionObserver' in window) {
+  const om = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { cargarMapa(); om.disconnect(); } }, { rootMargin: '600px 0px' });
+  om.observe(mapa);
+} else cargarMapa();
 
 /* Navegación sólida al bajar */
 const nav = document.getElementById('nav');

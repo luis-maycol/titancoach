@@ -22,6 +22,8 @@ describe("public/_headers", () => {
 		// Cloudflare Web Analytics sí; la detección de bots (challenge-platform) no.
 		expect(csp).toMatch(/script-src[^;]*https:\/\/static\.cloudflareinsights\.com/);
 		expect(csp).toMatch(/connect-src[^;]*https:\/\/cloudflareinsights\.com/);
+		// El mapa de Google se puede enmarcar; nada más.
+		expect(csp).toContain("frame-src https://www.google.com;");
 	});
 
 	it("lleva las cabeceras comunes", () => {
