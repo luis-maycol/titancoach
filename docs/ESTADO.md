@@ -65,9 +65,8 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
    T056 en producción (registro 83–90): V1, V2, V4, V5, V6, V7 y V8 OK con Claude in Chrome (Turnstile
    bloquea al navegador automatizado, como debe) y el dueño como socio; V3 cubierto por pruebas; portada
    1,5 s con 4G. V9 queda cubierto por la prueba de integración (no hay cuenta de recepción en producción).
-   Pendiente: V10 → después de las 22:30 (Lima) del 8 dic revisar con el MCP que la visita abierta de
-   Socio Prueba Dos (99000002) se cerró sola; luego, CON PERMISO, borrar los datos de prueba (socios
-   99000001 y 99000002, «Rutina de prueba», sus visitas y mediciones) y marcar T056.
+   V10 OK: el cron cerró la visita abierta a las 22:00 de Lima (registro 103). Datos de prueba borrados
+   con permiso el 9 dic (registro 104): producción queda solo con el administrador y el catálogo. T056 hecho.
 11. 002 asistente de IA (rama `002-asistente-ia`, sale de 001): spec, plan, tareas y constitución 1.1.0
    aprobados; implementadas US1 (borrador de rutina en Rutinas), US2 (resumen semanal en Reportes) y
    US3 (cupo 10/3 por persona + tope global 40/6, tabla `uso_ia`, migración 0003). En local y en

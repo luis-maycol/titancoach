@@ -177,7 +177,7 @@ description: "Lista de tareas de TitanCoach (001-titancoach-mvp)"
 - [X] T053a [P] Prueba de rendimiento `tests/e2e/rendimiento.spec.ts` con red 4G simulada: Inicio del socio y página pública interactivas en < 2 s (SC-005)
 - [X] T054 Aplicar migraciones remotas y desplegar con `cf deploy` en `coach.titangymfit.online`
 - [X] T055 Verificar con el MCP de Cloudflare: Worker, tablas de D1, bucket R2, dominio y `GET /api/aforo` = 200; anotar en `docs/evidencias/registro-mcp.md`
-- [ ] T056 Recorrer `quickstart.md` (V1–V10) en producción y registrar resultados
+- [X] T056 Recorrer `quickstart.md` (V1–V10) en producción y registrar resultados
 
 ---
 
