@@ -77,9 +77,10 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
    IA real probada en producción (T038, V-IA6): borrador en 12,8 s y resumen en 3,3 s, ambos
    válidos; 2 filas `valido` en `uso_ia`. 002 completo (T001–T039). Falta unir 002 a main cuando
    el dueño lo pida.
-12. Informe Word hecho (9 dic 2026): `docs/informe/Informe-Laboratorio8-TitanCoach.docx` (21 páginas,
-   formato del laboratorio 7, 14 figuras). El anexo B es la guía de capturas: lista las ventanas de
-   Claude Code que el dueño puede agregar. Capturas en `docs/informe/capturas/`.
+12. Informe Word (10 dic 2026): `docs/informe/Informe-Laboratorio8-TitanCoach.docx` (25 páginas,
+   formato del laboratorio 7). Portada con UNSCH, Arquitectura de Software y código. Anexo B con 6 figuras
+   de las llamadas reales a las extensiones, reproducidas del historial de Claude Code. Capturas en
+   `docs/informe/capturas/`. Falta que el dueño lo revise antes de subir las ramas a GitHub.
 
 ## Cómo trabajar
 - `npm run dev` (puerto 8788), `npm test`, `npm run test:e2e`, `npm run verify`.
