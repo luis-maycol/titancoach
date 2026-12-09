@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Arquitectura TitanCoach</title>
+<style>
+  body{margin:0;background:#fff;font-family:"Segoe UI",Calibri,Arial,sans-serif;color:#1d1f20}
+  .lienzo{width:1400px;padding:36px 40px;box-sizing:border-box}
+  h1{font-size:26px;margin:0 0 4px;font-weight:600}
+  p.sub{margin:0 0 26px;color:#555;font-size:16px}
+  .fila{display:flex;gap:28px;align-items:stretch}
+  .col{display:flex;flex-direction:column;gap:14px}
+  .caja{border:2px solid #24282A;border-radius:6px;padding:12px 14px;background:#fff}
+  .caja h3{margin:0 0 6px;font-size:17px}
+  .caja p{margin:0;font-size:14px;line-height:1.4;color:#333}
+  .usuario{width:230px}
+  .cf{flex:1;border:2px dashed #C48F46;border-radius:10px;padding:16px 18px 18px;background:#fbf7f1}
+  .cf>h2{margin:0 0 12px;font-size:18px;color:#8a5e22}
+  .worker{border:2px solid #24282A;background:#24282A;color:#fff;border-radius:8px;padding:14px}
+  .worker h3{margin:0 0 10px;font-size:18px;color:#fff}
+  .worker .sub3{display:flex;gap:10px}
+  .worker .mini{flex:1;background:#33383b;border-radius:5px;padding:10px;font-size:14px;line-height:1.4}
+  .worker .mini b{color:#e2b877;display:block;margin-bottom:2px;font-size:15px}
+  .recursos{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+  .rec{border:2px solid #C48F46;border-radius:6px;background:#fff;padding:10px;font-size:13.5px;line-height:1.35}
+  .rec b{display:block;font-size:15px;margin-bottom:3px}
+  .flecha{align-self:center;font-size:34px;color:#C48F46;font-weight:700}
+  .dev{margin-top:26px;border:2px solid #9aa0a4;border-radius:10px;padding:14px 18px;background:#f4f5f6}
+  .dev h2{margin:0 0 10px;font-size:18px}
+  .dev .fila{gap:12px}
+  .dev .caja{flex:1;border-color:#9aa0a4}
+</style></head>
+<body><div class="lienzo">
+  <h1>Arquitectura de TitanCoach</h1>
+  <p class="sub">Un solo Worker de Cloudflare sirve la portada, la aplicación y la API en coach.titangymfit.online</p>
+  <div class="fila">
+    <div class="col usuario">
+      <div class="caja"><h3>Público</h3><p>Portada con aforo en vivo y horario</p></div>
+      <div class="caja"><h3>Socio (celular)</h3><p>Rutina de hoy, aforo y progreso</p></div>
+      <div class="caja"><h3>Personal</h3><p>Recepción, entrenador y administrador</p></div>
+    </div>
+    <div class="flecha">→</div>
+    <div class="cf">
+      <h2>Cloudflare (plan gratuito)</h2>
+      <div class="worker">
+        <h3>Worker «titancoach»</h3>
+        <div class="sub3">
+          <div class="mini"><b>Static Assets</b>/ portada (HTML)<br>/app SPA React 19</div>
+          <div class="mini"><b>API Hono · /api</b>sesión, roles, Zod, cabeceras de seguridad</div>
+          <div class="mini"><b>scheduled()</b>cierra visitas abiertas y limpia registros</div>
+        </div>
+      </div>
+      <div class="recursos">
+        <div class="rec"><b>D1</b>titancoach-db · 14 tablas (SQLite)</div>
+        <div class="rec"><b>R2</b>titancoach-media · imágenes de ejercicios y fotos</div>
+        <div class="rec"><b>Turnstile</b>widget «TitanCoach - ingreso»</div>
+        <div class="rec"><b>Workers AI</b>Llama 3.3 70B · borrador de rutina y resumen</div>
+        <div class="rec"><b>Cron Trigger</b>cada 30 min (*/30 * * * *)</div>
+      </div>
+    </div>
+  </div>
+  <div class="dev">
+    <h2>Cómo se construyó y desplegó</h2>
+    <div class="fila">
+      <div class="caja"><h3>Claude Code</h3><p>Agente que programa, prueba y despliega</p></div>
+      <div class="caja"><h3>Spec Kit</h3><p>Constitución → spec → plan → tareas → implementación</p></div>
+      <div class="caja"><h3>MCP Cloudflare</h3><p>Crea y verifica D1, R2, Worker y bindings</p></div>
+      <div class="caja"><h3>Stitch + Claude Design</h3><p>Prototipos de la portada y de las pantallas</p></div>
+      <div class="caja"><h3>CLI cf</h3><p>Migraciones, build y cf deploy</p></div>
+    </div>
+  </div>
+</div></body></html>
