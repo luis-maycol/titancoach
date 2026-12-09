@@ -19,6 +19,9 @@ describe("public/_headers", () => {
 		expect(csp).toContain(`'sha256-${hash}'`);
 		expect(csp).not.toMatch(/script-src[^;]*'unsafe-inline'/);
 		expect(csp).toContain("frame-ancestors 'none'");
+		// Cloudflare Web Analytics sí; la detección de bots (challenge-platform) no.
+		expect(csp).toMatch(/script-src[^;]*https:\/\/static\.cloudflareinsights\.com/);
+		expect(csp).toMatch(/connect-src[^;]*https:\/\/cloudflareinsights\.com/);
 	});
 
 	it("lleva las cabeceras comunes", () => {

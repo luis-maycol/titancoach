@@ -15,12 +15,12 @@ const COMUNES: Record<string, string> = {
 /** La API solo devuelve JSON o CSV: no carga nada y no se puede enmarcar. */
 const CSP_API = "default-src 'none'; frame-ancestors 'none'";
 
-/** La SPA: sus propios archivos, las fuentes de Google y el widget de Turnstile. */
+/** La SPA: sus propios archivos, las fuentes de Google, el widget de Turnstile y Cloudflare Web Analytics. */
 export const CSP_APP = [
 	"default-src 'self'",
-	"script-src 'self' https://challenges.cloudflare.com",
+	"script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com",
 	"frame-src https://challenges.cloudflare.com",
-	"connect-src 'self'",
+	"connect-src 'self' https://cloudflareinsights.com",
 	"img-src 'self' data: blob:",
 	"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
 	"font-src https://fonts.gstatic.com",

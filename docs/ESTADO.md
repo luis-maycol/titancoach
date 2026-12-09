@@ -97,3 +97,7 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
 - La marca va solo como texto, sin íconos al lado.
 - TitanCoach es independiente de la web TitanGym (`C:\TITANGYMLISLEX\titangym`).
 - Capturar todo para el informe: anotar cada paso en `docs/evidencias/registro-mcp.md`.
+13. CSP y Cloudflare (10 dic 2026): Web Analytics permitido en la CSP (portada y app) y desplegado
+   (f5c78ef9); el beacon carga en producción. La detección de bots de Cloudflare queda bloqueada a
+   propósito (pediría 'unsafe-inline'); el ingreso ya se protege con Turnstile. DNS y CDN: el dominio
+   usa los servidores de nombres de Cloudflare y la portada se sirve desde su caché.

@@ -30,7 +30,8 @@ describe("cabeceras de seguridad", () => {
 		comunes(res);
 		const csp = res.headers.get("Content-Security-Policy") ?? "";
 		expect(csp).toContain("default-src 'self'");
-		expect(csp).toContain("script-src 'self' https://challenges.cloudflare.com");
+		expect(csp).toContain("script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com");
+		expect(csp).toContain("connect-src 'self' https://cloudflareinsights.com");
 		expect(csp).toContain("frame-src https://challenges.cloudflare.com");
 		expect(csp).toContain("font-src https://fonts.gstatic.com");
 		expect(csp).toContain("frame-ancestors 'none'");
