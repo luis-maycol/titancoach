@@ -71,3 +71,32 @@ test("con menos movimiento los carruseles no avanzan solos", async ({ page }) =>
 	await page.locator("#galNext").click();
 	expect(await galeria.evaluate((el) => el.style.transform)).not.toBe(inicio);
 });
+
+// Menú del celular y la tableta, Ingresar y los dos caminos del hero (clientes nuevos y socios).
+for (const [nombre, viewport] of [["celular", { width: 390, height: 844 }], ["tableta", { width: 820, height: 1180 }]] as const) {
+	test(`portada en ${nombre}: el menú ☰ se abre, navega y se cierra`, async ({ page }) => {
+		await page.setViewportSize(viewport);
+		await page.goto("/");
+		const boton = page.getByRole("button", { name: "Abrir menú" });
+		await expect(boton).toHaveAttribute("aria-expanded", "false");
+		await boton.click();
+		const menu = page.getByRole("navigation", { name: "Menú" });
+		await expect(menu).toBeVisible();
+		await expect(boton).toHaveAttribute("aria-expanded", "true");
+		await expect(menu.getByRole("link", { name: "Ingresar" })).toHaveAttribute("href", "/app/ingresar");
+		await menu.getByRole("link", { name: "Horario" }).click();
+		await expect(menu).toBeHidden();
+		await boton.click();
+		await page.keyboard.press("Escape");
+		await expect(menu).toBeHidden();
+	});
+}
+
+test("portada: Ingresar lleva al ingreso y el hero invita a inscribirse", async ({ page }) => {
+	await page.goto("/");
+	await expect(page.locator("header.nav a", { hasText: "Ingresar" })).toHaveAttribute("href", "/app/ingresar");
+	const inscribirme = page.locator(".hero-cta").getByRole("link", { name: "Quiero inscribirme" });
+	await expect(inscribirme).toHaveAttribute("href", /^https:\/\/wa\.me\/51921787527\?text=/);
+	await expect(page.getByLabel("Tu DNI")).toBeVisible();
+	await expect(page.locator('a[href="https://www.tiktok.com/@titangym120624"]')).toHaveCount(1);
+});
