@@ -21,7 +21,7 @@ Pregunta libre de un visitante (US2, US3). Sin sesión. `Cache-Control: no-store
 - `conIa: false` cuando la respuesta de la IA no pasó la validación y se devuelve la respuesta
   segura que deriva a WhatsApp (FR-008); la pregunta cuenta igual.
 
-**Errores** (`{ "error": código, "mensaje": texto }`)
+**Errores** (`{ "error": { "codigo": …, "mensaje": … } }`, formato de 001)
 
 | Estado | código | Cuándo |
 |---|---|---|

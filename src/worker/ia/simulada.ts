@@ -52,5 +52,9 @@ function resumenSimulado(d: DatosResumen) {
 export function simularRespuesta(datos: { tipo?: string }): unknown {
 	if (datos.tipo === "rutina") return rutinaSimulada(datos as DatosRutina);
 	if (datos.tipo === "resumen") return resumenSimulado(datos as DatosResumen);
+	if (datos.tipo === "asistente") {
+		// 003: respuesta fija de Tito para desarrollo y e2e (sin red ni costo).
+		return "¡Hola! Soy Tito en modo de prueba. En TITÁN GYM FITNESS tenemos musculación, peso libre, cardio y planes para estudiantes. Para más detalles escríbenos por WhatsApp.";
+	}
 	return { error: `tipo no simulado: ${datos.tipo}` };
 }

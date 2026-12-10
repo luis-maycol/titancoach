@@ -12,6 +12,16 @@ export const ESPERA_MS = 20_000;
 export const NOTA_MAX = 200;
 export const MODELO = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 
+// 003-asistente-portada: Tito responde a visitantes con un modelo pequeño (research.md §1):
+// ≈ 9 neuronas por pregunta; 100 al día ≈ 930, y con el tope de 002 queda bajo las 10 000 gratis.
+export const MODELO_ASISTENTE = "@cf/meta/llama-3.1-8b-instruct-fp8-fast";
+/** Preguntas libres por visitante (huella anónima) y día de Lima (FR-012). */
+export const CUPO_ASISTENTE = 10;
+/** Preguntas libres de todo el sitio por día de Lima (FR-012). */
+export const TOPE_ASISTENTE = 100;
+export const PREGUNTA_MAX = 300;
+export const PALABRAS_MAX = 80;
+
 export const NIVELES = ["principiante", "intermedio", "avanzado"] as const;
 export type Nivel = (typeof NIVELES)[number];
 

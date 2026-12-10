@@ -55,6 +55,7 @@ export async function limpiarBase() {
 	await env.DB.batch(
 		[
 			"DELETE FROM uso_ia",
+			"DELETE FROM uso_asistente",
 			"DELETE FROM sesion_web",
 			"DELETE FROM intento_ingreso",
 			"DELETE FROM visita",

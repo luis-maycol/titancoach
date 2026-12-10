@@ -40,6 +40,8 @@ export async function tareasProgramadas(env: Cloudflare.Env, ahora = new Date())
 	const hace90 = fechaLocal(new Date(ahora.getTime() - 90 * 24 * 60 * 60 * 1000));
 	await env.DB.batch([
 		env.DB.prepare("DELETE FROM uso_ia WHERE dia < ?").bind(hace90),
+		// 003: las huellas del asistente de la portada solo sirven para el cupo del día.
+		env.DB.prepare("DELETE FROM uso_asistente WHERE dia < ?").bind(fechaLocal(new Date(ahora.getTime() - 7 * 24 * 60 * 60 * 1000))),
 		env.DB.prepare("DELETE FROM intento_ingreso WHERE en < ?").bind(haceUnDia),
 		env.DB.prepare("DELETE FROM sesion_web WHERE vence < ?").bind(ahora.toISOString()),
 	]);

@@ -58,3 +58,15 @@ test("asistente de IA abierto (002)", async ({ page }) => {
 	hallazgos.push(...(await auditar(page)).map((h) => `panel IA · ${h.regla}: ${h.detalle}`));
 	expect(hallazgos).toEqual([]);
 });
+
+test("Tito abierto en la portada (003)", async ({ page }) => {
+	await page.goto("/");
+	await page.waitForLoadState("load");
+	await page.getByRole("button", { name: "Abrir el asistente Tito" }).click();
+	const chat = page.getByRole("dialog", { name: "Tito" });
+	await chat.getByRole("button", { name: "¿Dónde quedan?" }).click();
+	await chat.getByRole("button", { name: "¿Cómo me inscribo?" }).click();
+	await page.waitForTimeout(600);
+	const hallazgos = (await auditar(page)).map((h) => `Tito · ${h.regla}: ${h.detalle}`);
+	expect(hallazgos).toEqual([]);
+});

@@ -24,11 +24,11 @@ export function usarIaDePrueba(ia: Ia | null) {
 	(globalThis as ConPrueba)[PRUEBA] = ia;
 }
 
-export function elegirIa(env: Cloudflare.Env): Ia {
+export function elegirIa(env: Cloudflare.Env, modelo: string = MODELO): Ia {
 	const prueba = (globalThis as ConPrueba)[PRUEBA];
 	if (prueba) return prueba;
 	if (env.MODO === "development") return iaSimulada();
-	return iaReal(env.AI);
+	return iaReal(env.AI, modelo);
 }
 
 /** Las rutas envuelven cada llamada a la IA (real, simulada o de prueba) con esto.
@@ -54,14 +54,14 @@ interface Salida {
 	response?: unknown;
 }
 
-export function iaReal(ai: Ai): Ia {
+export function iaReal(ai: Ai, modelo: string = MODELO): Ia {
 	const mensajes = (instrucciones: string, mensaje: string) => [
 		{ role: "system", content: instrucciones },
 		{ role: "user", content: mensaje },
 	];
 	return {
 		async json(instrucciones, mensaje, esquema) {
-			const r = (await ai.run(MODELO as never, {
+			const r = (await ai.run(modelo as never, {
 				messages: mensajes(instrucciones, mensaje),
 				response_format: { type: "json_schema", json_schema: esquema },
 				max_tokens: 1500,
@@ -76,7 +76,7 @@ export function iaReal(ai: Ai): Ia {
 			}
 		},
 		async texto(instrucciones, mensaje) {
-			const r = (await ai.run(MODELO as never, { messages: mensajes(instrucciones, mensaje), max_tokens: 400, temperature: 0.5 } as never)) as Salida;
+			const r = (await ai.run(modelo as never, { messages: mensajes(instrucciones, mensaje), max_tokens: 400, temperature: 0.5 } as never)) as Salida;
 			return typeof r?.response === "string" ? r.response : "";
 		},
 	};
@@ -85,6 +85,15 @@ export function iaReal(ai: Ai): Ia {
 export function iaSimulada(): Ia {
 	return {
 		json: async (_i, mensaje) => simularRespuesta(JSON.parse(mensaje)),
-		texto: async (_i, mensaje) => String(simularRespuesta(JSON.parse(mensaje))),
+		texto: async (_i, mensaje) => {
+			// 003: la pregunta de Tito llega como texto plano, no como JSON.
+			let datos: { tipo?: string };
+			try {
+				datos = JSON.parse(mensaje);
+			} catch {
+				datos = { tipo: "asistente", pregunta: mensaje } as { tipo: string };
+			}
+			return String(simularRespuesta(datos));
+		},
 	};
 }

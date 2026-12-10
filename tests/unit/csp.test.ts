@@ -24,6 +24,13 @@ describe("public/_headers", () => {
 		expect(csp).toMatch(/connect-src[^;]*https:\/\/cloudflareinsights\.com/);
 		// El mapa de Google se puede enmarcar; nada más.
 		expect(csp).toContain("frame-src https://www.google.com;");
+		// 003: el chat de Tito es un archivo del mismo sitio (/tito.js), cargado al tocarlo.
+		expect(csp).toMatch(/script-src 'self' /);
+	});
+
+	it("el chat de Tito no usa innerHTML ni eval (CSP y XSS)", async () => {
+		const tito = (await import("../../public/tito.js?raw")).default;
+		expect(tito).not.toMatch(/innerHTML|outerHTML|insertAdjacentHTML|eval\(|new Function/);
 	});
 
 	it("lleva las cabeceras comunes", () => {
