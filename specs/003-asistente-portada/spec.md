@@ -162,8 +162,8 @@ aviso de cupo; con el tope global alcanzado, cualquier visitante recibe el mismo
   pregunta libre en menos de 15 segundos en el 95 % de los casos.
 - **SC-003**: En una prueba con 10 preguntas libres de ejemplo, el 100 % de las respuestas está en
   español, tiene 80 palabras o menos y ninguna menciona precios.
-- **SC-004**: El uso diario del asistente no supera el 60 % de la cuota gratuita de IA de la cuenta,
-  sumado al de la iteración 002.
+- **SC-004**: Con los dos topes diarios al máximo, el asistente de la portada usa como mucho el
+  10 % de la cuota gratuita diaria de IA y, sumado al tope de la iteración 002, no la supera.
 - **SC-005**: La portada sigue lista en menos de 2 segundos con 4G simulada.
 - **SC-006**: La revisión automática de accesibilidad de la portada con la ventanita abierta no
   encuentra fallas.
@@ -176,4 +176,5 @@ aviso de cupo; con el tope global alcanzado, cualquier visitante recibe el mismo
 - Los servicios y entrenadores que el asistente menciona son los que ya muestra la portada.
 - La huella anónima se calcula con datos técnicos de la conexión y la fecha, de forma que no se
   pueda recuperar la identidad ni la dirección del visitante.
-- Se reutiliza el mismo modelo de IA y el mismo tiempo máximo de 20 segundos de la iteración 002.
+- Se reutiliza el tiempo máximo de 20 segundos de la iteración 002; el modelo puede ser uno más
+  pequeño y económico que el de los borradores, para caber en la cuota junto con la 002.
