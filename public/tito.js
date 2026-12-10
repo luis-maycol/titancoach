@@ -32,8 +32,8 @@
 .tito-m .ia{display:block;margin-top:6px;font-size:12px;color:rgba(255,255,255,.7)}
 .tito-m.esc{color:rgba(255,255,255,.75);font-style:italic}
 .tito-aviso{font-size:12.5px;color:rgba(255,255,255,.75);background:rgba(196,143,70,.12);border-left:2px solid #C48F46;padding:8px 12px;border-radius:6px}
-.tito-rap{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
-.tito-rap button{min-height:44px;padding:8px 14px;border:1px solid rgba(196,143,70,.7);border-radius:22px;background:transparent;color:#fff;font:600 13.5px "Open Sans",system-ui,sans-serif;cursor:pointer}
+.tito-rap{display:flex;gap:8px;padding:8px 16px 10px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(196,143,70,.6) transparent;border-top:1px solid rgba(255,255,255,.06)}
+.tito-rap button{flex:none;white-space:nowrap;min-height:44px;padding:8px 14px;border:1px solid rgba(196,143,70,.7);border-radius:22px;background:transparent;color:#fff;font:600 13.5px "Open Sans",system-ui,sans-serif;cursor:pointer}
 .tito-rap button:hover,.tito-rap button:focus-visible{background:rgba(196,143,70,.2)}
 .tito-form{display:flex;gap:8px;align-items:flex-end;padding:10px 12px 12px;border-top:1px solid rgba(255,255,255,.09);background:#24282A}
 .tito-form label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

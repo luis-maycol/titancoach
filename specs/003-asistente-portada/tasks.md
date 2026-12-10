@@ -45,7 +45,7 @@
 ## Phase 6: Polish
 
 - [X] T019 Accesibilidad: `tests/e2e/accesibilidad.spec.ts` revisa la portada con la ventanita abierta (axe sin fallas, objetivos ≥ 44 px)
-- [ ] T020 `npm run verify` y `npm run test:rendimiento` en verde (portada < 2 s)
+- [X] T020 `npm run verify` y `npm run test:rendimiento` en verde (portada < 2 s)
 - [ ] T021 Con aprobación del dueño: migración remota 0004 y `npx cf deploy --no-provision --secrets-file secretos-turnstile.json`; verificar V-T7 en producción
 - [ ] T022 Evidencias: `docs/evidencias/registro-mcp.md`, `docs/ESTADO.md`, diapositiva y guía de exposición
 
