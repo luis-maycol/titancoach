@@ -1,69 +1,206 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>Arquitectura TitanCoach</title>
+<!-- Figura 1 del informe y diapositiva 7. Se exporta a PNG con Playwright (2x):
+     node scripts/captura-arquitectura.mjs  →  docs/informe/capturas/00-arquitectura.png -->
 <style>
-  body{margin:0;background:#fff;font-family:"Segoe UI",Calibri,Arial,sans-serif;color:#1d1f20}
-  .lienzo{width:1400px;padding:36px 40px;box-sizing:border-box}
-  h1{font-size:26px;margin:0 0 4px;font-weight:600}
-  p.sub{margin:0 0 26px;color:#555;font-size:16px}
-  .fila{display:flex;gap:28px;align-items:stretch}
-  .col{display:flex;flex-direction:column;gap:14px}
-  .caja{border:2px solid #24282A;border-radius:6px;padding:12px 14px;background:#fff}
-  .caja h3{margin:0 0 6px;font-size:17px}
-  .caja p{margin:0;font-size:14px;line-height:1.4;color:#333}
-  .usuario{width:230px}
-  .cf{flex:1;border:2px dashed #C48F46;border-radius:10px;padding:16px 18px 18px;background:#fbf7f1}
-  .cf>h2{margin:0 0 12px;font-size:18px;color:#8a5e22}
-  .worker{border:2px solid #24282A;background:#24282A;color:#fff;border-radius:8px;padding:14px}
-  .worker h3{margin:0 0 10px;font-size:18px;color:#fff}
-  .worker .sub3{display:flex;gap:10px}
-  .worker .mini{flex:1;background:#33383b;border-radius:5px;padding:10px;font-size:14px;line-height:1.4}
-  .worker .mini b{color:#e2b877;display:block;margin-bottom:2px;font-size:15px}
-  .recursos{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
-  .rec{border:2px solid #C48F46;border-radius:6px;background:#fff;padding:10px;font-size:13.5px;line-height:1.35}
-  .rec b{display:block;font-size:15px;margin-bottom:3px}
-  .flecha{align-self:center;font-size:34px;color:#C48F46;font-weight:700}
-  .dev{margin-top:26px;border:2px solid #9aa0a4;border-radius:10px;padding:14px 18px;background:#f4f5f6}
-  .dev h2{margin:0 0 10px;font-size:18px}
-  .dev .fila{gap:12px}
-  .dev .caja{flex:1;border-color:#9aa0a4}
+  body{margin:0;background:#fff}
+  svg{display:block;font-family:"Segoe UI",Calibri,Arial,sans-serif}
+  .t{fill:#1d1f20}
+  .h1{font-size:30px;font-weight:700}
+  .sub{font-size:16px;fill:#5b6064}
+  .lane{font-size:12.5px;font-weight:700;letter-spacing:.14em;fill:#8a5e22}
+  .lane-g{font-size:12.5px;font-weight:700;letter-spacing:.14em;fill:#6b7176}
+  .h3{font-size:16px;font-weight:700}
+  .p{font-size:13px;fill:#3d4245}
+  .pw{font-size:13px;fill:#d6d9db}
+  .hw{font-size:16px;font-weight:700;fill:#fff}
+  .hc{font-size:15px;font-weight:700;fill:#E2B877}
+  .mono{font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px}
+  .chip{font-size:12px;fill:#24282A;font-family:Consolas,"Cascadia Mono",monospace}
+  .lbl{font-size:12px;fill:#6b4718;font-weight:600}
+  .n{font-size:13px;font-weight:700;fill:#fff}
+  .fl{font-size:13.5px;fill:#2b2f31}
+  .flb{font-size:13.5px;font-weight:700;fill:#1d1f20}
 </style></head>
-<body><div class="lienzo">
-  <h1>Arquitectura de TitanCoach</h1>
-  <p class="sub">Un solo Worker de Cloudflare sirve la portada, la aplicación y la API en coach.titangymfit.online</p>
-  <div class="fila">
-    <div class="col usuario">
-      <div class="caja"><h3>Público</h3><p>Portada con aforo en vivo y horario</p></div>
-      <div class="caja"><h3>Socio (celular)</h3><p>Rutina de hoy, aforo y progreso</p></div>
-      <div class="caja"><h3>Personal</h3><p>Recepción, entrenador y administrador</p></div>
-    </div>
-    <div class="flecha">→</div>
-    <div class="cf">
-      <h2>Cloudflare (plan gratuito)</h2>
-      <div class="worker">
-        <h3>Worker «titancoach»</h3>
-        <div class="sub3">
-          <div class="mini"><b>Static Assets</b>/ portada (HTML)<br>/app SPA React 19</div>
-          <div class="mini"><b>API Hono · /api</b>sesión, roles, Zod, cabeceras de seguridad</div>
-          <div class="mini"><b>scheduled()</b>cierra visitas abiertas y limpia registros</div>
-        </div>
-      </div>
-      <div class="recursos">
-        <div class="rec"><b>D1</b>titancoach-db · 14 tablas (SQLite)</div>
-        <div class="rec"><b>R2</b>titancoach-media · imágenes de ejercicios y fotos</div>
-        <div class="rec"><b>Turnstile</b>widget «TitanCoach - ingreso»</div>
-        <div class="rec"><b>Workers AI</b>Llama 3.3 70B · borrador de rutina y resumen</div>
-        <div class="rec"><b>Cron Trigger</b>cada 30 min (*/30 * * * *)</div>
-      </div>
-    </div>
-  </div>
-  <div class="dev">
-    <h2>Cómo se construyó y desplegó</h2>
-    <div class="fila">
-      <div class="caja"><h3>Claude Code</h3><p>Agente que programa, prueba y despliega</p></div>
-      <div class="caja"><h3>Spec Kit</h3><p>Constitución → spec → plan → tareas → implementación</p></div>
-      <div class="caja"><h3>MCP Cloudflare</h3><p>Crea y verifica D1, R2, Worker y bindings</p></div>
-      <div class="caja"><h3>Stitch + Claude Design</h3><p>Prototipos de la portada y de las pantallas</p></div>
-      <div class="caja"><h3>CLI cf</h3><p>Migraciones, build y cf deploy</p></div>
-    </div>
-  </div>
-</div></body></html>
+<body>
+<svg width="1600" height="1080" viewBox="0 0 1600 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="fc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C48F46"/></marker>
+    <marker id="fd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24282A"/></marker>
+    <filter id="sombra" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity=".12"/></filter>
+  </defs>
+
+  <!-- Título -->
+  <text class="t h1" x="40" y="54">Arquitectura de TitanCoach</text>
+  <text class="sub" x="40" y="82">Sistema libre desplegado 100 % en Cloudflare (plan gratuito) · un solo Worker sirve la portada, la aplicación y la API en coach.titangymfit.online</text>
+
+  <!-- ===== Carril 1: usuarios ===== -->
+  <text class="lane-g" x="40" y="128">USUARIOS</text>
+  <g filter="url(#sombra)">
+    <rect x="40" y="142" width="220" height="112" rx="10" fill="#fff" stroke="#24282A" stroke-width="2"/>
+    <rect x="40" y="276" width="220" height="112" rx="10" fill="#fff" stroke="#24282A" stroke-width="2"/>
+    <rect x="40" y="410" width="220" height="128" rx="10" fill="#fff" stroke="#24282A" stroke-width="2"/>
+  </g>
+  <text class="t h3" x="58" y="172">Visitante</text>
+  <text class="p" x="58" y="196">Portada pública: aforo en</text><text class="p" x="58" y="214">vivo, horario, mapa y Tito</text><text class="p" x="58" y="236">sin iniciar sesión</text>
+  <text class="t h3" x="58" y="306">Socio (celular)</text>
+  <text class="p" x="58" y="330">DNI + PIN · rutina de hoy,</text><text class="p" x="58" y="348">progreso (peso, IMC)</text><text class="p" x="58" y="370">y aforo</text>
+  <text class="t h3" x="58" y="440">Personal</text>
+  <text class="p" x="58" y="464">Recepción: entradas por DNI</text><text class="p" x="58" y="482">Entrenador: rutinas, medidas</text><text class="p" x="58" y="500">Administrador: reportes,</text><text class="p" x="58" y="518">socios y configuración</text>
+
+  <!-- usuarios → borde -->
+  <path d="M260 198 H300 V340 H322" fill="none" stroke="#C48F46" stroke-width="2.5"/>
+  <path d="M260 332 H322" fill="none" stroke="#C48F46" stroke-width="2.5" marker-end="url(#fc)"/>
+  <path d="M260 474 H300 V340" fill="none" stroke="#C48F46" stroke-width="2.5"/>
+
+  <!-- ===== Marco Cloudflare ===== -->
+  <rect x="320" y="110" width="1250" height="520" rx="14" fill="#FBF7F1" stroke="#C48F46" stroke-width="2" stroke-dasharray="8 6"/>
+  <text class="lane" x="342" y="138">CLOUDFLARE · PLAN GRATUITO · COSTO CERO</text>
+
+  <!-- Carril 2: borde -->
+  <rect x="342" y="156" width="200" height="452" rx="10" fill="#fff" stroke="#C48F46" stroke-width="2"/>
+  <text class="t h3" x="360" y="184">Red del borde</text>
+  <line x1="360" y1="196" x2="524" y2="196" stroke="#ead8bf"/>
+  <text class="flb" x="360" y="222">DNS y dominio</text><text class="p" x="360" y="241">coach.titangymfit.online</text>
+  <text class="flb" x="360" y="276">TLS / HTTPS</text><text class="p" x="360" y="295">certificado automático</text>
+  <text class="flb" x="360" y="330">CDN y caché</text><text class="p" x="360" y="349">archivos estáticos y</text><text class="p" x="360" y="367">/api/aforo durante 10 s</text>
+  <text class="flb" x="360" y="402">Cabeceras</text><text class="p" x="360" y="421">CSP con hash, HSTS,</text><text class="p" x="360" y="439">X-Frame-Options</text>
+  <text class="flb" x="360" y="474">Web Analytics</text><text class="p" x="360" y="493">visitas sin cookies</text>
+  <text class="flb" x="360" y="528">Turnstile (widget)</text><text class="p" x="360" y="547">en la pantalla Ingresar</text><text class="p" x="360" y="565">contra robots</text>
+
+  <!-- ===== Worker ===== -->
+  <rect x="582" y="156" width="620" height="452" rx="12" fill="#24282A" filter="url(#sombra)"/>
+  <text class="hw" x="604" y="186">Worker «titancoach»</text>
+  <text class="pw" x="782" y="186">TypeScript · runtime workerd · un solo despliegue</text>
+
+  <!-- Static Assets -->
+  <rect x="604" y="204" width="270" height="168" rx="8" fill="#33383B"/>
+  <text class="hc" x="620" y="230">Static Assets</text>
+  <text class="pw mono" x="620" y="256">/</text><text class="pw" x="644" y="256">portada HTML + tito.js</text>
+  <text class="pw" x="620" y="276">(chat de Tito, carga al tocarlo)</text>
+  <text class="pw mono" x="620" y="304">/app</text><text class="pw" x="660" y="304">SPA React 19 + Vite</text>
+  <text class="pw" x="620" y="324">+ Tailwind, móvil primero</text>
+  <text class="pw" x="620" y="352">Recepción · Rutinas · Progreso</text>
+
+  <!-- scheduled -->
+  <rect x="604" y="392" width="270" height="94" rx="8" fill="#33383B"/>
+  <text class="hc" x="620" y="418">scheduled()</text>
+  <text class="pw" x="620" y="442">cierra visitas al terminar el horario</text>
+  <text class="pw" x="620" y="462">y purga registros vencidos</text>
+
+  <!-- SPA llama a la API -->
+  <path d="M874 288 H890" stroke="#E2B877" stroke-width="2" marker-end="url(#fc)"/>
+  <text class="pw" x="604" y="520">La SPA y la portada llaman a la API</text>
+  <text class="pw" x="604" y="540">con fetch (JSON, mismo origen).</text>
+  <text class="pw" x="604" y="574">Desarrollo y pruebas: IA simulada,</text>
+  <text class="pw" x="604" y="594">D1 local aislada por prueba.</text>
+
+  <!-- API Hono -->
+  <rect x="894" y="204" width="290" height="386" rx="8" fill="#33383B"/>
+  <text class="hc" x="910" y="230">API Hono · /api</text>
+  <text class="pw" x="910" y="254">Cadena de middleware</text>
+  <g>
+    <rect x="910" y="264" width="258" height="26" rx="5" fill="#C48F46"/><text class="chip" x="920" y="282">1 cabeceras de seguridad</text>
+    <rect x="910" y="296" width="258" height="26" rx="5" fill="#C48F46"/><text class="chip" x="920" y="314">2 sesión: cookie HttpOnly</text>
+    <rect x="910" y="328" width="258" height="26" rx="5" fill="#C48F46"/><text class="chip" x="920" y="346">3 rol verificado (4 roles)</text>
+    <rect x="910" y="360" width="258" height="26" rx="5" fill="#C48F46"/><text class="chip" x="920" y="378">4 validación con Zod</text>
+  </g>
+  <text class="pw" x="910" y="412">Rutas</text>
+  <g class="chip">
+    <rect x="910" y="420" width="78" height="24" rx="12" fill="#E9E2D6"/><text class="chip" x="924" y="437">/auth</text>
+    <rect x="994" y="420" width="82" height="24" rx="12" fill="#E9E2D6"/><text class="chip" x="1006" y="437">/aforo</text>
+    <rect x="1082" y="420" width="86" height="24" rx="12" fill="#E9E2D6"/><text class="chip" x="1092" y="437">/visitas</text>
+    <rect x="910" y="450" width="92" height="24" rx="12" fill="#E9E2D6"/><text class="chip" x="922" y="467">/rutinas</text>
+    <rect x="1008" y="450" width="160" height="24" rx="12" fill="#E9E2D6"/><text class="chip" x="1020" y="467">/ejercicios · /mi</text>
+    <rect x="910" y="480" width="122" height="24" rx="12" fill="#E9E2D6"/><text class="chip" x="922" y="497">/socios</text>
+    <rect x="1038" y="480" width="130" height="24" rx="12" fill="#E9E2D6"/><text class="chip" x="1048" y="497">/reportes</text>
+    <rect x="910" y="510" width="122" height="24" rx="12" fill="#E9E2D6"/><text class="chip" x="922" y="527">/personal</text>
+    <rect x="1038" y="510" width="130" height="24" rx="12" fill="#E9E2D6"/><text class="chip" x="1048" y="527">/config</text>
+    <rect x="910" y="540" width="70" height="24" rx="12" fill="#F2C9A0"/><text class="chip" x="926" y="557">/ia</text>
+    <rect x="986" y="540" width="182" height="24" rx="12" fill="#F2C9A0"/><text class="chip" x="998" y="557">/asistente (Tito)</text>
+  </g>
+
+  <!-- borde → worker -->
+  <path d="M542 288 H600" stroke="#C48F46" stroke-width="2.5" marker-end="url(#fc)"/>
+  <text class="lbl" x="550" y="280">GET</text>
+
+  <!-- ===== Carril 4: servicios ===== -->
+  <text class="lane" x="1240" y="150" font-size="12">SERVICIOS (BINDINGS)</text>
+  <g filter="url(#sombra)">
+    <rect x="1240" y="162" width="310" height="104" rx="10" fill="#fff" stroke="#C48F46" stroke-width="2"/>
+    <rect x="1240" y="278" width="310" height="66" rx="10" fill="#fff" stroke="#C48F46" stroke-width="2"/>
+    <rect x="1240" y="356" width="310" height="66" rx="10" fill="#fff" stroke="#C48F46" stroke-width="2"/>
+    <rect x="1240" y="434" width="310" height="96" rx="10" fill="#fff" stroke="#C48F46" stroke-width="2"/>
+    <rect x="1240" y="542" width="310" height="66" rx="10" fill="#fff" stroke="#C48F46" stroke-width="2"/>
+  </g>
+  <text class="t h3" x="1256" y="188">D1 · titancoach-db</text>
+  <text class="p" x="1256" y="210">SQLite · 15 tablas · 4 migraciones</text>
+  <text class="p" x="1256" y="230">usuario, socio, visita, rutina, medición,</text>
+  <text class="p" x="1256" y="250">configuración, uso_ia, uso_asistente…</text>
+  <text class="t h3" x="1256" y="304">R2 · titancoach-media</text>
+  <text class="p" x="1256" y="326">imágenes de ejercicios</text>
+  <text class="t h3" x="1256" y="382">Turnstile · siteverify</text>
+  <text class="p" x="1256" y="404">valida el token en cada ingreso</text>
+  <text class="t h3" x="1256" y="460">Workers AI</text>
+  <text class="p" x="1256" y="482">Llama 3.3 70B: borrador y resumen</text>
+  <text class="p" x="1256" y="502">Llama 3.1 8B: preguntas a Tito</text>
+  <text class="p" x="1256" y="520">cupo diario en D1 → costo cero</text>
+  <text class="t h3" x="1256" y="568">Cron Trigger · */30 * * * *</text>
+  <text class="p" x="1256" y="590">despierta scheduled() cada 30 min</text>
+
+  <!-- API → servicios -->
+  <path d="M1184 236 H1236" stroke="#24282A" stroke-width="2" marker-end="url(#fd)"/><text class="lbl" x="1205" y="228">SQL</text>
+  <path d="M1184 311 H1236" stroke="#24282A" stroke-width="2" marker-end="url(#fd)"/>
+  <path d="M1184 389 H1236" stroke="#24282A" stroke-width="2" marker-end="url(#fd)"/>
+  <path d="M1184 482 H1236" stroke="#24282A" stroke-width="2" marker-end="url(#fd)"/>
+  <!-- cron → scheduled (por debajo del Worker) y scheduled → D1 -->
+  <path d="M1240 575 H1192 V599 H884 V440 H880" fill="none" stroke="#E2B877" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#fc)"/>
+
+  <!-- ===== Flujos principales ===== -->
+  <rect x="40" y="660" width="760" height="380" rx="12" fill="#fff" stroke="#24282A" stroke-width="2"/>
+  <text class="t h3" x="62" y="694" font-size="18">Flujos principales</text>
+  <g>
+    <circle cx="74" cy="728" r="13" fill="#C48F46"/><text class="n" x="69.5" y="733">1</text>
+    <text class="flb" x="98" y="726">Portada y aforo en vivo</text><text class="fl" x="98" y="746">Visitante → CDN → portada; GET /api/aforo desde la caché del borde (10 s) o D1.</text>
+    <circle cx="74" cy="782" r="13" fill="#C48F46"/><text class="n" x="69.5" y="787">2</text>
+    <text class="flb" x="98" y="780">Ingreso seguro</text><text class="fl" x="98" y="800">Turnstile → POST /api/auth → PBKDF2 (100 000 iter.) → cookie HttpOnly; 5 fallos bloquean 15 min.</text>
+    <circle cx="74" cy="836" r="13" fill="#C48F46"/><text class="n" x="69.5" y="841">3</text>
+    <text class="flb" x="98" y="834">Entrada por DNI</text><text class="fl" x="98" y="854">Recepción → POST /api/visitas: control de aforo en una sola sentencia y caché del aforo renovada.</text>
+    <circle cx="74" cy="890" r="13" fill="#C48F46"/><text class="n" x="69.5" y="895">4</text>
+    <text class="flb" x="98" y="888">Rutina y progreso</text><text class="fl" x="98" y="908">Entrenador arma y asigna rutinas (imágenes en R2); el socio ve /api/mi/hoy y registra su peso.</text>
+    <circle cx="74" cy="944" r="13" fill="#C48F46"/><text class="n" x="69.5" y="949">5</text>
+    <text class="flb" x="98" y="942">Asistentes de IA</text><text class="fl" x="98" y="962">/api/ia: borrador de rutina y resumen (Llama 3.3 70B) · /api/asistente: Tito (8B), cupo por huella.</text>
+    <circle cx="74" cy="998" r="13" fill="#C48F46"/><text class="n" x="69.5" y="1003">6</text>
+    <text class="flb" x="98" y="996">Tarea programada</text><text class="fl" x="98" y="1016">Cron cada 30 min → scheduled(): cierra visitas abiertas y borra registros vencidos en D1.</text>
+  </g>
+
+  <!-- ===== Seguridad ===== -->
+  <rect x="820" y="660" width="750" height="176" rx="12" fill="#fff" stroke="#24282A" stroke-width="2"/>
+  <text class="t h3" x="842" y="694" font-size="18">Seguridad y datos personales (Ley 29733)</text>
+  <g>
+    <rect x="842" y="710" width="160" height="30" rx="15" fill="#F4EDE2"/><text class="fl" x="856" y="730">TLS en todo el sitio</text>
+    <rect x="1010" y="710" width="178" height="30" rx="15" fill="#F4EDE2"/><text class="fl" x="1024" y="730">Turnstile en el ingreso</text>
+    <rect x="1196" y="710" width="160" height="30" rx="15" fill="#F4EDE2"/><text class="fl" x="1210" y="730">PBKDF2 con sal</text>
+    <rect x="1364" y="710" width="186" height="30" rx="15" fill="#F4EDE2"/><text class="fl" x="1378" y="730">Cookie HttpOnly, Secure</text>
+    <rect x="842" y="748" width="196" height="30" rx="15" fill="#F4EDE2"/><text class="fl" x="856" y="768">Rol verificado en cada ruta</text>
+    <rect x="1046" y="748" width="168" height="30" rx="15" fill="#F4EDE2"/><text class="fl" x="1060" y="768">Zod en el servidor</text>
+    <rect x="1222" y="748" width="328" height="30" rx="15" fill="#F4EDE2"/><text class="fl" x="1236" y="768">CSP sin unsafe-inline · el DNI nunca en la URL</text>
+    <rect x="842" y="786" width="708" height="30" rx="15" fill="#F4EDE2"/><text class="fl" x="856" y="806">La IA nunca recibe DNI, nombre ni peso; se quitan DNI, celulares y correos; no se guardan conversaciones</text>
+  </g>
+
+  <!-- ===== Cómo se construyó ===== -->
+  <rect x="820" y="852" width="750" height="188" rx="12" fill="#F4F5F6" stroke="#9aa0a4" stroke-width="2"/>
+  <text class="t h3" x="842" y="884" font-size="18">Cómo se construyó y desplegó</text>
+  <g>
+    <rect x="842" y="900" width="160" height="70" rx="8" fill="#fff" stroke="#9aa0a4"/><text class="flb" x="856" y="924">Spec Kit</text><text class="p" x="856" y="944">constitución → spec →</text><text class="p" x="856" y="960">plan → tareas</text>
+    <path d="M1002 935 H1018" stroke="#6b7176" stroke-width="2" marker-end="url(#fd)"/>
+    <rect x="1020" y="900" width="166" height="70" rx="8" fill="#fff" stroke="#9aa0a4"/><text class="flb" x="1034" y="924">Claude Code</text><text class="p" x="1034" y="944">implementa tarea por</text><text class="p" x="1034" y="960">tarea, pruebas primero</text>
+    <path d="M1186 935 H1202" stroke="#6b7176" stroke-width="2" marker-end="url(#fd)"/>
+    <rect x="1204" y="900" width="160" height="70" rx="8" fill="#fff" stroke="#9aa0a4"/><text class="flb" x="1218" y="924">npm run verify</text><text class="p" x="1218" y="944">Vitest + Playwright</text><text class="p" x="1218" y="960">+ rendimiento 4G</text>
+    <path d="M1364 935 H1380" stroke="#6b7176" stroke-width="2" marker-end="url(#fd)"/>
+    <rect x="1382" y="900" width="168" height="70" rx="8" fill="#fff" stroke="#9aa0a4"/><text class="flb" x="1396" y="924">CLI cf</text><text class="p" x="1396" y="944">migraciones D1 y</text><text class="p" x="1396" y="960">cf deploy</text>
+  </g>
+  <text class="p" x="842" y="1000">Extensiones: MCP de Cloudflare (crea y verifica D1, R2, Turnstile, Worker y docs de precios) ·</text>
+  <text class="p" x="842" y="1020">MCP de Stitch y Claude Design (prototipos) · repositorio en GitHub</text>
+</svg>
+</body></html>
