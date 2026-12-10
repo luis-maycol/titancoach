@@ -105,3 +105,7 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
    orador, PDF de respaldo) y `Guia-de-exposicion.docx` (guion de 9:40 y preguntas probables).
 15. Portada mejorada (10 dic 2026, versión d8453ff2): mapa de Google, WhatsApp flotante, menú del celular,
    Ingresar real y llamada para clientes nuevos (inscripción por WhatsApp, sin pagos en línea).
+16. Iteración 003 (10 dic 2026, versión c518f1f6): Tito, asistente virtual de la portada para visitantes
+   (`specs/003-asistente-portada/`, rama `003-asistente-portada`). Preguntas rápidas sin IA con datos reales
+   y pregunta libre con Workers AI (Llama 3.1 8B), cupo 10 por visitante y 100 al día en `uso_asistente`.
+   Presentación actualizada a 12 diapositivas (9:35) y guía con la pregunta «¿Tito es ChatGPT?».
