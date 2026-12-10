@@ -109,3 +109,5 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
    (`specs/003-asistente-portada/`, rama `003-asistente-portada`). Preguntas rápidas sin IA con datos reales
    y pregunta libre con Workers AI (Llama 3.1 8B), cupo 10 por visitante y 100 al día en `uso_asistente`.
    Presentación actualizada a 12 diapositivas (9:35) y guía con la pregunta «¿Tito es ChatGPT?».
+17. Arquitectura por capas (figura 1 y diapositiva 7) y sesión entre pestañas (10 dic 2026, versión adce7385):
+   si otra pestaña cambia o cierra la sesión, la app se pone al día en vez de mostrar «No tienes permiso».
