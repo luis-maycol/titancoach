@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router";
+import { InstalarApp } from "../componentes/InstalarApp";
 import { ErrorDeApi, pedir } from "../lib/api";
 import { INICIO_POR_ROL, useSesion, type Usuario } from "../lib/sesion";
 import { cargarTurnstile } from "../lib/turnstile";
@@ -175,6 +176,8 @@ export function Ingresar() {
 						{enviando ? "Ingresando…" : "Ingresar"}
 					</button>
 				</form>
+
+				<InstalarApp className="mt-4" />
 
 				<p className="mt-auto pt-10 pb-7 text-center text-[13px]">¿Olvidaste tu clave? Pídela en recepción.</p>
 			</div>

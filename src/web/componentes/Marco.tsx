@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router";
 import type { Rol } from "@shared/esquemas";
 import { useSesion } from "../lib/sesion";
+import { InstalarApp } from "./InstalarApp";
 
 // Marco de las pantallas internas: menú lateral en escritorio que se apila arriba en celular
 // y botón Salir siempre visible (FR-002). La marca va solo como texto, sin íconos.
@@ -95,6 +96,7 @@ export function Marco() {
 				>
 					<Outlet />
 				</Suspense>
+				<InstalarApp className="mx-auto mt-12 max-w-[420px]" />
 			</main>
 		</div>
 	);

@@ -1,0 +1,18 @@
+{
+	"id": "/app/",
+	"name": "TitanCoach · Titán Gym Fitness",
+	"short_name": "TitanCoach",
+	"description": "Aforo en vivo, rutina del día y progreso en TITÁN GYM FITNESS, Satipo.",
+	"lang": "es-PE",
+	"start_url": "/app/",
+	"scope": "/app/",
+	"display": "standalone",
+	"background_color": "#24282A",
+	"theme_color": "#24282A",
+	"categories": ["fitness", "health"],
+	"icons": [
+		{ "src": "/img/app/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+		{ "src": "/img/app/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+		{ "src": "/img/app/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	]
+}

@@ -112,3 +112,5 @@ Se trabaja con Claude Code (no Codex) y con Spec Kit.
 17. Arquitectura por capas (figura 1 y diapositiva 7) y sesión entre pestañas (10 dic 2026, versión adce7385):
    si otra pestaña cambia o cierra la sesión, la app se pone al día en vez de mostrar «No tienes permiso».
 18. Arquitectura con el modelo C4 (niveles 1, 2 y 3) en `docs/arquitectura/c4/`: informe (Figuras 1a–1c) y diapositiva 7.
+19. Iteración 004 (23 dic 2026): TitanCoach instalable como app (PWA en `/app/`). Lista y probada en local, rama
+   `004-app-instalable`; falta desplegarla con permiso (T013).

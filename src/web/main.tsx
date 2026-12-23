@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router";
 import type { Rol } from "@shared/esquemas";
 import { Marco } from "./componentes/Marco";
+import { prepararInstalacion } from "./lib/instalar";
 import { INICIO_POR_ROL, ProveedorSesion, useSesion } from "./lib/sesion";
 import { CambiarClave } from "./paginas/CambiarClave";
 import { Ingresar } from "./paginas/Ingresar";
@@ -137,6 +138,8 @@ function App() {
 		</Routes>
 	);
 }
+
+prepararInstalacion();
 
 createRoot(document.getElementById("raiz")!).render(
 	<StrictMode>
