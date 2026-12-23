@@ -26,4 +26,4 @@
 - [X] T010 e2e: el navegador no informa errores de instalación (SC-001); accesibilidad del botón y del aviso
 - [X] T011 `npm run verify` en verde y revisión visual en celular
 - [X] T012 `docs/ESTADO.md` y `docs/evidencias/registro-mcp.md`
-- [ ] T013 Despliegue con permiso del dueño y comprobación en producción
+- [X] T013 Despliegue con permiso del dueño y comprobación en producción
